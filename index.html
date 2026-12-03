@@ -676,7 +676,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <div class="tour-copy">
       <div class="hero-copy chapter" data-rig>
         <p class="label eyebrow">Trucking insurance agency</p>
-        <h1 id="hero-title"><span class="w"><span style="--i:0">Insurance</span></span> <span class="w"><span style="--i:1">that</span></span> <span class="w"><span style="--i:2">keeps</span></span> <span class="w"><span style="--i:3">your</span></span> <span class="w"><span style="--i:4">trucks</span></span> <span class="hl">under load.</span></h1>
+        <h1 id="hero-title"><span class="w"><span style="--i:0">Insurance</span></span> <span class="w"><span style="--i:1">that</span></span> <span class="w"><span style="--i:2">keeps</span></span> <span class="w"><span style="--i:3">your</span></span> <span class="w"><span style="--i:4">trucks</span></span> <span class="hl">rolling.</span></h1>
         <p class="lede">We place liability, cargo, physical damage and workers' comp coverage for your trucking business with insurers that write trucking. We also handle your filings and certificates.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#request" data-request="quote">Quote my fleet <span class="arrow" aria-hidden="true">→</span></a>
@@ -2788,8 +2788,10 @@ void main(){
     function size(){
       const b = stage.getBoundingClientRect();
       W = Math.max(200, Math.round(b.width)); H = Math.max(140, Math.round(b.height));
-      // every pixel the screen has, phones at 3x included, up to about six million of them (a 4K screen gets all of its own)
-      dpr = Math.min(sharp, window.devicePixelRatio || 1, Math.sqrt(6e6 / (W * H)));
+      // every pixel the screen has, phones at 3x included, up to about six million of them (a 4K screen gets all of its own).
+      // A screen with fewer than two of its own pixels per page pixel, a large desktop monitor for one, gets two all the same:
+      // the picture is drawn finer than the screen and the browser scales it down, which keeps thin lines and edges clean.
+      dpr = Math.min(sharp, Math.max(2, window.devicePixelRatio || 1), Math.sqrt(6e6 / (W * H)));
       const w = Math.round(W * dpr), h = Math.round(H * dpr);
       if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
     }
@@ -2834,10 +2836,17 @@ void main(){
       pose(at); mark(Math.round(aim));
       if (!still.matches) driven += P.v * dt;
       render();
-      // a slow device gets a lighter picture: first no floor reflection, then a fifth fewer pixels each way at a time,
-      // so it settles on the sharpest picture it can keep moving
-      slow = gapT > 40 && gapT < 400 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 45 && (reflect || sharp > 1)){ slow = 0; if (reflect) reflect = 0; else { sharp = Math.max(1, dpr * .8); size(); render(); } }
+      // a slow device gets a lighter picture, a step at a time, so it settles on the sharpest picture it can keep moving:
+      // first the pixels drawn beyond the screen's own, a fifth fewer each way per step and soon; then the floor reflection;
+      // then pixels of the screen itself
+      const own = window.devicePixelRatio || 1, extra = dpr > own + .01;
+      slow = gapT > (extra ? 30 : 40) && gapT < 400 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > (extra ? 18 : 45) && (reflect || sharp > 1)){
+        slow = 0;
+        if (extra){ sharp = Math.max(own, dpr * .8); size(); render(); }
+        else if (reflect) reflect = 0;
+        else { sharp = Math.max(1, dpr * .8); size(); render(); }
+      }
       if (seen && !document.hidden && (at !== aim || spin || grab || (!still.matches && P.v > .01))) raf = requestAnimationFrame(frame);
     }
     function kick(){
@@ -2897,12 +2906,20 @@ void main(){
     const hosts = $$(".sign").map(el => {
       const v = (el.dataset.view || "").split(" ").map(Number);
       return { el, cv: $("canvas", el), view: v.length === 4 && v.every(isFinite) ? v : VB, depth: +el.dataset.depth || 12,
-        chan: el.dataset.part === "word" ? [0, 0, 1] : [1, 0, 0], paint: el.dataset.finish === "paint", tilt: REST.slice(), aim: REST.slice(), px: 0, seen: false, drawn: false, dirty: false };
+        chan: el.dataset.part === "word" ? [0, 0, 1] : [1, 0, 0], paint: el.dataset.finish === "paint", tilt: REST.slice(), aim: REST.slice(), px: 0, seen: false, drawn: false, dirty: false, fine: false, dev: 0 };
     }).filter(h => h.cv);
     if (!hosts.length || !window.WebGL2RenderingContext || !("IntersectionObserver" in window)) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ratio = () => Math.min(window.devicePixelRatio || 1, 3);    // every pixel the screen has, phones at 3x included
+    const dpr = () => window.devicePixelRatio || 1;
+    const ratio = () => Math.min(dpr(), 3);                           // every pixel the screen has, phones at 3x included
+    // A screen with fewer than two of its own pixels per page pixel shows every soft edge. There the resting picture is
+    // drawn twice as fine as the screen and the browser scales it down, which smooths the outlines the way print does.
+    // While the view moves, and on a device that proves too slow for it, the picture is drawn at the screen's own size.
+    let fineOk = true, probed = false;
+    const over = () => fineOk && dpr() < 2 ? 2 : 1;
     let gl = null, glc = null, loc = null, state = 0, raf = 0;      // state: 0 not built, 2 building, 1 ready, -1 not available
+    let LIMIT = 4096, later = 0, touched = 0;                       // largest picture the graphics card takes; the timer and the time of the last movement
+    const one = new Uint8Array(4);
 
     // A soft copy of the outlines. Its slope gives every edge a smooth, rounded bevel and tells the sides which way they face.
     // Three passes of a running average, across and then down, come very close to a true soft blur.
@@ -2934,14 +2951,15 @@ uniform vec4 uMap;                   // where the texture starts, its texels per
 uniform vec3 uChan;                  // which shapes this sign is made of
 uniform vec2 uRes, uTex, uTilt;      // canvas size, texture size, and how far a raised point shifts per unit of height
 uniform float uDepth;                // thickness of the letters
+uniform float uOver;                 // pixels of this picture per pixel of the screen: 1, or 2 for the fine picture at rest
 uniform vec4 uPaint;                 // a painted finish in this colour when its last value is 1; satin metal when it is 0
 out vec4 o;
 const vec3 SUN = vec3(-.46, -.62, .64);    // the main light: up, to the left and in front of the wall
-const float BEVEL = 2.6;                   // width of the angled edge, in units of the logo drawing
+const float BEVEL = 3.8;                   // width of the angled edge, in units of the logo drawing
 float S, LOD, T;
 vec2 uv(vec2 p){ return (p - uMap.xy) * uMap.z / uTex; }
 float cov(vec2 p, float lod){ return dot(textureLod(uMask, uv(p), lod).rgb, uChan); }
-float aa(float c){ return clamp((c - .5) * S + .5, 0., 1.); }
+float aa(float c){ return clamp((c - .5) * S * 1.5 + .5, 0., 1.); }    // an outline about one pixel soft, no more
 float soft(vec2 p){ return texture(uSoft, uv(p)).r; }
 vec2 slope(vec2 p){ return vec2(soft(p + vec2(T, 0)) - soft(p - vec2(T, 0)), soft(p + vec2(0, T)) - soft(p - vec2(0, T))) / (2. * T); }   // points into the shape
 float hash(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.5); return fract(p.x * p.y); }
@@ -2985,7 +3003,7 @@ void main(){
   float gold = smoothstep(.3, .7, m.g);
   vec3 top = vec3(0.);
   if (aTop > 0.){
-    float fy = q.y * min(1.9, ppu * .55);                                     // brushing: fine lines along the sign, about two pixels thick
+    float fy = q.y * min(1.9, ppu / uOver * .55);                             // brushing: fine lines along the sign, about two screen pixels thick
     float brush = (vnoise(vec2(q.x * .017, fy)) - .5 + .5 * (vnoise(vec2(q.x * .07, fy * 2.1)) - .5)) * (1. - uPaint.a);
     // The soft copy says how far inside the outline this point is. Out to BEVEL units the surface is one flat facet
     // facing away from the shape; past that it is the level face. A thin stroke is all facet and comes to a ridge.
@@ -3024,22 +3042,30 @@ void main(){
   col = col / max(peak, 1e-4) * lum;
   col = mix(col, vec3(lum), .5 * smoothstep(.8, 1., lum) * (1. - uPaint.a));
   // Shadow on the wall: the light is up and to the left, so the shadow falls down and to the right, soft at its edge.
-  float sh = 0.;
-  for (int i = 1; i <= 5; i++){
-    float h = uDepth * float(i) / 5.;
-    sh = max(sh, cov(P - vec2(.4, .6) * h, LOD + 1.3 + .45 * float(i)) * (1. - .1 * float(i)));
+  // Its softness is measured in screen pixels, so the fine picture and the moving one cast the same shadow.
+  float sa = 0.;
+  if (a < 1.){
+    float sh = 0., LS = max(0., log2(uMap.z * uOver / ppu));
+    for (int i = 1; i <= 5; i++){
+      float h = uDepth * float(i) / 5.;
+      sh = max(sh, cov(P - vec2(.4, .6) * h, LS + 1.3 + .45 * float(i)) * (1. - .1 * float(i)));
+    }
+    sh = max(sh, .5 * cov(P - vec2(.4, .62) * uDepth, LS + 4.2));
+    sa = .64 * smoothstep(.03, .82, sh) * (1. - a);
   }
-  sh = max(sh, .5 * cov(P - vec2(.4, .62) * uDepth, LOD + 4.2));
-  float sa = .64 * smoothstep(.03, .82, sh) * (1. - a);
   o = vec4(pow(col, vec3(1. / 2.2)) * a, a + sa);
 }`;
 
     function build(){
       const at = (sel, name) => { const e = $(sel); return e ? e.getAttribute(name) : null; }, shape = sel => new Path2D(at(sel, "d") || "");
       if (!at("#logo-lion", "d") || !at("#logo-word", "d")) return false;
+      glc = document.createElement("canvas");
+      gl = glc.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+      if (!gl) return false;
+      LIMIT = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 2048);
       // Finer than the largest sign on this screen, so edges stay crisp, and no larger: a phone needs far less than a desktop.
-      const need = Math.max(0, ...hosts.map(h => h.el.getBoundingClientRect().width * ratio() / h.view[2]));
-      const k = Math.max(1, Math.min(2.6, (need || 1) * 1.3)), TW = Math.round(VB[2] * k), TH = Math.round(VB[3] * k);
+      const need = Math.max(0, ...hosts.map(h => h.el.getBoundingClientRect().width * ratio() * over() / h.view[2]));
+      const k = Math.max(1, Math.min(LIMIT / VB[2], (need || 1) * 1.3)), TW = Math.round(VB[2] * k), TH = Math.round(VB[3] * k);
       // The logo's outlines, drawn large. Red marks every raised part, green the gold parts (lion, ring and rule), blue the word alone.
       const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
       c.width = TW; c.height = TH;
@@ -3057,16 +3083,14 @@ void main(){
       const px = x.getImageData(0, 0, TW, TH).data, grid = new Float32Array(TW * TH);
       for (let i = 0; i < grid.length; i++) grid[i] = px[i * 4] / 255;
       const sigma = soften(grid, TW, TH, Math.max(1, Math.round(1.7 * k - .5))) / k;    // about the same softness on the wall at every size
-      glc = document.createElement("canvas");
-      gl = glc.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
-      if (!gl) return false;
       const sh = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader"); return s; };
       const prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link");
       gl.useProgram(prog);
       loc = {};
-      ["uRes", "uView", "uTilt", "uDepth", "uChan", "uPaint"].forEach(n => { loc[n] = gl.getUniformLocation(prog, n); });
+      ["uRes", "uView", "uTilt", "uDepth", "uChan", "uPaint", "uOver"].forEach(n => { loc[n] = gl.getUniformLocation(prog, n); });
+      gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0);
       gl.uniform2f(gl.getUniformLocation(prog, "uTex"), TW, TH);
       gl.uniform4f(gl.getUniformLocation(prog, "uMap"), VB[0], VB[1], k, sigma);
       gl.uniform1i(gl.getUniformLocation(prog, "uMask"), 0); gl.uniform1i(gl.getUniformLocation(prog, "uSoft"), 1);
@@ -3084,16 +3108,21 @@ void main(){
       return true;
     }
 
-    // Draw one sign at its size on screen, then hand the picture to the canvas on the page.
-    function draw(h){
+    // Draw one sign, then hand the picture to the canvas on the page. That canvas keeps the size of the fine picture;
+    // the picture drawn while the view moves is smaller and is scaled up to it.
+    function draw(h, fine){
       const r = h.el.getBoundingClientRect();
       if (r.width < 2) return;
-      const w = Math.min(4096, Math.round(r.width * ratio())), hh = Math.max(2, Math.round(w * h.view[3] / h.view[2]));
-      if (glc.width !== w || glc.height !== hh){ glc.width = w; glc.height = hh; }
-      if (h.cv.width !== w || h.cv.height !== hh){ h.cv.width = w; h.cv.height = hh; }
+      // The sign's width in the screen's own pixels: the browser's exact figure where it gives one that fits, else worked out.
+      const ov = over(), est = r.width * ratio(), own = h.dev && Math.abs(h.dev - est) < 2 ? h.dev : est;
+      const W = Math.min(LIMIT, Math.round(own * ov)), H = Math.max(2, Math.round(W * h.view[3] / h.view[2]));
+      const w = fine ? W : Math.max(2, Math.round(W / ov)), hh = fine ? H : Math.max(2, Math.round(H / ov));
+      if (glc.width < w || glc.height < hh){ const gw = Math.max(glc.width, w), gh = Math.max(glc.height, hh); glc.width = gw; glc.height = gh; }
+      if (h.cv.width !== W || h.cv.height !== H){ h.cv.width = W; h.cv.height = H; }
       gl.viewport(0, 0, w, hh);
       gl.uniform2f(loc.uRes, w, hh); gl.uniform4f(loc.uView, h.view[0], h.view[1], h.view[2], h.view[3]);
       gl.uniform2f(loc.uTilt, h.tilt[0], h.tilt[1]); gl.uniform1f(loc.uDepth, h.depth); gl.uniform3f(loc.uChan, h.chan[0], h.chan[1], h.chan[2]);
+      gl.uniform1f(loc.uOver, Math.max(1, w / own));
       let paint = [0, 0, 0, 0];
       if (h.paint){
         // a painted sign takes the colour the flat one has on this palette
@@ -3101,11 +3130,21 @@ void main(){
         if (rgb.length === 3) paint = [rgb[0], rgb[1], rgb[2], 1];
       }
       gl.uniform4f(loc.uPaint, paint[0], paint[1], paint[2], paint[3]);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // Scaling the smaller picture up reads one pixel past its edge, so the clearing goes a little past it too:
+      // nothing left over from a larger picture can show as a line along the top or the right of the sign.
+      const shot = () => { gl.scissor(0, 0, w + 2, hh + 2); gl.clear(gl.COLOR_BUFFER_BIT); gl.scissor(0, 0, w, hh); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const done = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);      // returns only when the graphics card has finished
+      let t = performance.now(), slow = false;
+      shot();
+      if (ov > 1 && fine){ done(); slow = performance.now() - t > 150; }
+      else if (ov > 1 && !probed){
+        // The very first picture is drawn a second time and timed, to learn whether this device can afford the fine one.
+        probed = true; done(); t = performance.now(); shot(); done(); slow = performance.now() - t > 35;
+      }
       const c2 = h.cv.getContext("2d");
-      c2.clearRect(0, 0, w, hh); c2.drawImage(glc, 0, 0);
+      c2.clearRect(0, 0, W, H); c2.drawImage(glc, 0, glc.height - hh, w, hh, 0, 0, W, H);
       if (!h.drawn){ h.drawn = true; h.el.classList.add("live"); }
+      if (slow){ fineOk = false; hosts.forEach(k => { k.dirty = true; }); kick(); }      // too slow: from now on the screen's own size, also at rest
     }
     // Where the view should rest: a sign low on the screen is seen from above, one high on the screen from below.
     function aim(h){
@@ -3117,19 +3156,27 @@ void main(){
     function frame(){
       raf = 0;
       if (state !== 1) return;
-      let moving = false;
+      const now = performance.now();
+      let moving = false, owed = false;
       hosts.forEach(h => {
         if (!h.seen) return;
         const dx = h.aim[0] - h.tilt[0], dy = h.aim[1] - h.tilt[1], still = Math.abs(dx) + Math.abs(dy) < .002;
-        if (still && h.drawn && !h.dirty) return;
+        if (still && h.drawn && !h.dirty){
+          // At rest. Once nothing has moved for a moment, one more picture at the fine size.
+          if (!h.fine){ if (now - touched < 160) owed = true; else { h.fine = true; draw(h, true); } }
+          return;
+        }
         if (reduce || still){ h.tilt[0] = h.aim[0]; h.tilt[1] = h.aim[1]; } else { h.tilt[0] += dx * .14; h.tilt[1] += dy * .14; moving = true; }
         h.dirty = false;
-        draw(h);
+        draw(h, false);
+        h.fine = over() === 1;                     // where the screen's own size is the fine size, this picture is the last one
+        if (!h.fine) owed = true;
       });
       if (moving) kick();
+      else if (owed && !later) later = setTimeout(() => { later = 0; kick(); }, 170);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const refresh = () => { hosts.forEach(h => { if (h.seen) aim(h); }); kick(); };
+    const refresh = () => { touched = performance.now(); hosts.forEach(h => { if (h.seen) aim(h); }); kick(); };
 
     const io = new IntersectionObserver(list => {
       list.forEach(e => { const h = hosts.find(k => k.el === e.target); if (!h) return; h.seen = e.isIntersecting; if (h.seen) h.dirty = true; });
@@ -3145,7 +3192,15 @@ void main(){
     }, { rootMargin: "600px 0px" });
     hosts.forEach(h => {
       io.observe(h.el);
-      if ("ResizeObserver" in window) new ResizeObserver(() => { h.dirty = true; if (state === 1) kick(); }).observe(h.el);
+      if ("ResizeObserver" in window){
+        // Where the browser tells it, the canvas takes its exact size in screen pixels, so no pixel is stretched or shared.
+        const ro = new ResizeObserver(list => {
+          const b = list[0] && list[0].devicePixelContentBoxSize;
+          h.dev = b && b[0] ? b[0].inlineSize : 0; h.dirty = true; touched = performance.now();
+          if (state === 1) kick();
+        });
+        try { ro.observe(h.cv, { box: "device-pixel-content-box" }); } catch (err) { ro.observe(h.el); }
+      }
       if (!reduce){
         h.el.addEventListener("pointermove", ev => { if (ev.pointerType === "touch") return; const r = h.el.getBoundingClientRect(); h.px = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - .5) * 2)); if (state === 1) refresh(); });
         h.el.addEventListener("pointerleave", () => { h.px = 0; if (state === 1) refresh(); });
