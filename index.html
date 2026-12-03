@@ -526,8 +526,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .sum-list dt{margin:0;padding-top:3px}
 .sum-list dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 @media (max-width:460px){ .sum-list > div{grid-template-columns:minmax(0,1fr)} .form-head,.form-body{padding-left:18px;padding-right:18px} }
-.status{font-weight:600;min-height:1.5em}
+.status{font-weight:600;min-height:1.5em;scroll-margin:96px 0}   /* brought into view, a message stays clear of the bars at the top and bottom of the window */
 .status.ok{color:var(--ok)}
+.btn[aria-disabled="true"]{opacity:.6;cursor:progress}   /* busy: the request is on its way */
 
 /* Footer */
 .footer{position:relative;isolation:isolate;background:var(--band);color:var(--on-band);padding:64px 0 40px;font-size:.95rem;overflow:hidden}
@@ -1348,7 +1349,8 @@ const SETTINGS = {
   licenses: [],         // e.g. [{ label: "Texas agency license", number: "0000000" }]
   insurers: [],         // appointed insurers, e.g. ["Insurer A", "Insurer B"]
   quoteTurnaround: "",  // e.g. "1 to 2 business days"
-  formEndpoint: "",     // URL that accepts a JSON POST. Empty = form is not connected and nothing is sent.
+  formEndpoint: "",     // the form service that emails each request to the office. Empty = form is not connected and nothing is sent.
+  formAccessKey: "",    // that service's key for the office inbox. Not a secret: it only names where requests go.
 
   // The estimator works only from these numbers. They are sample values: put your own here.
   // Sum: base price x radius x coverage x new authority, less the fleet discount = price per truck per month.
@@ -1630,6 +1632,7 @@ const SETTINGS = {
   const DRAFT_KEY = "foresight-request-draft";
   const form = $("#request");
   const state = { type:"", step:0, done:false, presetFor:"" };
+  let sending = false, sent = false;   // a request is on its way to the form service; the request on the last step has been sent
 
   function fieldValues(){
     const d = {};
@@ -1757,6 +1760,7 @@ const SETTINGS = {
   }
 
   function goTo(step, scroll){
+    if (sent){ sent = false; $("#f-notes").value = ""; }   // another request: the details stay, the note for the sent one goes
     state.done = false;
     state.step = step;
     if (step === 3) applyPreset();
@@ -1832,6 +1836,7 @@ const SETTINGS = {
       notice.append(c);
     }
     $("#btn-send").hidden = !connected;
+    sent = false; $("#summary-title").textContent = "Review your request"; $("#btn-edit").textContent = "Edit my answers";
     const mail = $("#btn-mail");
     mail.hidden = !has(SETTINGS.email);
     mail.classList.toggle("btn-primary", !connected);
@@ -1864,19 +1869,41 @@ const SETTINGS = {
     st.textContent = ok ? "Summary copied. Paste it into an email or a text." : "Your browser blocked copying. Select the summary above and copy it by hand.";
   }
 
+  // After a request is sent, the last step says so at its top and stops offering to send the same request again.
+  function showSent(){
+    sent = true;
+    const notice = $("#sum-notice");
+    $("#summary-title").textContent = "Request sent";
+    $("strong", notice).textContent = "Sent.";
+    $("span", notice).textContent = "Your request is on its way to our office.";
+    $("#btn-send").hidden = true; $("#btn-mail").hidden = true;
+    $("#btn-edit").textContent = "Start another request";
+    $("#sum-status").textContent = "";
+    focusStep();
+  }
+
   async function send(){
     const st = $("#sum-status"), btn = $("#btn-send");
-    btn.disabled = true; st.className = "status"; st.textContent = "Sending…";
+    if (sending) return;                  // one press, one request
+    sending = true; btn.setAttribute("aria-disabled", "true"); st.className = "status"; st.textContent = "Sending…";
+    let ok = false;
     try {
-      const res = await fetch(SETTINGS.formEndpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify({ type: state.type, fields: Object.fromEntries(buildSummary()), text: summaryText() }) });
-      if (!res.ok) throw new Error(res.status);
-      st.className = "status ok";
-      st.textContent = "Sent. Your request reached our inbox." + (state.type === "claim" ? " If you have not yet called the claims number on your policy, call it now." : "");
-      btn.hidden = true;
-      store.del(DRAFT_KEY);
-    } catch(e){
+      // One flat list of fields: the form service writes each one as a line of the email to the office.
+      const d = fieldValues(), who = (d.company || "").trim() || (d.name || "").trim(), from = (d.email || "").trim();
+      const mail = Object.assign({ subject: "Website request: " + TYPE_LABEL[state.type] + (who ? " · " + who : ""), from_name: SETTINGS.name + " website" }, Object.fromEntries(buildSummary()));
+      if (has(SETTINGS.formAccessKey)) mail.access_key = SETTINGS.formAccessKey.trim();
+      if (from) mail.replyto = from;      // a reply from the office goes straight to the person who asked
+      const res = await fetch(SETTINGS.formEndpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(mail) });
+      const out = await res.json().catch(() => ({}));
+      ok = res.ok && out.success !== false;
+    } catch(e){}
+    sending = false; btn.removeAttribute("aria-disabled");
+    if (!ok){
       st.textContent = "Your request did not send. Check your signal and try again, or copy the summary and send it another way.";
-      btn.disabled = false;
+      st.scrollIntoView({ block: "nearest" });
+    } else if (state.done){               // still on the last step: say it is sent. The saved draft is no longer needed.
+      store.del(DRAFT_KEY);
+      showSent();
     }
   }
 
