@@ -529,7 +529,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .footer ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
 .footer a{text-decoration:none}
 .footer a:hover{text-decoration:underline;color:var(--accent)}
-.wordmark{display:block;width:100%;height:auto;aspect-ratio:949/240;fill:var(--wordmark);margin:40px 0 -6px;user-select:none}
+/* The logo as a raised metal sign. The flat logo is in the page and stays if the 3D drawing cannot run. */
+.sign{position:relative;display:block}
+.sign > svg{display:block;width:100%;height:100%;transition:opacity .5s ease}
+.sign canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.sign.live canvas{opacity:1}
+.sign.live > svg{opacity:0}
+/* The wall the sign hangs on: the logo's own navy, lit from above */
+.wall{--wall:#0B1B26;margin:0;padding:clamp(44px,9vw,120px) 0;background:var(--wall);background-image:radial-gradient(120% 150% at 42% 24%,#15293A 0%,#0E2130 36%,#0B1B26 62%,#060F17 100%);overflow:hidden}
+.wall .sign{width:min(1080px,100% - 32px);aspect-ratio:1467/457;margin:0 auto}
+@media (max-width:640px){ .wall .sign{width:calc(100% - 12px)} }
+.wordmark{width:100%;aspect-ratio:997/292;fill:var(--wordmark);margin:34px 0 -14px;user-select:none}
 .foot-legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--band-rule);display:grid;gap:10px;color:var(--band-muted);font-size:.88rem;max-width:860px}
 
 /* Mobile action bar */
@@ -545,12 +555,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* Scroll effects (only where the browser supports scroll-driven animation) */
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion: no-preference){
-    .sec-head,.schedule li,.levers li,.steps4 li,.process li,.ledger > div,.limits,.panel,.faq{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    .sec-head,.schedule li,.levers li,.steps4 li,.process li,.ledger > div,.limits,.panel,.faq{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 34%;transform-origin:50% 100%}
     .limits .bar-fill{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
     .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mark);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
   }
 }
-@keyframes reveal{from{opacity:0;transform:translateY(28px)}}
+@keyframes reveal{from{opacity:0;transform:perspective(1000px) translateY(30px) rotateX(16deg)}to{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0deg)}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
@@ -595,7 +605,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
 @media print{
-  .strip,.site-header,.mbar,.stage,.opening{display:none}
+  .strip,.site-header,.mbar,.stage,.opening,.wall,.wordmark{display:none}
   .tour-list li{min-height:0}
   .tour.live .chapter{opacity:1 !important}
 }
@@ -967,6 +977,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   </div>
 </section>
 
+<!-- The firm's sign -->
+<figure class="wall" role="img" aria-label="The Foresight Insurance Group sign">
+  <div class="sign" data-view="64 89 1467 457" data-depth="17"><svg viewBox="64 89 1467 457" aria-hidden="true" focusable="false"><g class="logo-mark"><use href="#logo-ring"/><use href="#logo-lion"/></g><use href="#logo-rule"/><g class="logo-ink"><use href="#logo-word"/><use href="#logo-sub"/></g></svg><canvas aria-hidden="true"></canvas></div>
+</figure>
+
 <!-- 10. Lower your premium -->
 <section class="section alt" id="lower" aria-labelledby="lower-title">
   <div class="wrap">
@@ -1294,7 +1309,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
       <ul data-if="licenses" data-licenses style="margin:0"></ul>
       <p>© <span id="year">2026</span> Foresight Insurance Group. All rights reserved.</p>
     </div>
-    <svg class="wordmark" viewBox="510 152 949 240" aria-hidden="true" focusable="false"><use href="#logo-word"/></svg>
+    <div class="sign wordmark" data-view="486 128 997 292" data-part="word" data-finish="paint" data-depth="10" aria-hidden="true"><svg viewBox="486 128 997 292" focusable="false"><use href="#logo-word"/></svg><canvas></canvas></div>
   </div>
 </footer>
 
@@ -2863,6 +2878,261 @@ void main(){
     return { P, K, marks, render, size, pad, readTheme, drawBrand, gl, set drive(v){ driven = v; }, get drive(){ return driven; }, set spin(v){ spin = v; }, count: () => tris };
   }
 
+  /* ---------- 3D sign ---------- */
+  // The logo as raised metal letters on a wall, drawn live by the graphics card from the logo's own outlines,
+  // so there is still no picture file. The letters have thickness, bevelled edges, a brushed face and a shadow.
+  // The view shifts a little as the page scrolls or the pointer moves. Without WebGL2 the flat logo stays in place.
+  function initSign(){
+    const VB = [64, 89, 1467, 457];                 // the part of the logo drawing kept for the signs: the logo plus room for thickness and shadow
+    const REST = [-.2, -.3];                        // the resting view: a little from below and from the right, so the sides show
+    const hosts = $$(".sign").map(el => {
+      const v = (el.dataset.view || "").split(" ").map(Number);
+      return { el, cv: $("canvas", el), view: v.length === 4 && v.every(isFinite) ? v : VB, depth: +el.dataset.depth || 12,
+        chan: el.dataset.part === "word" ? [0, 0, 1] : [1, 0, 0], paint: el.dataset.finish === "paint", tilt: REST.slice(), aim: REST.slice(), px: 0, seen: false, drawn: false, dirty: false };
+    }).filter(h => h.cv);
+    if (!hosts.length || !window.WebGL2RenderingContext || !("IntersectionObserver" in window)) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ratio = () => Math.min(window.devicePixelRatio || 1, 2);
+    let gl = null, glc = null, loc = null, state = 0, raf = 0;      // state: 0 not built, 2 building, 1 ready, -1 not available
+
+    // A soft copy of the outlines. Its slope gives every edge a smooth, rounded bevel and tells the sides which way they face.
+    // Three passes of a running average, across and then down, come very close to a true soft blur.
+    function soften(a, w, h, r){
+      const b = new Float32Array(a.length), n = 2 * r + 1;
+      const pass = (src, dst, off, stride, len) => {
+        let sum = 0;
+        for (let i = -r; i <= r; i++) sum += src[off + Math.min(len - 1, Math.max(0, i)) * stride];
+        for (let i = 0; i < len; i++){
+          dst[off + i * stride] = sum / n;
+          sum += src[off + Math.min(len - 1, i + r + 1) * stride] - src[off + Math.max(0, i - r) * stride];
+        }
+      };
+      for (let t = 0; t < 3; t++){
+        for (let y = 0; y < h; y++) pass(a, b, y * w, 1, w);
+        for (let x = 0; x < w; x++) pass(b, a, x, w, h);
+      }
+      return Math.sqrt((n * n - 1) / 4);         // how soft it came out, in texels
+    }
+
+    // Everything in the shader is measured in the logo drawing's own units, so one sign looks the same at any size.
+    const VS = `#version 300 es
+void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+    const FS = `#version 300 es
+precision highp float;
+uniform sampler2D uMask, uSoft;      // red: every raised shape, green: the gold parts, blue: the word alone. Then the soft copy of the red.
+uniform vec4 uView;                  // the part of the drawing this canvas shows
+uniform vec4 uMap;                   // where the texture starts, its texels per unit, and how soft the soft copy is
+uniform vec3 uChan;                  // which shapes this sign is made of
+uniform vec2 uRes, uTex, uTilt;      // canvas size, texture size, and how far a raised point shifts per unit of height
+uniform float uDepth;                // thickness of the letters
+uniform vec4 uPaint;                 // a painted finish in this colour when its last value is 1; satin metal when it is 0
+out vec4 o;
+const vec3 SUN = vec3(-.46, -.62, .64);    // the main light: up, to the left and in front of the wall
+float S, LOD, T;
+vec2 uv(vec2 p){ return (p - uMap.xy) * uMap.z / uTex; }
+float cov(vec2 p, float lod){ return dot(textureLod(uMask, uv(p), lod).rgb, uChan); }
+float aa(float c){ return clamp((c - .5) * S + .5, 0., 1.); }
+float soft(vec2 p){ return texture(uSoft, uv(p)).r; }
+vec2 slope(vec2 p){ return vec2(soft(p + vec2(T, 0)) - soft(p - vec2(T, 0)), soft(p + vec2(0, T)) - soft(p - vec2(0, T))) / (2. * T); }   // points into the shape
+float hash(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.5); return fract(p.x * p.y); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+// The room the metal reflects: a dark floor, a pale ceiling with a long light, a warm lamp to the left, a cool window to the right.
+vec3 room(vec3 r, float rough){
+  float up = -r.y, w = mix(.12, .5, rough);
+  vec3 c = mix(vec3(.02, .024, .034), vec3(.3, .3, .31), smoothstep(-.55, .5, up));
+  c += vec3(1.9, 1.8, 1.6) * smoothstep(.5 - w, .5 + w, up);
+  c += vec3(.62, .56, .46) * exp(-pow((r.x + .5) / (w + .2), 2.)) * smoothstep(-.6, .2, up);
+  c += vec3(.5, .54, .6) * exp(-pow((r.x - .14) / (w + .2), 2.)) * smoothstep(-.5, .3, up);
+  c += vec3(.3, .29, .27) * smoothstep(.3, 1., r.z);
+  return c;
+}
+vec3 shade(vec3 N, vec3 V, vec3 F0, float rough){
+  float nv = max(dot(N, V), 0.);
+  vec3 L = normalize(SUN), H = normalize(L + V), R = reflect(-V, N);
+  float nl = max(dot(N, L), 0.), nh = max(dot(N, H), 0.), a2 = pow(rough, 4.), d = nh * nh * (a2 - 1.) + 1.;
+  float spec = min(a2 / (3.14159 * d * d), 14.) * nl;
+  if (uPaint.a > .5) return uPaint.rgb * (.5 + .62 * nl) + (room(R, .3) * .34 + spec * .08) * (.03 + .6 * pow(1. - nv, 5.));
+  vec3 F = F0 + (1. - F0) * pow(1. - nv, 5.);
+  return (room(R, rough) + spec * .3) * F;
+}
+void main(){
+  float ppu = uRes.x / uView.z;                                               // screen pixels per unit of the drawing
+  vec2 P = uView.xy + vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / ppu;    // this pixel on the wall, y down
+  T = 1. / uMap.z; S = max(1., ppu / uMap.z); LOD = max(0., log2(uMap.z / ppu));
+  // The eye is at a distance, so the view angle changes a little from one end of the sign to the other.
+  vec2 rel = (P - uView.xy - uView.zw * .5) / uView.z;
+  vec2 tilt = uTilt + rel / 6.;
+  vec3 V = normalize(vec3(-(uTilt + rel / 1.5), 1.));       // reflections change faster across the sign than the outlines do
+  // Front faces: flat, with a narrow rounded edge
+  vec2 q = P - tilt * uDepth;
+  vec3 m = textureLod(uMask, uv(q), LOD).rgb;
+  float aTop = aa(dot(m, uChan));
+  float gold = smoothstep(.3, .7, m.g);
+  vec3 top = vec3(0.);
+  if (aTop > 0.){
+    float fy = q.y * min(1.9, ppu * .55);                                     // brushing: fine lines along the sign, about two pixels thick
+    float brush = (vnoise(vec2(q.x * .017, fy)) - .5 + .5 * (vnoise(vec2(q.x * .07, fy * 2.1)) - .5)) * (1. - uPaint.a);
+    vec3 N = normalize(vec3(-slope(q) * 3.3 * uMap.w + vec2(0., brush * .03), 1.));
+    top = shade(N, V, mix(vec3(1., .79, .47), vec3(1., .63, .19), gold), .44 + brush * .06) * (1. + brush * .07);
+  }
+  // Sides: slices from just under the face down to the wall. The highest slice that is inside gives the point that shows.
+  float aSide = 0., hHit = -1.; vec2 qHit = P;
+  if (aTop < 1.){
+    for (int i = 1; i <= 16; i++){
+      float h = uDepth * (1. - float(i) / 16.);
+      vec2 s = P - tilt * h;
+      float a = aa(cov(s, LOD));
+      aSide = max(aSide, a);
+      if (hHit < 0. && a > .5){ hHit = h; qHit = s; }
+    }
+  }
+  vec3 side = vec3(0.);
+  if (aSide > 0.){
+    vec2 g = slope(qHit);
+    vec2 n = length(g) > 1e-5 ? -normalize(g) : normalize(tilt + 1e-4);       // the way this side faces
+    float lit = .2 + .5 * max(-n.y, 0.) + .36 * max(-n.x, 0.) + .22 * max(n.x, 0.) + .03 * max(n.y, 0.);
+    float deep = clamp(hHit / uDepth, 0., 1.);
+    vec3 tint = uPaint.a > .5 ? uPaint.rgb * 1.25 : mix(vec3(1., .74, .42), vec3(1., .6, .2), smoothstep(.3, .7, textureLod(uMask, uv(qHit), LOD).g));
+    side = tint * lit * mix(.55, 1., deep);                                   // darker toward the wall
+  }
+  float a = aTop + aSide * (1. - aTop);
+  vec3 col = (top * aTop + side * aSide * (1. - aTop)) / max(a, 1e-4);
+  // Bright parts roll off without losing their colour, and only the strongest highlights turn pale.
+  float peak = max(col.r, max(col.g, col.b)), lum = 1. - exp(-peak * .92);
+  col = col / max(peak, 1e-4) * lum;
+  col = mix(col, vec3(lum), .5 * smoothstep(.8, 1., lum) * (1. - uPaint.a));
+  // Shadow on the wall: the light is up and to the left, so the shadow falls down and to the right, soft at its edge.
+  float sh = 0.;
+  for (int i = 1; i <= 5; i++){
+    float h = uDepth * float(i) / 5.;
+    sh = max(sh, cov(P - vec2(.4, .6) * h, LOD + 1.3 + .45 * float(i)) * (1. - .1 * float(i)));
+  }
+  sh = max(sh, .5 * cov(P - vec2(.4, .62) * uDepth, LOD + 4.2));
+  float sa = .64 * smoothstep(.03, .82, sh) * (1. - a);
+  o = vec4(pow(col, vec3(1. / 2.2)) * a, a + sa);
+}`;
+
+    function build(){
+      const at = (sel, name) => { const e = $(sel); return e ? e.getAttribute(name) : null; }, shape = sel => new Path2D(at(sel, "d") || "");
+      if (!at("#logo-lion", "d") || !at("#logo-word", "d")) return false;
+      // Finer than the largest sign on this screen, so edges stay crisp, and no larger: a phone needs far less than a desktop.
+      const need = Math.max(0, ...hosts.map(h => h.el.getBoundingClientRect().width * ratio() / h.view[2]));
+      const k = Math.max(1, Math.min(1.75, (need || 1) * 1.6)), TW = Math.round(VB[2] * k), TH = Math.round(VB[3] * k);
+      // The logo's outlines, drawn large. Red marks every raised part, green the gold parts (lion, ring and rule), blue the word alone.
+      const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
+      c.width = TW; c.height = TH;
+      x.fillStyle = "#000"; x.fillRect(0, 0, TW, TH);
+      x.setTransform(k, 0, 0, k, -VB[0] * k, -VB[1] * k);
+      x.strokeStyle = x.fillStyle = "#ff0";
+      x.lineWidth = +at("#logo-ring", "stroke-width");
+      x.beginPath(); x.arc(+at("#logo-ring", "cx"), +at("#logo-ring", "cy"), +at("#logo-ring", "r"), 0, 7); x.stroke();
+      x.fill(shape("#logo-lion"), "evenodd");
+      x.fillRect(+at("#logo-rule", "x"), +at("#logo-rule", "y"), +at("#logo-rule", "width"), +at("#logo-rule", "height"));
+      x.fillStyle = "#f00";
+      x.fill(shape("#logo-sub"), "evenodd");
+      x.fillStyle = "#f0f";
+      x.fill(shape("#logo-word"), "evenodd");
+      const px = x.getImageData(0, 0, TW, TH).data, grid = new Float32Array(TW * TH);
+      for (let i = 0; i < grid.length; i++) grid[i] = px[i * 4] / 255;
+      const sigma = soften(grid, TW, TH, k < 1.25 ? 1 : 2) / k;
+      glc = document.createElement("canvas");
+      gl = glc.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+      if (!gl) return false;
+      const sh = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader"); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link");
+      gl.useProgram(prog);
+      loc = {};
+      ["uRes", "uView", "uTilt", "uDepth", "uChan", "uPaint"].forEach(n => { loc[n] = gl.getUniformLocation(prog, n); });
+      gl.uniform2f(gl.getUniformLocation(prog, "uTex"), TW, TH);
+      gl.uniform4f(gl.getUniformLocation(prog, "uMap"), VB[0], VB[1], k, sigma);
+      gl.uniform1i(gl.getUniformLocation(prog, "uMask"), 0); gl.uniform1i(gl.getUniformLocation(prog, "uSoft"), 1);
+      const tex = (unit, min) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
+      tex(0, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      tex(1, gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, TW, TH, 0, gl.RED, gl.FLOAT, grid);
+      if (gl.getError() !== gl.NO_ERROR) return false;
+      glc.addEventListener("webglcontextlost", ev => { ev.preventDefault(); state = -1; hosts.forEach(h => { h.drawn = false; h.el.classList.remove("live"); }); });
+      return true;
+    }
+
+    // Draw one sign at its size on screen, then hand the picture to the canvas on the page.
+    function draw(h){
+      const r = h.el.getBoundingClientRect();
+      if (r.width < 2) return;
+      const w = Math.min(4096, Math.round(r.width * ratio())), hh = Math.max(2, Math.round(w * h.view[3] / h.view[2]));
+      if (glc.width !== w || glc.height !== hh){ glc.width = w; glc.height = hh; }
+      if (h.cv.width !== w || h.cv.height !== hh){ h.cv.width = w; h.cv.height = hh; }
+      gl.viewport(0, 0, w, hh);
+      gl.uniform2f(loc.uRes, w, hh); gl.uniform4f(loc.uView, h.view[0], h.view[1], h.view[2], h.view[3]);
+      gl.uniform2f(loc.uTilt, h.tilt[0], h.tilt[1]); gl.uniform1f(loc.uDepth, h.depth); gl.uniform3f(loc.uChan, h.chan[0], h.chan[1], h.chan[2]);
+      let paint = [0, 0, 0, 0];
+      if (h.paint){
+        // a painted sign takes the colour the flat one has on this palette
+        const rgb = (getComputedStyle($("svg", h.el) || h.el).fill.match(/[\d.]+/g) || []).slice(0, 3).map(v => Math.pow(v / 255, 2.2));
+        if (rgb.length === 3) paint = [rgb[0], rgb[1], rgb[2], 1];
+      }
+      gl.uniform4f(loc.uPaint, paint[0], paint[1], paint[2], paint[3]);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const c2 = h.cv.getContext("2d");
+      c2.clearRect(0, 0, w, hh); c2.drawImage(glc, 0, 0);
+      if (!h.drawn){ h.drawn = true; h.el.classList.add("live"); }
+    }
+    // Where the view should rest: a sign low on the screen is seen from above, one high on the screen from below.
+    function aim(h){
+      if (reduce) return;
+      const r = h.el.getBoundingClientRect(), vh = window.innerHeight || 1;
+      const y = Math.max(-1, Math.min(1, ((r.top + r.bottom) / 2 - vh / 2) / (vh / 2)));
+      h.aim[0] = REST[0] - h.px * .28; h.aim[1] = REST[1] + y * .3;
+    }
+    function frame(){
+      raf = 0;
+      if (state !== 1) return;
+      let moving = false;
+      hosts.forEach(h => {
+        if (!h.seen) return;
+        const dx = h.aim[0] - h.tilt[0], dy = h.aim[1] - h.tilt[1], still = Math.abs(dx) + Math.abs(dy) < .002;
+        if (still && h.drawn && !h.dirty) return;
+        if (reduce || still){ h.tilt[0] = h.aim[0]; h.tilt[1] = h.aim[1]; } else { h.tilt[0] += dx * .14; h.tilt[1] += dy * .14; moving = true; }
+        h.dirty = false;
+        draw(h);
+      });
+      if (moving) kick();
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const refresh = () => { hosts.forEach(h => { if (h.seen) aim(h); }); kick(); };
+
+    const io = new IntersectionObserver(list => {
+      list.forEach(e => { const h = hosts.find(k => k.el === e.target); if (!h) return; h.seen = e.isIntersecting; if (h.seen) h.dirty = true; });
+      if (state === 0 && hosts.some(h => h.seen)){
+        // Build on first approach, in a quiet moment, so scrolling never waits for it.
+        state = 2;
+        const go = () => {
+          try { state = build() ? 1 : -1; } catch (err) { state = -1; }
+          if (state === 1){ hosts.forEach(h => { aim(h); h.tilt[0] = h.aim[0]; h.tilt[1] = h.aim[1]; }); kick(); }
+        };
+        if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 700 }); else setTimeout(go, 60);
+      } else if (state === 1) refresh();
+    }, { rootMargin: "600px 0px" });
+    hosts.forEach(h => {
+      io.observe(h.el);
+      if ("ResizeObserver" in window) new ResizeObserver(() => { h.dirty = true; if (state === 1) kick(); }).observe(h.el);
+      if (!reduce){
+        h.el.addEventListener("pointermove", ev => { if (ev.pointerType === "touch") return; const r = h.el.getBoundingClientRect(); h.px = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - .5) * 2)); if (state === 1) refresh(); });
+        h.el.addEventListener("pointerleave", () => { h.px = 0; if (state === 1) refresh(); });
+      }
+    });
+    if (!reduce) window.addEventListener("scroll", () => { if (state === 1 && hosts.some(h => h.seen)) refresh(); }, { passive: true });
+  }
+
   function initTour(){
     const tour = $(".tour"), header = $(".site-header");
     if (!tour) return;
@@ -2874,6 +3144,7 @@ void main(){
 
   applySettings();
   initTour();
+  try { initSign(); } catch (err) {}
   initMenu();
   initEstimator();
   initTabs();
