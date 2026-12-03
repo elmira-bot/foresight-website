@@ -282,10 +282,20 @@ section[id],[id].anchor{scroll-margin-top:92px}
 .est-row{padding:16px 24px;border:0;border-bottom:1px solid var(--rule);margin:0;min-width:0}
 .est-row legend{padding:0;float:left;width:100%;margin-bottom:10px}
 .est-row legend + *{clear:both}
-.est-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
-.est-top output{font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:0;cursor:pointer}
-.range-ends{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.est-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.est-count{display:inline-flex;align-items:baseline;gap:8px;font-weight:700;font-size:1.02rem}
+.est-count input{width:5.4em;min-height:42px;padding:7px 10px;font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield;appearance:textfield}
+.est-count input::-webkit-outer-spin-button,.est-count input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* Slider: one look in every browser, so the numbers under it line up with the handle */
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;--f:0;--thumb:24px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--f)),var(--line) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:var(--thumb);height:var(--thumb);margin-top:-9px;border-radius:50%;background:var(--card);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);height:var(--thumb);border-radius:50%;background:var(--card);border:2px solid var(--ink);box-shadow:var(--shadow-s)}
+.range-ends{position:relative;height:1.4em;margin-top:2px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.range-ends span{position:absolute;top:0;left:calc(12px + (100% - 24px) * var(--p));translate:-50% 0}
+.est-row .hint{margin:6px 0 0;font-size:.82rem}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--tint);border:1px solid var(--rule);border-radius:var(--radius)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .seg label{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 6px;min-height:50px;text-align:center;cursor:pointer;font-weight:600;font-size:.92rem;line-height:1.2;border-radius:calc(var(--radius) - 4px);transition:background-color .2s,color .2s}
@@ -302,6 +312,10 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:0;cursor
 .est-lines{margin:14px 0 0;padding:0;list-style:none;font-size:.86rem;font-variant-numeric:tabular-nums}
 .est-lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--rule);color:var(--muted)}
 .est-lines li span:last-child{text-align:right;color:var(--ink);font-weight:600}
+/* The worksheet: the same sum the price comes from, one line per step. Result lines are heavier. */
+.est-calc{margin-top:18px}
+.est-lines li.sum{color:var(--ink);font-weight:700;border-top-color:color-mix(in srgb,var(--ink) 50%,transparent)}
+.est-lines li.sum span:last-child{font-weight:700;font-size:1rem}
 .est-foot{padding:14px 24px 24px;display:grid;gap:16px}
 .est-foot .btn{background:var(--ink);border-color:var(--ink);color:var(--page)}
 .est-foot .btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--page));border-color:transparent;translate:0 -1px}
@@ -694,46 +708,51 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
       <div class="est-row">
         <div class="est-top">
           <label class="label" for="est-units">Power units</label>
-          <output id="est-units-out" for="est-units">3 trucks</output>
+          <span class="est-count"><input type="number" id="est-units" min="1" max="500" step="1" value="3" inputmode="numeric" aria-describedby="est-units-hint"><span id="est-units-word" aria-hidden="true">trucks</span></span>
         </div>
-        <input type="range" id="est-units" min="1" max="25" step="1" value="3" aria-describedby="est-units-out">
-        <div class="range-ends" aria-hidden="true"><span>1</span><span>25</span></div>
+        <input type="range" id="est-range" min="0" max="45" step="1" value="2" aria-label="Power units, slider" aria-valuetext="3 trucks">
+        <div class="range-ends" id="est-ends" aria-hidden="true"></div>
+        <p class="hint" id="est-units-hint">Slide, or type a number from 1 to <span id="est-max">500</span>.</p>
       </div>
       <fieldset class="est-row">
         <legend class="label">Radius of operation</legend>
         <div class="seg">
-          <input type="radio" name="est-radius" id="er-local" value="0.85"><label for="er-local">Local<span>under 100 mi · ×0.85</span></label>
-          <input type="radio" name="est-radius" id="er-regional" value="1" checked><label for="er-regional">Regional<span>100–500 mi · ×1</span></label>
-          <input type="radio" name="est-radius" id="er-long" value="1.2"><label for="er-long">Long haul<span>500+ mi · ×1.2</span></label>
+          <input type="radio" name="est-radius" id="er-local" value="0.85"><label for="er-local" data-name="local">Local<span>under 100 mi · ×0.85</span></label>
+          <input type="radio" name="est-radius" id="er-regional" value="1" checked><label for="er-regional" data-name="regional">Regional<span>100–500 mi · ×1</span></label>
+          <input type="radio" name="est-radius" id="er-long" value="1.2"><label for="er-long" data-name="long haul">Long haul<span>500+ mi · ×1.2</span></label>
         </div>
       </fieldset>
       <fieldset class="est-row">
         <legend class="label">Coverage</legend>
         <div class="seg">
-          <input type="radio" name="est-cov" id="ec-liab" value="1" checked><label for="ec-liab">Liability<span>×1</span></label>
-          <input type="radio" name="est-cov" id="ec-cargo" value="1.12"><label for="ec-cargo">+ Cargo<span>×1.12</span></label>
-          <input type="radio" name="est-cov" id="ec-full" value="1.35"><label for="ec-full">Full package<span>×1.35</span></label>
+          <input type="radio" name="est-cov" id="ec-liab" value="1" checked><label for="ec-liab" data-name="liability">Liability<span>×1</span></label>
+          <input type="radio" name="est-cov" id="ec-cargo" value="1.12"><label for="ec-cargo" data-name="liability and cargo">+ Cargo<span>×1.12</span></label>
+          <input type="radio" name="est-cov" id="ec-full" value="1.35"><label for="ec-full" data-name="full package">Full package<span>×1.35</span></label>
         </div>
       </fieldset>
       <div class="est-row">
         <p class="label" style="margin-bottom:8px">Years in business</p>
-        <label class="check"><input type="checkbox" id="est-new"><span>New authority, under two years in business <span class="muted mono" style="font-size:.8rem">+25%</span></span></label>
+        <label class="check"><input type="checkbox" id="est-new"><span>New authority, under two years in business <span class="muted mono" id="est-new-pct" style="font-size:.8rem">+25%</span></span></label>
       </div>
-      <div class="est-result" aria-live="polite" aria-atomic="true">
+      <div class="est-result">
         <p class="label">Illustrative monthly premium</p>
         <p class="est-total"><span id="est-total">$2,550</span> <small>/ month</small></p>
         <p><span id="est-per" class="mono" style="font-weight:600">$850</span> per truck per month <span class="muted">(illustrative)</span></p>
+        <p class="sr-only" role="status" id="est-say"></p>
+        <div class="est-calc">
+          <p class="label" id="est-calc-title">How this figure is worked out</p>
+          <ul class="est-lines" id="est-lines" aria-labelledby="est-calc-title"></ul>
+        </div>
         <figure class="est-chart">
           <figcaption><span class="label">Per-truck price by fleet size</span><span class="label">Illustrative</span></figcaption>
           <div class="ec-wrap" id="ec-wrap">
-            <svg id="ec-svg" role="img" aria-labelledby="ec-desc"><desc id="ec-desc">Step chart of the illustrative monthly price per truck for 1 to 25 trucks with the options above. The price drops 5% at 5 trucks and 10% at 10 trucks. Click a point to set the number of trucks.</desc></svg>
+            <svg id="ec-svg" role="img" aria-labelledby="ec-desc"><desc id="ec-desc">Step chart of the illustrative monthly price per truck for 1 to 500 trucks with the options above. The price is 5% lower from 5 trucks and 10% lower from 10 trucks. Click a point to set the number of trucks.</desc></svg>
             <div class="tip" id="ec-tip" hidden></div>
           </div>
         </figure>
-        <ul class="est-lines" id="est-lines"></ul>
       </div>
       <div class="est-foot">
-        <p class="fine">All figures are illustrative. They use a sample base of $850 per truck per month. Your real price depends on your drivers, loss history, equipment, freight, garaging state and the insurer. This is not an offer of insurance.</p>
+        <p class="fine">All figures are illustrative. They use a sample base of <span id="est-base">$850</span> per truck per month. Your real price depends on your drivers, loss history, equipment, freight, garaging state and the insurer. This is not an offer of insurance.</p>
         <button class="btn" type="button" id="est-use">Start a quote with these answers <span class="arrow" aria-hidden="true">→</span></button>
       </div>
     </aside>
@@ -1303,7 +1322,18 @@ const SETTINGS = {
   licenses: [],         // e.g. [{ label: "Texas agency license", number: "0000000" }]
   insurers: [],         // appointed insurers, e.g. ["Insurer A", "Insurer B"]
   quoteTurnaround: "",  // e.g. "1 to 2 business days"
-  formEndpoint: ""      // URL that accepts a JSON POST. Empty = form is not connected and nothing is sent.
+  formEndpoint: "",     // URL that accepts a JSON POST. Empty = form is not connected and nothing is sent.
+
+  // The estimator works only from these numbers. They are sample values: put your own here.
+  // Sum: base price x radius x coverage x new authority, less the fleet discount = price per truck per month.
+  estimator: {
+    basePerTruck: 850,                                    // dollars per truck per month: liability, regional, two years or more in business
+    maxTrucks: 500,                                       // the largest fleet the slider goes to
+    radius: { local: 0.85, regional: 1, long: 1.2 },      // each one multiplies the base price
+    coverage: { liability: 1, cargo: 1.12, full: 1.35 },  // liability only, liability and cargo, full package
+    newAuthority: 1.25,                                   // under two years in business: 1.25 adds 25%
+    fleetDiscounts: [ { from: 5, off: 5 }, { from: 10, off: 10 } ]   // percent off each truck, from that many trucks up
+  }
 };
 
 (function(){
@@ -1355,9 +1385,23 @@ const SETTINGS = {
   }
 
   /* ---------- Estimator ---------- */
-  const BASE = 850;
+  // Every number comes from SETTINGS.estimator. The buttons show the factors the sum uses,
+  // and the worksheet under the price repeats the sum line by line, so anyone can check it.
+  const EST = SETTINGS.estimator;
+  const MAX = Math.max(2, Math.round(EST.maxTrucks));
+  const TIERS = EST.fleetDiscounts.filter(d => d.from > 1 && d.from <= MAX && d.off > 0).sort((a, b) => a.from - b.from);
   const money = n => "$" + Math.round(n).toLocaleString("en-US");
-  let shown = null, raf = 0;
+  const trucks = n => n.toLocaleString("en-US") + (n === 1 ? " truck" : " trucks");
+  // The slider stops at every truck up to 25, then in wider steps up to the largest fleet.
+  const STOPS = [];
+  for (let n = 1; n <= MAX; n += n < 25 ? 1 : n < 50 ? 5 : n < 100 ? 10 : n < 250 ? 25 : 50) STOPS.push(n);
+  if (STOPS[STOPS.length - 1] !== MAX) STOPS.push(MAX);
+  const LAST = STOPS.length - 1;
+  // Where a fleet size sits on that scale: the number of its stop, with fractions for sizes between two stops.
+  const posOf = n => { let i = 0; while (i < LAST - 1 && STOPS[i + 1] <= n) i++; return i + (n - STOPS[i]) / (STOPS[i + 1] - STOPS[i]); };
+  const tierOf = n => TIERS.filter(d => n >= d.from).pop() || null;
+  const perTruck = (n, r, c, auth) => { const t = tierOf(n); return EST.basePerTruck * r * c * auth * (1 - (t ? t.off : 0) / 100); };
+  let units = 3, shown = null, raf = 0, sayTimer = 0;
   function tween(el, to){
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (shown === null || reduce){ shown = to; el.textContent = money(to); return; }
@@ -1371,39 +1415,53 @@ const SETTINGS = {
     raf = requestAnimationFrame(step);
   }
   function estimate(){
-    const units = +$("#est-units").value;
-    const r = +$("input[name=est-radius]:checked").value;
-    const c = +$("input[name=est-cov]:checked").value;
-    const isNew = $("#est-new").checked;
-    const auth = isNew ? 1.25 : 1;
-    const disc = units >= 10 ? 0.90 : units >= 5 ? 0.95 : 1;
-    const per = BASE * r * c * auth * disc;
-    const total = per * units;
-    $("#est-units-out").textContent = units + (units === 1 ? " truck" : " trucks");
+    const rEl = $("input[name=est-radius]:checked"), cEl = $("input[name=est-cov]:checked");
+    const r = +rEl.value, c = +cEl.value, isNew = $("#est-new").checked, auth = isNew ? EST.newAuthority : 1, tier = tierOf(units);
+    // The price per truck is rounded to the dollar first, so "per truck × trucks" on the page is exact.
+    const per = Math.round(perTruck(units, r, c, auth)), total = per * units;
     tween($("#est-total"), total);
     $("#est-per").textContent = money(per);
-    const lines = [
-      ["Base per truck", money(BASE)],
-      ["Radius", "×" + r.toFixed(2)],
-      ["Coverage", "×" + c.toFixed(2)],
-      ["New authority", isNew ? "+25%" : "none"],
-      ["Fleet discount", disc === 1 ? "none (5+ trucks: 5% off)" : (disc === .95 ? "5% off (5+ trucks)" : "10% off (10+ trucks)")]
+    $("#est-units-word").textContent = units === 1 ? "truck" : "trucks";
+    const name = el => $(`label[for=${el.id}]`).dataset.name, times = f => "× " + (+f).toFixed(2);
+    const rows = [
+      ["Base price per truck", money(EST.basePerTruck)],
+      ["Radius: " + name(rEl), times(r)],
+      ["Coverage: " + name(cEl), times(c)],
+      ["New authority", isNew ? times(EST.newAuthority) : "no change"],
+      ["Fleet discount", tier ? "− " + tier.off + "% (" + tier.from + "+ trucks)" : TIERS.length ? "none (" + TIERS[0].off + "% off from " + TIERS[0].from + " trucks)" : "none"],
+      ["Per truck, per month", money(per), 1],
+      ["Trucks", "× " + units.toLocaleString("en-US")],
+      ["Per month", money(total), 1],
+      ["Per year (12 months)", money(total * 12)]
     ];
+    const list = $("#est-lines");
+    list.innerHTML = "";
+    rows.forEach(([a, b, sum]) => { const li = document.createElement("li"); if (sum) li.className = "sum"; li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = a; li.children[1].textContent = b; list.appendChild(li); });
     drawChart(units, r, c, auth);
-    $("#est-lines").innerHTML = "";
-    lines.forEach(([a,b]) => { const li = document.createElement("li"); li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = a; li.children[1].textContent = b; $("#est-lines").appendChild(li); });
+    // One spoken summary after the controls settle, instead of reading every step of a drag.
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { $("#est-say").textContent = `${trucks(units)}: ${money(total)} per month, ${money(per)} per truck per month. Illustrative.`; }, 600);
   }
-  const discOf = n => n >= 10 ? 0.90 : n >= 5 ? 0.95 : 1;
+  function setUnits(n, from){
+    units = Math.max(1, Math.min(MAX, Math.round(+n) || 1));
+    const num = $("#est-units"), range = $("#est-range"), at = Math.round(posOf(units));
+    if (from !== "typed") num.value = units;
+    if (from !== "slid") range.value = at;
+    range.style.setProperty("--f", at / LAST);
+    range.setAttribute("aria-valuetext", trucks(units));
+    estimate();
+  }
   let chartArgs = null;
-  function drawChart(units, r, c, auth){
-    chartArgs = [units, r, c, auth];
+  function drawChart(n0, r, c, auth){
+    chartArgs = [n0, r, c, auth];
     const svg = $("#ec-svg"), wrap = $("#ec-wrap");
     const W = Math.max(240, wrap.clientWidth || 320), H = 150;
-    const m = { l: 44, r: 8, t: 22, b: 22 };
-    const pt = n => BASE * r * c * auth * discOf(n);
-    const hi = pt(1), lo = pt(25);
+    const m = { l: 48, r: 10, t: 22, b: 22 };
+    const pt = n => Math.round(perTruck(n, r, c, auth));
+    const marks = [1].concat(TIERS.map(t => t.from), [MAX]).map(pt);
+    const hi = Math.max(...marks), lo = Math.min(...marks);
     const y0 = Math.floor(lo * 0.88 / 50) * 50, y1 = Math.ceil(hi * 1.04 / 50) * 50;
-    const x = n => m.l + (n - 1) / 24 * (W - m.l - m.r);
+    const x = n => m.l + posOf(n) / LAST * (W - m.l - m.r);
     const y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
     const NS = "http://www.w3.org/2000/svg";
     const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
@@ -1414,14 +1472,15 @@ const SETTINGS = {
       g.append(el("line", { class:"grid", x1:m.l, x2:W - m.r, y1:y(v), y2:y(v) }));
       g.append(el("text", { class:"axis-t", x:m.l - 6, y:y(v) + 3, "text-anchor":"end" }, money(v)));
     });
-    [1,5,10,15,20,25].forEach(n => g.append(el("text", { class:"axis-t", x:x(n), y:H - 6, "text-anchor": n === 1 ? "start" : n === 25 ? "end" : "middle" }, n)));
-    const d = `M${x(1)},${y(pt(1))} H${x(5)} V${y(pt(5))} H${x(10)} V${y(pt(10))} H${x(25)}`;
+    [1, 5, 10, 25, 100, MAX].filter((n, i, a) => n <= MAX && a.indexOf(n) === i).forEach(n => g.append(el("text", { class:"axis-t", x:x(n), y:H - 6, "text-anchor": n === 1 ? "start" : n === MAX ? "end" : "middle" }, n)));
+    let d = `M${x(1)},${y(pt(1))}`;
+    TIERS.forEach(t => { d += ` H${x(t.from)} V${y(pt(t.from))}`; });
+    d += ` H${x(MAX)}`;
     g.append(el("path", { class:"area", d: d + ` V${y(y0)} H${x(1)} Z` }));
     g.append(el("path", { class:"line", d }));
-    g.append(el("text", { class:"ann", x:x(5) + 4, y:y(pt(5)) - 6 }, "5% off"));
-    g.append(el("text", { class:"ann", x:x(10) + 4, y:y(pt(10)) - 6 }, "10% off"));
-    g.append(el("line", { class:"drop", x1:x(units), x2:x(units), y1:y(pt(units)) + 6, y2:y(y0) }));
-    g.append(el("circle", { class:"dot", cx:x(units), cy:y(pt(units)), r:5 }));
+    TIERS.forEach(t => g.append(el("text", { class:"ann", x:x(t.from) + 4, y:y(pt(t.from)) - 6 }, t.off + "% off")));
+    g.append(el("line", { class:"drop", x1:x(n0), x2:x(n0), y1:y(pt(n0)) + 6, y2:y(y0) }));
+    g.append(el("circle", { class:"dot", cx:x(n0), cy:y(pt(n0)), r:5 }));
     const hover = el("g", { visibility:"hidden" });
     const cross = el("line", { class:"cross", y1:m.t - 8, y2:y(y0) });
     const hdot = el("circle", { class:"hdot", r:5 });
@@ -1429,36 +1488,52 @@ const SETTINGS = {
     const hit = el("rect", { x:m.l, y:0, width:W - m.l - m.r, height:H, fill:"transparent" });
     g.append(hit); svg.append(g);
     const tip = $("#ec-tip");
-    const nAt = ev => { const b = svg.getBoundingClientRect(); const px = (ev.clientX - b.left) * W / b.width; return Math.max(1, Math.min(25, Math.round((px - m.l) / (W - m.l - m.r) * 24 + 1))); };
+    const nAt = ev => { const b = svg.getBoundingClientRect(); const px = (ev.clientX - b.left) * W / b.width; return STOPS[Math.max(0, Math.min(LAST, Math.round((px - m.l) / (W - m.l - m.r) * LAST)))]; };
     hit.addEventListener("pointermove", ev => {
       const n = nAt(ev), v = pt(n), b = svg.getBoundingClientRect();
       cross.setAttribute("x1", x(n)); cross.setAttribute("x2", x(n));
       hdot.setAttribute("cx", x(n)); hdot.setAttribute("cy", y(v));
       hover.setAttribute("visibility", "visible");
       tip.hidden = false;
-      tip.textContent = `${n} ${n === 1 ? "truck" : "trucks"} · ${money(v)}/truck · ${money(v * n)}/mo`;
+      tip.textContent = `${trucks(n)} · ${money(v)}/truck · ${money(v * n)}/mo`;
       const left = x(n) * b.width / W, half = tip.offsetWidth / 2;
       tip.style.left = Math.max(half, Math.min(b.width - half, left)) + "px";
       tip.style.top = (y(v) * b.height / H) + "px";
     });
     hit.addEventListener("pointerleave", () => { hover.setAttribute("visibility", "hidden"); tip.hidden = true; });
-    hit.addEventListener("click", ev => { $("#est-units").value = nAt(ev); estimate(); });
+    hit.addEventListener("click", ev => setUnits(nAt(ev)));
   }
 
   function initEstimator(){
+    const num = $("#est-units"), range = $("#est-range");
+    // Put the settings on the page: the factor on each button, the surcharge, the base price and the largest fleet.
+    const factor = (id, f) => { const s = $("span", $(`label[for=${id}]`)); $("#" + id).value = f; s.textContent = s.textContent.replace(/×[\d.]+/, "×" + f); };
+    factor("er-local", EST.radius.local); factor("er-regional", EST.radius.regional); factor("er-long", EST.radius.long);
+    factor("ec-liab", EST.coverage.liability); factor("ec-cargo", EST.coverage.cargo); factor("ec-full", EST.coverage.full);
+    $("#est-new-pct").textContent = "+" + Math.round((EST.newAuthority - 1) * 100) + "%";
+    $("#est-base").textContent = money(EST.basePerTruck);
+    $("#est-max").textContent = MAX;
+    $("#ec-desc").textContent = `Step chart of the illustrative monthly price per truck for 1 to ${MAX} trucks with the options above.` + (TIERS.length ? " The price is " + TIERS.map(t => `${t.off}% lower from ${t.from} trucks`).join(" and ") + "." : "") + " Click a point to set the number of trucks.";
+    num.max = MAX; range.max = LAST;
+    const ends = $("#est-ends");
+    [1, 10, 25, 100, MAX].filter((n, i, a) => n <= MAX && a.indexOf(n) === i).forEach(n => { const s = document.createElement("span"); s.textContent = n; s.style.setProperty("--p", posOf(n) / LAST); ends.appendChild(s); });
+    range.addEventListener("input", () => setUnits(STOPS[+range.value], "slid"));
+    // Typing: a whole number from 1 up counts at once; anything larger than the limit becomes the limit.
+    num.addEventListener("input", () => { const v = num.value.trim(); if (!/^\d+$/.test(v) || +v < 1) return; if (+v > MAX) num.value = MAX; setUnits(Math.min(MAX, +v), "typed"); });
+    num.addEventListener("change", () => { num.value = units; });
     if ("ResizeObserver" in window) new ResizeObserver(() => chartArgs && drawChart(...chartArgs)).observe($("#ec-wrap"));
-    ["#est-units","#est-new"].forEach(s => $(s).addEventListener("input", estimate));
+    $("#est-new").addEventListener("input", estimate);
     $$("input[name=est-radius], input[name=est-cov]").forEach(el => el.addEventListener("change", estimate));
-    estimate();
+    setUnits(+num.value || 3);
     $("#est-use").addEventListener("click", () => {
       const f = $("#request");
       setType("quote");
-      f.elements.units.value = $("#est-units").value;
+      f.elements.units.value = units;
       const rv = $("input[name=est-radius]:checked").id;
       const map = { "er-local":"Local, under 100 miles", "er-regional":"Regional, 100 to 500 miles", "er-long":"Long haul, over 500 miles" };
       $$("input[name=radius]", f).forEach(i => i.checked = i.value === map[rv]);
       if ($("#est-new").checked) $$("input[name=op]", f).forEach(i => i.checked = i.value === "new");
-      else if (+$("#est-units").value >= 2 && !$("input[name=op]:checked", f)) $$("input[name=op]", f).forEach(i => i.checked = i.value === (+$("#est-units").value > 20 ? "fleet-large" : "fleet-small"));
+      else if (units >= 2 && !$("input[name=op]:checked", f)) $$("input[name=op]", f).forEach(i => i.checked = i.value === (units > 20 ? "fleet-large" : "fleet-small"));
       saveDraft();
       goTo(1, true);
     });
