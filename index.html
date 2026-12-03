@@ -4,480 +4,559 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foresight Insurance Group · Commercial trucking insurance</title>
-<meta name="description" content="Foresight Insurance Group is an insurance agency for trucking businesses. We place liability, cargo and physical damage coverage for owner-operators, new authorities and fleets, and handle filings and certificates.">
+<meta name="description" content="Foresight Insurance Group is an insurance agency for trucking businesses. We place liability, cargo, physical damage and workers' comp coverage for owner-operators, new authorities and fleets, and handle filings and certificates.">
 <link rel="canonical" href="https://foresighttruckinginsurance.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foresight Insurance Group">
 <meta property="og:title" content="Foresight Insurance Group · Commercial trucking insurance">
-<meta property="og:description" content="Liability, cargo and physical damage for your trucks, placed with insurers who write trucking. Filings and certificates handled.">
+<meta property="og:description" content="Liability, cargo, physical damage and workers' comp for trucking businesses, placed with insurers who write trucking. Filings and certificates handled.">
 <meta property="og:url" content="https://foresighttruckinginsurance.com/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0E1B33" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#060C1A" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E1B33'/%3E%3Cpath d='M10 7h13v4h-8.5v3.5H21v4h-6.5V25H10z' fill='%23F6F2E9'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%23D8BE8A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#09214A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051230" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309214A'/%3E%3Cpath d='M16 4.2 26.4 7.7v8.4c0 6.5-4.3 11.2-10.4 13.7C9.9 27.3 5.6 22.6 5.6 16.1V7.7Z' fill='%23FFFFFF'/%3E%3Cpath d='M15.1 11h1.8L22.6 28.5 16 31.2 9.4 28.5Z' fill='%2309214A'/%3E%3Cpath d='M16 27.6v-3.4M16 21.8v-2.6M16 17.2v-1.8' fill='none' stroke='%23D22239' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#FAF8F4; --card:#FFFFFF; --ink:#0E1B33; --muted:#5A6377; --rule:#DDD8CD;
-  --accent:#D8BE8A; --accent-edge:#BFA067; --on-accent:#0E1B33;
-  --band:#0E1B33; --on-band:#F6F2E9; --band-muted:#AEB6C8; --band-rule:#26365A;
-  --shadow:#0E1B33; --err:#A3261B; --ok:#1F6B4A; --wordmark:#18284A;
-  --logo-bg:#0E1B33; --logo-edge:#0E1B33; --est-shadow:#0E1B33;
-  --radius:4px;
-  --f-head:"Playfair Display", "Didot", "Bodoni 72", Georgia, "Times New Roman", serif;
-  --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Colour: red, white and blue */
+  --page:#FFFFFF; --tint:#F3F6FB; --card:#FFFFFF;
+  --ink:#0A2148; --muted:#55627B; --rule:#E2E8F1; --line:#CCD6E5; --field:#7B88A2;
+  --accent:#BFD4F4; --accent-hi:#D9E6FA; --accent-edge:#8DAEE0; --on-accent:#0A2148; --label:#B31942; --accent-ink:#1F55A8;
+  --cta:#D22239; --cta-hi:#B81B31; --cta-edge:#8E1226; --on-cta:#FFFFFF; --cta-sheen:rgba(255,255,255,.2);
+  --mark:#D22239; --mark-band:#E23A52; --mark-h:2px; --hl-ink:var(--on-band); --hl-bar:#D22239;
+  --open-bg:#FFFFFF; --open-ink:#0A2148; --open-label:#B31942;
+  --logo:#FFFFFF; --logo-sun:#E23A52; --mk-bg:#D22239; --mk-ink:#FFFFFF; --mk-edge:#FFFFFF; --mk-line:#E23A52;
+  --band:#09214A; --band-deep:#061838; --band-hi:#1A4A94; --on-band:#FFFFFF; --band-muted:#BAC7DF; --band-rule:#1F3D73; --band-card:rgba(255,255,255,.05);
+  --err:#A3261B; --ok:#1F6B4A; --wordmark:#10305F;
+  --rig-trim:#C4122F; --rig-metal:0; --rig-glow:#FFE9BF; --rig-name:#0A2A5E; --rig-sub:#B31942; --rig-sun:#D22239;
+  --shadow-s:0 1px 2px rgba(9,33,74,.05),0 6px 16px -8px rgba(9,33,74,.12);
+  --shadow-m:0 1px 2px rgba(9,33,74,.05),0 22px 46px -22px rgba(9,33,74,.26);
+  --shadow-l:0 2px 6px rgba(3,10,26,.2),0 46px 90px -36px rgba(3,10,26,.75);
+  --radius:14px; --radius-s:10px; --radius-l:20px;
+  --focus:var(--ink); --btn-ink:var(--ink);
+  /* Type */
+  --f-head:"Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-title:var(--f-head); --f-sub:var(--f-head); --f-brand:var(--f-head);
+  --w-h1:600; --w-h2:600; --w-title:600; --w-sub:600; --w-brand:700; --w-wm:700;
+  --ls-h1:-0.035em; --ls-h2:-0.03em; --ls-title:-0.02em; --ls-sub:-0.015em; --ls-brand:-0.015em; --ls-wm:-0.05em;
+  --lh-h1:1.08; --lh-h2:1.14;
+  --s-h1:clamp(2.3rem,4.7vw,3.8rem); --s-h2:clamp(1.8rem,3.2vw,2.65rem); --s-title:clamp(1.25rem,1.9vw,1.42rem); --s-brand:1.04rem; --s-wm:clamp(3rem,19vw,14.7rem);
+  --hl-style:normal; --hl-weight:600;
   --wrap:1180px; --gutter:clamp(16px,4vw,40px);
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --page:#0A1326; --card:#111D36; --ink:#EEF0F5; --muted:#9CA6BD; --rule:#283656;
-    --accent:#E3CD9F; --accent-edge:#E3CD9F; --on-accent:#0E1B33;
-    --band:#060C1A; --on-band:#EEF0F5; --band-muted:#9CA6BD; --band-rule:#1B2846;
-    --shadow:#060C1A; --err:#FF8F80; --ok:#7FD4AA; --wordmark:#0F1A33;
-    --logo-bg:#060C1A; --logo-edge:#283656; --est-shadow:#283656;
+    --page:#071634; --tint:#0A1C40; --card:#0F2550;
+    --ink:#EEF2FA; --muted:#9FAECB; --rule:#1E3460; --line:#2B4474; --field:#6F82A8;
+    --accent:#C5D8F6; --accent-hi:#DCE8FB; --accent-edge:#93B2E3; --on-accent:#09214A; --label:#C5D8F6; --accent-ink:#C5D8F6;
+    --cta:#DA2B45; --cta-hi:#C22039; --cta-edge:#5E0B19; --mark:#E23A52;
+    --open-bg:#EEF2FA; --open-ink:#09214A;
+    --band:#051230; --band-deep:#030C22; --band-hi:#12336F; --on-band:#EEF2FA; --band-muted:#9FAECB; --band-rule:#1A2F5A; --band-card:rgba(255,255,255,.04);
+    --err:#FF8F80; --ok:#7FD4AA; --wordmark:#0B1D45;
+    --shadow-s:0 1px 2px rgba(0,0,0,.35); --shadow-m:0 20px 44px -22px rgba(0,0,0,.7); --shadow-l:0 44px 90px -36px rgba(0,0,0,.85);
   }
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
-body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 img,svg{max-width:100%}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-h1,h2,h3{font-family:var(--f-head);font-weight:800;letter-spacing:-0.03em;line-height:1.02;margin:0;text-wrap:balance;font-optical-sizing:auto}
-h2{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-0.015em;line-height:.95;font-variation-settings:'wdth' 86}
-h3{font-size:1.35rem;letter-spacing:-0.02em;line-height:1.15}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-head);font-optical-sizing:auto}
+h2{font-size:var(--s-h2);font-weight:var(--w-h2);letter-spacing:var(--ls-h2);line-height:var(--lh-h2)}
+h3,h4{font-family:var(--f-sub);font-weight:var(--w-sub);letter-spacing:var(--ls-sub);line-height:1.25}
+h3{font-size:1.14rem}
 p{margin:0}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
-.band :focus-visible,.strip :focus-visible{outline-color:var(--on-band)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-.label{font-family:var(--f-mono);font-size:.74rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);line-height:1.4}
+.label{font-family:var(--f-body);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);line-height:1.45}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--label)}
+.eyebrow::before{content:"";flex:none;width:32px;height:var(--mark-h);background:var(--mark)}
 .muted{color:var(--muted)}
-.mono{font-family:var(--f-mono)}
+.mono{font-variant-numeric:tabular-nums}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--card);color:var(--ink);padding:10px 14px;border:2px solid var(--ink);border-radius:var(--radius)}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--card);color:var(--ink);padding:10px 14px;border:2px solid var(--ink);border-radius:var(--radius-s)}
 .skip:focus{top:8px}
+/* Dark surfaces: focus rings and outline buttons switch to light */
+.strip,.site-header,.hero,.band,.footer,.mbar{--focus:var(--on-band);--btn-ink:var(--on-band);--line:var(--band-rule);--mark:var(--mark-band)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.8em 1.4em;border-radius:var(--radius);font:600 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink);text-align:center}
-.btn:hover{text-decoration:none;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.btn-primary{background:var(--accent);border-color:var(--accent-edge);color:var(--on-accent)}
-.btn-primary:hover{background:var(--accent);border-color:var(--on-accent);box-shadow:inset 0 0 0 1px var(--on-accent)}
-.band .btn:not(.btn-primary){border-color:var(--on-band);color:var(--on-band)}
-.btn-small{min-height:40px;padding:.45em .9em;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.8em 1.5em;border-radius:var(--radius-s);font:600 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer;border:1px solid color-mix(in srgb,var(--btn-ink) 45%,transparent);background:transparent;color:var(--btn-ink);text-align:center;transition:background-color .2s,border-color .2s,box-shadow .2s,translate .2s}
+.btn:hover{text-decoration:none;background:color-mix(in srgb,var(--btn-ink) 8%,transparent);border-color:var(--btn-ink)}
+.btn-primary{background:var(--cta);border-color:var(--cta);color:var(--on-cta);box-shadow:inset 0 1px 0 var(--cta-sheen),0 10px 22px -12px color-mix(in srgb,var(--cta-edge) 90%,transparent)}
+.btn-primary:hover{background:var(--cta-hi);border-color:var(--cta-hi);translate:0 -1px}
+.btn-small{min-height:42px;padding:.5em 1.1em;font-size:.93rem;white-space:nowrap}
 .linkbtn{background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.arrow{font-family:var(--f-mono);font-weight:500}
+.arrow{font-weight:500;transition:translate .2s}
+.btn:hover .arrow{translate:3px 0}
 
 /* Opening banner and service strip */
-.opening{background:var(--card);border-bottom:1px solid var(--rule);font-size:.92rem}
-.opening .wrap{padding-top:8px;padding-bottom:8px;display:flex;gap:10px;align-items:baseline}
-.opening .label{color:var(--ink);flex:none}
-.strip{background:var(--band);color:var(--on-band);font-size:.9rem}
-.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:8px;padding-bottom:8px}
-.strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
-.strip a{text-decoration:none;display:inline-block;padding:4px 0}
-.strip a:hover{text-decoration:underline}
-.strip .phone{font-family:var(--f-mono);white-space:nowrap}
+.opening{background:var(--open-bg);color:var(--open-ink);font-size:.88rem}
+.opening .wrap{padding-top:9px;padding-bottom:9px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.opening .label{color:var(--open-label);font-weight:700;flex:none}
+.strip{background:var(--band-deep);color:var(--on-band);font-size:.86rem;border-bottom:1px solid var(--band-rule)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:7px;padding-bottom:7px}
+.strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 24px}
+.strip a{text-decoration:none;display:inline-block;padding:4px 0;color:var(--band-muted);transition:color .2s}
+.strip a:hover{color:var(--on-band);text-decoration:underline}
+.strip .phone{font-weight:600;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:40;isolation:isolate;background:var(--page);border-bottom:1px solid var(--rule)}
-@supports (backdrop-filter:blur(1px)){ .site-header{background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px)} }
-.site-header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-head);font-weight:800;letter-spacing:-0.02em;font-size:1.12rem;line-height:1.05;margin-right:auto}
-.brand svg{flex:none;width:38px;height:38px}
-.brand small{display:block;font-family:var(--f-mono);font-weight:500;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.logo-bg{fill:var(--logo-bg);stroke:var(--logo-edge)}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px}
-.nav a{text-decoration:none;font-size:.95rem;font-weight:600;padding:6px 0;display:inline-block}
-.nav a:hover{text-decoration:underline}
+.site-header{position:sticky;top:0;z-index:40;isolation:isolate;background:var(--band);color:var(--on-band);border-bottom:1px solid var(--band-rule)}
+.site-header .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-brand);font-weight:var(--w-brand);letter-spacing:var(--ls-brand);font-size:var(--s-brand);line-height:1.05;margin-right:auto;white-space:nowrap}
+.brand svg{flex:none;width:44px;height:44px}
+.brand small{display:block;margin-top:4px;font-family:var(--f-body);font-weight:600;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.logo-fill{fill:color-mix(in srgb,var(--logo) 10%,transparent)}
+.logo-edge{fill:none;stroke:var(--logo);stroke-width:1.3;stroke-linejoin:round}
+.logo-sun{fill:var(--logo-sun)}
+.logo-hz{fill:none;stroke:var(--logo);stroke-width:1.1}
+.logo-road{fill:none;stroke:var(--on-band);stroke-width:1.5;stroke-linecap:round}
+.logo-dash{fill:none;stroke:var(--logo);stroke-width:1.3;stroke-linecap:round}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px}
+.nav a{position:relative;text-decoration:none;font-size:.93rem;font-weight:500;padding:8px 0;display:inline-block;color:var(--band-muted);transition:color .2s}
+.nav a:hover{color:var(--on-band)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:var(--mark-h);background:var(--mark);scale:0 1;transform-origin:left;transition:scale .25s}
+.nav a:hover::after{scale:1 1}
 .menu-btn{display:none}
-@media (max-width:1000px){
+@media (max-width:1120px){
   .menu-btn{display:inline-flex}
-  .nav{position:absolute;left:0;right:0;top:100%;background:var(--page);border-bottom:1px solid var(--rule)}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--band);border-bottom:1px solid var(--band-rule);box-shadow:0 24px 40px -24px rgba(4,9,20,.6)}
   .nav:not(.open){display:none}
   .nav ul{flex-direction:column;gap:0;max-width:var(--wrap);margin:0 auto;padding:4px var(--gutter) 12px}
-  .nav li+li{border-top:1px solid var(--rule)}
-  .nav a{display:block;padding:12px 0}
+  .nav li+li{border-top:1px solid var(--band-rule)}
+  .nav a{display:block;padding:13px 0;color:var(--on-band)}
+  .nav a::after{display:none}
 }
-@media (max-width:480px){
-  .brand{font-size:1rem}
+@media (max-width:760px){ .header-quote{display:none} }
+@media (max-width:560px){
+  .brand{font-size:calc(var(--s-brand) * .86);gap:10px}
+  .brand svg{width:36px;height:36px}
   .brand small{display:none}
-  .site-header .wrap{gap:10px}
-  .header-quote{padding:.45em .75em}
+  .site-header .wrap{gap:8px;min-height:64px}
+  .menu-btn{padding:.45em .9em}
 }
+@media (max-width:400px){ .brand{font-size:calc(var(--s-brand) * .74)} }
 
 /* Section scaffold */
-section[id],[id].anchor{scroll-margin-top:84px}
-.section{padding:clamp(72px,10vw,132px) 0;border-top:1px solid var(--rule)}
-.section.alt{background:var(--card)}
-.alt .panel,.alt .pills li{background:var(--page)}
-.sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,64px)}
-.sec-head h2{max-width:17ch}
-.sec-head p:not(.label){font-size:1.1rem;color:var(--muted);max-width:600px}
-.secnum{display:block;font-family:var(--f-head);font-weight:300;font-variation-settings:'wdth' 75;font-size:clamp(3.4rem,6.4vw,5.6rem);letter-spacing:-0.04em;line-height:.8;color:var(--ink);text-transform:none;margin-bottom:12px}
-.band .secnum{color:var(--on-band)}
+section[id],[id].anchor{scroll-margin-top:92px}
+.section{padding:clamp(72px,9vw,128px) 0}
+.section.alt{background:var(--tint)}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(32px,4.5vw,56px)}
+.sec-head h2{max-width:13.5em}
+.sec-head p:not(.label){font-size:1.12rem;color:var(--muted);max-width:620px}
 @media (min-width:960px){
-  .sec-head{grid-template-columns:240px minmax(0,1fr);column-gap:48px;align-items:start}
-  .sec-head .sec-label{grid-row:1 / span 3;padding-top:.35rem;border-top:2px solid currentColor}
-  .sec-head .sec-label .secnum{margin-top:14px}
-  .sec-head > :not(.sec-label){grid-column:2}
+  .sec-head:has(> p:not(.label)){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(32px,5vw,72px);align-items:end}
+  .sec-head:has(> p:not(.label)) > .label{grid-column:1 / -1}
+  .sec-head:has(> p:not(.label)) > p:not(.label){padding-bottom:.35em}
 }
-.band{background:var(--band);color:var(--on-band);border-top:0}
+.sec-label{display:flex;align-items:center;gap:12px;color:var(--label)}
+.sec-label::before{content:"";flex:none;width:32px;height:var(--mark-h);background:var(--mark)}
+.split > .sec-head{align-content:start}
+@media (min-width:960px){
+  .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+  .split > .sec-head,.split > .sec-head:has(> p:not(.label)){grid-template-columns:minmax(0,1fr);margin-bottom:0;position:sticky;top:112px}
+  .split > .sec-head > p:not(.label){padding-bottom:0}
+}
+.band{background:var(--band);color:var(--on-band);position:relative;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 480px at 100% 0%,color-mix(in srgb,var(--band-hi) 90%,transparent),transparent 70%)}
 .band .label,.band .muted{color:var(--band-muted)}
+.band .sec-label,.band .eyebrow{color:var(--accent)}
+.band .sec-head p:not(.label){color:var(--band-muted)}
+.subhead{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15}
 
-/* Hero */
-.hero{padding:clamp(20px,3vw,32px) 0 clamp(48px,7vw,88px)}
-.docbar{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
-.docbar div{padding:10px 16px 11px 0;min-width:0}
-.docbar div + div{padding-left:16px;border-left:1px solid var(--rule)}
-.docbar dt{margin:0}
-.docbar dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.84rem;font-weight:500;overflow-wrap:anywhere}
-@media (max-width:760px){ .docbar{grid-template-columns:repeat(2,minmax(0,1fr))} .docbar div:nth-child(odd){display:none} .docbar div:nth-child(2){padding-left:0;border-left:0} }
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(32px,5vw,72px);row-gap:clamp(28px,4vw,40px);align-items:start}
-@media (max-width:900px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} }
-.hero h1{font-size:clamp(3rem,8.4vw,6.4rem);margin:18px 0 26px;letter-spacing:-0.018em;line-height:.9;font-variation-settings:'wdth' 84}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+/* Hero and coverage tour: the copy scrolls, the 3D truck stays in view and turns with it */
+.hero{position:relative;isolation:isolate;overflow:clip;background:var(--band);color:var(--on-band)}
+.hero > .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage{position:sticky;top:var(--hdr,72px);z-index:2;height:36vh;height:36svh;min-height:200px;max-height:330px;margin:0 calc(var(--gutter) * -1);background:var(--band);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;--read:.74}
+.stage.drag{cursor:grabbing}
+.stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(var(--band),transparent);pointer-events:none}
+#rig3d{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}
+.tour.live #rig3d{opacity:1}
+.stage-hint{position:absolute;right:max(var(--gutter),16px);bottom:12px;margin:0;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted);opacity:0;transition:opacity .4s;pointer-events:none}
+.tour.live:not(.turned) .stage-hint{opacity:.85}
+.mk{position:absolute;left:0;top:0;width:30px;height:30px;margin:-61px 0 0 -15px;border-radius:50%;border:1.5px solid var(--mk-edge);background:var(--mk-bg);color:var(--mk-ink);display:grid;place-items:center;font:700 .72rem/1 var(--f-body);letter-spacing:.04em;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .35s;pointer-events:none}
+.mk.on{opacity:1}
+.mk::after{content:"";position:absolute;left:50%;top:100%;height:26px;border-left:1px dashed var(--mk-line)}
+.mk::before{content:"";position:absolute;left:50%;top:calc(100% + 26px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--mk-line)}
+.tour-copy{position:relative;z-index:1;padding:26px 0 clamp(52px,9vw,96px)}
+.hero .eyebrow{color:var(--accent)}
+.hero h1{font-size:var(--s-h1);font-weight:var(--w-h1);letter-spacing:var(--ls-h1);line-height:var(--lh-h1);margin:22px 0 24px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .05em .24em;margin:-.14em -.05em -.24em}
 .w > span{display:inline-block}
+.hl{display:inline-block;white-space:nowrap;color:var(--hl-ink);background:linear-gradient(var(--hl-bar),var(--hl-bar)) 0 94%/100% .08em no-repeat;font-style:var(--hl-style);font-weight:var(--hl-weight)}
 @media (prefers-reduced-motion: no-preference){
   .w > span{animation:rise .95s cubic-bezier(.16,.84,.2,1) both;animation-delay:calc(var(--i) * 65ms + 80ms)}
-  .hl{display:inline-block;animation:rise-soft .9s cubic-bezier(.16,.84,.2,1) both;animation-delay:.5s}
-  .hl::before{animation:mark .7s cubic-bezier(.65,0,.25,1) both;animation-delay:.95s}
+  .hl{animation:rise-soft .9s cubic-bezier(.16,.84,.2,1) both;animation-delay:.5s}
 }
-@keyframes rise{from{transform:translateY(105%)}}
+@keyframes rise{from{transform:translateY(120%)}}
 @keyframes rise-soft{from{transform:translateY(40%);opacity:0}}
-@keyframes mark{from{transform:rotate(-1.2deg) skewX(-10deg) scaleX(0)}}
-.hl::before{transform-origin:left center}
-.hl{position:relative;z-index:0;white-space:nowrap}
-.hl::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.08em;bottom:.04em;height:.46em;background:var(--accent);transform:rotate(-1.2deg) skewX(-10deg);border-radius:2px}
-@media (prefers-color-scheme: dark){ .hl{color:var(--on-accent)} .hl::before{top:.12em;bottom:-.02em;height:auto} }
-.lede{font-size:clamp(1.08rem,1.6vw,1.2rem);max-width:560px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 34px}
-.facts{margin:0;border-top:2px solid var(--ink)}
-.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.facts dt{margin:0}
-.facts dd{margin:0;font-weight:600}
-@media (max-width:420px){ .facts div{grid-template-columns:minmax(0,1fr);gap:2px} }
-
-/* Lane line */
-.lane{background:var(--band);height:38px;display:flex;align-items:center;overflow:hidden;border-top:3px solid var(--band-rule)}
-.lane svg{display:block;width:100%;height:6px}
-.lane line{stroke:var(--accent);stroke-width:6;stroke-dasharray:44 30}
-.rig{background:var(--band);color:var(--on-band);padding-top:clamp(40px,6vw,72px);overflow:hidden}
-.rig-head{display:grid;gap:20px 56px;align-items:end}
-@media (min-width:900px){ .rig-head{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
-.rig-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:20ch}
-.rig-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px;font-family:var(--f-mono);font-size:.8rem;color:var(--band-muted);border-top:1px solid var(--band-rule)}
-.rig-key li{padding:8px 0;border-bottom:1px solid var(--band-rule)}
-.rig-key b{color:var(--on-band);font-weight:600;margin-right:6px}
-.rig-art{display:block;width:100%;height:auto;margin-top:clamp(20px,4vw,44px);overflow:visible}
-.rig-art .ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.rig-art .solid{fill:var(--band);stroke:currentColor;stroke-width:2.2}
-.rig-art .thin{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.35}
-.rig-art .cargo{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:7 6;opacity:.75}
-.rig-art .lead{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:3 5;opacity:.8}
-.rig-art .mk circle{fill:var(--band);stroke:currentColor;stroke-width:2.4}
-.rig-art .mk text{fill:currentColor;font-family:var(--f-mono);font-weight:600;font-size:30px;text-anchor:middle;dominant-baseline:central}
-.rig-art .ahead{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:2 12;stroke-linecap:round;opacity:.55}
-@media (prefers-reduced-motion: no-preference){
-  .rig-art .truck{animation:roll-in 1.6s cubic-bezier(.16,.8,.24,1) both}
-  .rig-art .wheel{animation:spin 1.6s cubic-bezier(.16,.8,.24,1) both;transform-box:fill-box;transform-origin:center}
-  .lane line{animation:lane .55s linear 3}
+.lede{font-size:clamp(1.08rem,1.5vw,1.22rem);line-height:1.6;max-width:540px;color:var(--band-muted)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 38px}
+.facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--band-rule);padding-top:22px}
+.facts div{padding-right:14px;min-width:0}
+.facts div + div{padding-left:14px;border-left:1px solid var(--band-rule)}
+.facts dt{margin:0;color:var(--accent);letter-spacing:.11em}
+.facts dd{margin:6px 0 0;font-weight:600;font-size:.97rem;line-height:1.35}
+/* One fact per row where the column is narrow: phones, and the side-by-side layout on smaller screens */
+@media (max-width:600px), (min-width:901px) and (max-width:1120px), (min-width:640px) and (max-width:900px) and (max-height:520px){
+  .facts{grid-template-columns:minmax(0,1fr);padding-top:6px}
+  .facts div,.facts div + div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-left:0;border-bottom:1px solid var(--band-rule)}
+  .facts dd{margin:0}
 }
-@keyframes roll-in{from{transform:translateX(-90px)}to{transform:none}}
-@keyframes spin{from{transform:rotate(-300deg)}to{transform:none}}
-@keyframes lane{to{stroke-dashoffset:-74}}
+.chapter{transition:opacity .45s}
+.tour.live .tour-head:not(.on),.tour.live .tour-list .chapter:not(.on){opacity:.4}
+.tour-head{padding:clamp(64px,12vw,120px) 0 4px}
+.tour-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);max-width:15ch;margin:14px 0 0}
+.tour-head .live-only{display:none;margin-top:14px;color:var(--band-muted);max-width:32ch}
+.tour.live .tour-head .live-only{display:block}
+.tour-list{list-style:none;margin:0;padding:0}
+.tour-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:6px;align-content:start;min-height:46vh;min-height:46svh;padding:30px 0 0}
+.tour-list .num{grid-row:1 / span 3;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--mk-edge);background:var(--mk-bg);color:var(--mk-ink);display:grid;place-items:center;font-weight:700;font-size:.78rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tour-list .what{margin:0;padding-top:8px;color:var(--accent)}
+.tour-list h3{font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.15}
+.tour-list li > p:last-child{margin:2px 0 0;color:var(--band-muted);max-width:34ch;font-size:1.05rem}
+.tour-end{display:flex;flex-wrap:wrap;gap:12px;padding-top:14px}
+@media (min-width:601px) and (max-width:900px) and (min-height:700px){
+  /* Tablets: more room for the truck */
+  .stage{height:44vh;height:44svh;max-height:520px}
+}
+.tour.flat .stage{display:none}
+.tour.flat .tour-list li{min-height:0;padding:22px 0 0}
+/* Side by side: wide screens, and phones held sideways */
+@media (min-width:901px), (min-width:640px) and (max-height:520px){
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(1000px 560px at 92% -12%,color-mix(in srgb,var(--band-hi) 95%,transparent),transparent 68%),
+    radial-gradient(760px 420px at -12% 112%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+  .hero > .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(20px,3.5vw,52px);align-items:start}
+  .stage{grid-column:2;grid-row:1;height:calc(100vh - var(--hdr,72px));height:calc(100svh - var(--hdr,72px));min-height:0;max-height:none;margin:0 calc((100vw - min(100vw,var(--wrap))) / -2 - var(--gutter)) 0 0;background:none;--read:.5}
+  .stage::after{content:none}
+  #rig3d{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
+  .tour-copy{grid-column:1;grid-row:1;padding:0 0 clamp(80px,11vw,140px)}
+  .hero-copy{min-height:calc(100vh - var(--hdr,72px) - 40px);padding:clamp(28px,7vh,84px) 0 40px}
+  .tour-head{padding-top:6vh}
+  .tour-list li{min-height:64vh;min-height:64svh;align-content:center;padding:0}
+  .tour.flat > .wrap{grid-template-columns:minmax(0,1fr)}
+  .tour.flat .hero-copy{min-height:0}
+}
+@media (min-width:901px) and (max-height:830px), (min-width:640px) and (max-height:520px){
+  /* Laptop windows: tighten the first screen so the buttons stay above the fold */
+  .hero-copy{padding-top:clamp(20px,4vh,36px)}
+  .hero h1{font-size:calc(var(--s-h1) * .88);margin:16px 0 18px}
+  .hero-ctas{margin:24px 0 26px}
+  .facts{padding-top:18px}
+}
+@media (min-width:901px) and (max-height:620px){
+  /* Very short windows: tighter again */
+  .hero-copy{padding-top:12px}
+  .hero h1{font-size:calc(var(--s-h1) * .8);margin:12px 0 14px}
+  .hero-ctas{margin:18px 0 22px}
+}
 
 /* Estimator */
 .card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
-.estimator{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:8px 8px 0 var(--est-shadow);margin-right:8px}
-.est-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:16px 20px;border-bottom:2px solid var(--ink)}
-.est-head h2{font-size:1.5rem;letter-spacing:-0.025em;font-variation-settings:'wdth' 100}
-.rig-head h2{font-variation-settings:'wdth' 100;letter-spacing:-0.03em}
-.tag{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--ink);padding:3px 7px;border-radius:var(--radius);white-space:nowrap}
-.est-row{padding:14px 20px;border-bottom:1px solid var(--rule);margin:0;border-left:0;border-right:0;border-top:0;min-width:0}
+.estimator{--focus:var(--ink);--btn-ink:var(--ink);background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:var(--radius-l);box-shadow:var(--shadow-l);overflow:hidden}
+.est-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:20px 24px 18px;border-bottom:1px solid var(--rule)}
+.est-head h3{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15}
+.tag{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;line-height:1.3;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 22%,transparent);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.est-row{padding:16px 24px;border:0;border-bottom:1px solid var(--rule);margin:0;min-width:0}
 .est-row legend{padding:0;float:left;width:100%;margin-bottom:10px}
 .est-row legend + *{clear:both}
-.est-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.est-top output{font-family:var(--f-mono);font-weight:600;font-size:1.05rem}
+.est-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.est-top output{font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--ink);height:32px;margin:0;cursor:pointer}
-.range-ends{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+.range-ends{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--tint);border:1px solid var(--rule);border-radius:var(--radius)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.seg label{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 8px;min-height:52px;text-align:center;cursor:pointer;font-weight:600;font-size:.92rem;line-height:1.2}
-.seg label + input + label{border-left:1px solid var(--ink)}
-.seg label span{font-family:var(--f-mono);font-weight:400;font-size:.72rem;color:var(--muted)}
-.seg input:checked + label{background:var(--ink);color:var(--page)}
+.seg label{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 6px;min-height:50px;text-align:center;cursor:pointer;font-weight:600;font-size:.92rem;line-height:1.2;border-radius:calc(var(--radius) - 4px);transition:background-color .2s,color .2s}
+.seg label:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.seg label span{font-weight:500;font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg input:checked + label{background:var(--ink);color:var(--page);box-shadow:var(--shadow-s)}
 .seg input:checked + label span{color:inherit;opacity:.8}
-.seg input:focus-visible + label{outline:3px solid var(--ink);outline-offset:-6px;box-shadow:inset 0 0 0 5px var(--page)}
+.seg input:focus-visible + label{outline:3px solid var(--focus);outline-offset:2px}
 .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
-.est-result{padding:18px 20px 6px}
-.est-total{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-weight:600;font-size:clamp(2.2rem,6vw,2.9rem);letter-spacing:-0.04em;line-height:1.05;margin:4px 0}
-.est-total small{font-size:.4em;letter-spacing:0;font-weight:500;color:var(--muted)}
-.est-lines{margin:12px 0 0;padding:0;list-style:none;font-family:var(--f-mono);font-size:.8rem}
-.est-lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--rule)}
-.est-lines li span:last-child{text-align:right}
-.est-foot{padding:12px 20px 20px;display:grid;gap:14px}
-.fine{font-size:.85rem;color:var(--muted)}
+.est-result{padding:20px 24px 6px}
+.est-total{font-family:var(--f-body);font-variant-numeric:tabular-nums lining-nums;font-weight:700;font-size:clamp(2.3rem,6vw,3rem);letter-spacing:-0.035em;line-height:1.05;margin:6px 0 4px}
+.est-total small{font-size:.36em;letter-spacing:0;font-weight:500;color:var(--muted)}
+.est-lines{margin:14px 0 0;padding:0;list-style:none;font-size:.86rem;font-variant-numeric:tabular-nums}
+.est-lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--rule);color:var(--muted)}
+.est-lines li span:last-child{text-align:right;color:var(--ink);font-weight:600}
+.est-foot{padding:14px 24px 24px;display:grid;gap:16px}
+.est-foot .btn{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.est-foot .btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--page));border-color:transparent;translate:0 -1px}
+.fine{font-size:.85rem;line-height:1.55;color:var(--muted)}
+@media (max-width:420px){ .est-head,.est-row,.est-result,.est-foot{padding-left:18px;padding-right:18px} }
 
-/* Ruled schedule rows */
-.schedule{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.schedule li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr);gap:8px 28px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.schedule .num{font-family:var(--f-head);font-weight:300;font-variation-settings:'wdth' 75;font-size:2.2rem;transition:transform .25s,color .25s;letter-spacing:-0.04em;line-height:1;color:var(--muted)}
-.schedule li{transition:background-color .2s}
-.schedule h3{font-size:1.3rem}
-.schedule h3{font-size:1.25rem}
-@media (max-width:720px){
-  .schedule li{grid-template-columns:44px minmax(0,1fr)}
-  .schedule li p{grid-column:2}
+/* Coverage cards */
+.schedule{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.schedule li{display:grid;align-content:start;gap:10px;padding:26px 24px 28px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow-s);transition:border-color .25s,box-shadow .25s,translate .25s}
+.schedule li:hover{border-color:var(--accent-edge);box-shadow:var(--shadow-m);translate:0 -3px}
+.schedule li:last-child{grid-column:span 2}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--accent-edge);color:var(--label);font-weight:700;font-size:.78rem;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-bottom:8px;transition:background-color .25s,color .25s}
+.schedule li:hover .num{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.schedule p{color:var(--muted);font-size:.97rem;line-height:1.55}
+@media (max-width:1080px){
+  .schedule{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.pills-wrap{margin-top:36px;display:grid;gap:12px}
+@media (max-width:640px){
+  .schedule{grid-template-columns:minmax(0,1fr)}
+  .schedule li:last-child{grid-column:auto}
+  .schedule li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;align-content:start;padding:20px 20px 22px}
+  .schedule li > p{grid-column:1 / -1}
+  .schedule .num{margin-bottom:0}
+}
+.pills-wrap{margin-top:36px;display:grid;gap:14px}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.pills li{border:1px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:.93rem;font-weight:600;background:var(--card)}
+.pills li{border:1px solid var(--rule);border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:600;background:var(--tint)}
+.alt .pills li{background:var(--card)}
 
 /* Tabs */
-.tablist{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden;width:fit-content;max-width:100%}
-.tablist button{font:600 .95rem/1.2 var(--f-body);background:var(--card);color:var(--ink);border:0;padding:12px 16px;min-height:48px;cursor:pointer;text-align:left}
-.tablist button + button{border-left:1px solid var(--ink)}
+.tablist{display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow-s);width:fit-content;max-width:100%}
+.tablist button{font:600 .95rem/1.2 var(--f-body);background:transparent;color:var(--ink);border:0;border-radius:calc(var(--radius) - 5px);padding:12px 18px;min-height:46px;cursor:pointer;text-align:left;transition:background-color .2s,color .2s}
+.tablist button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .tablist button[aria-selected=true]{background:var(--ink);color:var(--page)}
-.tablist button:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;box-shadow:inset 0 0 0 5px var(--page)}
-@media (max-width:720px){
-  .tablist{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .tablist button + button{border-left:0}
-  .tablist button:nth-child(even){border-left:1px solid var(--ink)}
-  .tablist button:nth-child(n+3){border-top:1px solid var(--ink)}
-}
-.panel{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
-.panel-head{padding:16px 22px;border-bottom:1px solid var(--rule)}
-.panel-head p{color:var(--muted);margin-top:4px}
+.tablist button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:720px){ .tablist{display:grid;grid-template-columns:1fr 1fr;width:100%} }
+.panel{margin-top:20px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius-l);box-shadow:var(--shadow-m);overflow:hidden}
+.panel-head{padding:24px 28px 22px;border-bottom:1px solid var(--rule)}
+.panel-head h3{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15}
+.panel-head p{color:var(--muted);margin-top:6px}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.cols3 > div{padding:20px 22px}
+.cols3 > div{padding:24px 28px 28px}
 .cols3 > div + div{border-left:1px solid var(--rule)}
-.cols3 ul{margin:10px 0 0;padding:0;list-style:none}
-.cols3 li{padding:9px 0;border-top:1px solid var(--rule)}
-.cols3 li:first-child{border-top:0}
+.cols3 .label{color:var(--label)}
+.cols3 ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.cols3 li{position:relative;padding-left:20px;font-size:.98rem;line-height:1.5}
+.cols3 li::before{content:"";position:absolute;left:1px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent-edge);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
 @media (max-width:820px){
   .cols3{grid-template-columns:minmax(0,1fr)}
   .cols3 > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .panel-head,.cols3 > div{padding-left:20px;padding-right:20px}
+}
+
+/* Steps: a line with numbered stops (claims, quote) */
+.steps4,.process{--g:clamp(20px,3vw,44px);list-style:none;margin:0;padding:0;display:grid;column-gap:var(--g)}
+.steps4{grid-template-columns:repeat(4,minmax(0,1fr));--line:color-mix(in srgb,var(--accent) 30%,transparent)}
+.process{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:clamp(56px,7vw,96px)}
+.steps4 li,.process li{position:relative}
+.steps4 li::before,.process li::before{content:"";position:absolute;top:20px;left:54px;right:calc(14px - var(--g));height:1px;background:var(--line)}
+.steps4 li:last-child::before,.process li:last-child::before{right:0;background:linear-gradient(90deg,var(--line),transparent)}
+.steps4 .num,.process .num{margin-bottom:22px}
+.steps4 .num{border-color:var(--mk-edge);background:var(--mk-bg);color:var(--mk-ink)}
+.steps4 h3,.process h3{margin:0 0 8px;font-size:1.2rem}
+.steps4 p,.process p{font-size:.97rem;line-height:1.55}
+.steps4 p{color:var(--band-muted)}
+.process p{color:var(--muted)}
+@media (max-width:899px){
+  .steps4,.process{grid-template-columns:minmax(0,1fr);max-width:620px}
+  .steps4 li,.process li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:18px;padding-bottom:30px}
+  .steps4 li:last-child,.process li:last-child{padding-bottom:0}
+  .steps4 .num,.process .num{grid-row:1 / span 2;margin:0}
+  .steps4 h3,.process h3{display:flex;align-items:center;min-height:40px;margin:0 0 4px}
+  .steps4 li > p,.process li > p{grid-column:2}
+  .steps4 li::before,.process li::before{top:52px;bottom:12px;left:19.5px;right:auto;width:1px;height:auto;background:var(--line)}
+  .steps4 li:last-child::before,.process li:last-child::before{display:none}
 }
 
 /* Claims */
-.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--on-band)}
-.steps4 li{padding:20px 22px 22px 0;border-bottom:1px solid var(--band-rule)}
-.steps4 li + li{padding-left:22px;border-left:1px solid var(--band-rule)}
-.steps4 .num,.process .num{display:block;font-family:var(--f-head);font-weight:300;font-variation-settings:'wdth' 75;font-size:clamp(2.4rem,4vw,3.2rem);letter-spacing:-0.05em;line-height:.9;color:var(--band-muted)}
-.process .num{color:var(--muted)}
-.steps4 h3{margin:8px 0 8px}
-.steps4 p{color:var(--band-muted)}
-@media (max-width:900px){
-  .steps4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .steps4 li:nth-child(3){padding-left:0;border-left:0}
-}
-@media (max-width:560px){
-  .steps4{grid-template-columns:minmax(0,1fr)}
-  .steps4 li,.steps4 li + li{padding-left:0;border-left:0}
-}
-.scene{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.scene{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px clamp(32px,5vw,64px);align-items:start}
 @media (max-width:860px){ .scene{grid-template-columns:minmax(0,1fr)} }
-.scene h3{font-size:1.7rem;margin:10px 0 12px}
-.checklist{list-style:none;margin:0;padding:0;border-top:2px solid var(--on-band)}
-.checklist li{border-bottom:1px solid var(--band-rule)}
-.checklist label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;cursor:pointer}
-.checklist input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--on-band)}
+.scene h3{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15;margin:12px 0 12px}
+.scene .label{color:var(--accent)}
+.checklist{list-style:none;margin:0;padding:6px 22px;background:var(--band-card);border:1px solid var(--band-rule);border-radius:var(--radius-l)}
+.checklist li + li{border-top:1px solid var(--band-rule)}
+.checklist label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;cursor:pointer}
+.checklist input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
 .checklist input:checked + span{text-decoration:line-through;text-decoration-thickness:1px;color:var(--band-muted)}
-.checklist .n{font-family:var(--f-mono);font-size:.8rem;color:var(--band-muted);margin-right:6px}
-.claims-end{margin-top:40px;padding-top:24px;border-top:1px solid var(--band-rule);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.claims-end .big{font-family:var(--f-mono);font-size:clamp(1.3rem,4vw,1.8rem);font-weight:600;text-decoration:none}
+.checklist .n{font-size:.76rem;font-weight:700;color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
+.claims-end{margin-top:40px;padding-top:28px;border-top:1px solid var(--band-rule);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.claims-end .big{display:inline-block;margin-top:4px;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:700;letter-spacing:-0.01em;text-decoration:none;color:var(--accent);font-variant-numeric:tabular-nums}
+@media (max-width:420px){ .checklist{padding-left:16px;padding-right:16px} }
 
-/* Why list */
-.ledger{margin:0;border-top:2px solid var(--ink)}
-.ledger > div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.ledger dt{font-family:var(--f-head);font-weight:800;font-size:1.25rem;letter-spacing:-0.02em;line-height:1.15}
-.ledger dt .label{display:block;margin-bottom:6px;font-family:var(--f-mono);letter-spacing:.08em}
-.ledger dd{margin:0}
-.insurer-list{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
-@media (max-width:720px){ .ledger > div{grid-template-columns:minmax(0,1fr)} }
+/* Why Foresight */
+.ledger{margin:0;border-top:1px solid var(--line)}
+.ledger > div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:8px 40px;padding:26px 0;border-bottom:1px solid var(--line)}
+.ledger dt{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:calc(var(--s-title) * .86);line-height:1.2}
+.ledger dd{margin:0;color:var(--muted);max-width:600px}
+.insurer-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;color:var(--ink)}
+@media (max-width:720px){ .ledger > div{grid-template-columns:minmax(0,1fr);padding:22px 0} }
+@media (min-width:960px){ .split .ledger > div{grid-template-columns:minmax(0,1fr);gap:8px} }
 
 /* Lower your premium */
-.levers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:2px solid var(--ink)}
-.levers li{padding:20px 0;border-bottom:1px solid var(--rule)}
-.levers h3{font-size:1.15rem;margin:6px 0 8px}
-.levers strong{display:block;margin-bottom:6px}
-.levers p{color:var(--muted)}
-@media (max-width:760px){ .levers{grid-template-columns:minmax(0,1fr)} }
+.levers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.5vw,60px) clamp(28px,4vw,56px)}
+.levers li{position:relative;padding-top:24px;border-top:1px solid var(--line)}
+.levers li::before{content:"";position:absolute;left:0;top:-1px;width:48px;height:var(--mark-h);background:var(--mark)}
+.levers .label{color:var(--label)}
+.levers h3{font-size:1.2rem;margin:10px 0 10px}
+.levers strong{display:block;margin-bottom:8px;font-weight:600;line-height:1.45}
+.levers p:not(.label){color:var(--muted);font-size:.97rem;line-height:1.55}
+@media (max-width:1000px){ .levers{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .levers{grid-template-columns:minmax(0,1fr)} }
 
 /* Glossary */
-.search{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:20px}
+.search{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:22px}
 .search label{flex-basis:100%}
 .search input{flex:1 1 260px;max-width:520px}
-.glossary{margin:0;border-top:2px solid var(--ink)}
-.glossary > div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.glossary dt{font-weight:700}
-.glossary dt .label{display:block;font-weight:500}
-.glossary dd{margin:0}
+.glossary{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius-l);box-shadow:var(--shadow-s);padding:0 clamp(18px,3vw,32px);overflow:hidden}
+.glossary > div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:6px 40px;padding:18px 0;margin-top:-1px;border-top:1px solid var(--rule)}
+.glossary dt{font-weight:600}
+.glossary dt .label{display:block;font-weight:600;color:var(--label);margin-top:2px}
+.glossary dd{margin:0;color:var(--muted)}
 @media (max-width:720px){ .glossary > div{grid-template-columns:minmax(0,1fr)} }
-.empty{padding:24px 0;border-bottom:1px solid var(--rule)}
+.empty{padding:24px 0;color:var(--muted)}
 
 /* FAQ */
-.faq{border-top:2px solid var(--ink);max-width:900px}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:baseline;padding:18px 0;font-weight:700;font-size:1.08rem}
+.faq{max-width:900px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius-l);box-shadow:var(--shadow-s);padding:0 clamp(18px,3vw,30px);overflow:hidden}
+.split .faq{max-width:none}
+.faq details{margin-top:-1px;border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:20px 0;font-family:var(--f-sub);font-weight:var(--w-sub);letter-spacing:var(--ls-sub);font-size:1.08rem;line-height:1.35}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .label{flex:none;width:28px}
-.faq summary .plus{margin-left:auto;font-family:var(--f-mono);font-weight:500;flex:none}
-.faq details[open] .plus{transform:rotate(45deg)}
-.faq .answer{padding:0 0 20px 44px;display:grid;gap:10px;max-width:760px}
-@media (max-width:480px){ .faq .answer{padding-left:0} }
+.faq summary .plus{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-weight:400;font-size:1.15rem;line-height:1;transition:rotate .25s,background-color .2s,border-color .2s,color .2s}
+.faq summary:hover .plus{border-color:var(--accent-edge)}
+.faq details[open] .plus{rotate:45deg;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.faq .answer{padding:0 46px 24px 0;display:grid;gap:10px;max-width:720px;color:var(--muted)}
+@media (max-width:520px){ .faq .answer{padding-right:0} }
 
-/* Process */
-.process{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.process li{padding:20px 24px 22px 0;border-bottom:1px solid var(--rule)}
-.process li + li{padding-left:24px;border-left:1px solid var(--rule)}
-.process h3{margin:8px 0}
-.process p{color:var(--muted)}
-@media (max-width:760px){
-  .process{grid-template-columns:minmax(0,1fr)}
-  .process li + li{padding-left:0;border-left:0}
-}
+/* Quote */
 .quote-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media (max-width:900px){ .quote-grid{grid-template-columns:minmax(0,1fr)} }
-.ready{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}
-.ready li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.ready li .label{flex:none;width:24px;padding-top:3px}
-.contact{margin:28px 0 0;border-top:2px solid var(--ink)}
-.contact > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.ready{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
+.ready li{position:relative;padding-left:36px;line-height:1.5}
+.ready li::before{content:"";position:absolute;left:0;top:.14em;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--accent) 36%,transparent)}
+.ready li::after{content:"";position:absolute;left:8px;top:calc(.14em + 5px);width:6px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;rotate:45deg}
+.contact{margin:28px 0 0;border-top:1px solid var(--rule)}
+.contact > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.no-ssn{margin-top:20px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:var(--radius);font-size:.95rem;background:var(--card)}
+.no-ssn{margin-top:26px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:var(--radius);font-size:.95rem;line-height:1.5;background:var(--tint)}
+.no-ssn svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--accent-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Form */
-.form{padding:0;overflow:hidden;border:2px solid var(--ink)}
-.form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-bottom:2px solid var(--ink)}
-.form-head h3{font-size:1.4rem}
-.form-body{padding:4px 22px 24px}
+.form{padding:0;overflow:hidden;border-radius:var(--radius-l);box-shadow:var(--shadow-m)}
+.form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 26px 18px;border-bottom:1px solid var(--rule)}
+.form-head h3{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15}
+.form-head .linkbtn{font-size:.72rem;font-weight:600;letter-spacing:.12em}
+.form-body{padding:6px 26px 26px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0}
-.field{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.field:last-of-type{border-bottom:0}
-.field > label,.field > legend,.q{font-weight:700;font-size:1rem}
+.field{display:grid;gap:7px;padding:16px 0}
+.field > label,.field > legend,.q{font-weight:600;font-size:1rem}
 .field legend{margin-bottom:8px}
 .hint{font-size:.88rem;color:var(--muted);font-weight:400}
 .opt{font-weight:400;color:var(--muted);font-size:.9rem}
 input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=search],select,textarea{
-  width:100%;font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--page);border:1px solid var(--muted);border-radius:var(--radius);padding:11px 12px;min-height:48px}
+  width:100%;font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:var(--radius-s);padding:12px 14px;min-height:50px;transition:border-color .15s}
+input[type=text]:hover,input[type=email]:hover,input[type=tel]:hover,input[type=number]:hover,input[type=date]:hover,input[type=search]:hover,select:hover,textarea:hover{border-color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-radius:var(--radius-s)}
 [aria-invalid=true]{border-color:var(--err);border-width:2px}
-.choices{display:grid;border:1px solid var(--rule);border-radius:var(--radius);background:var(--page)}
+.choices{display:grid;gap:8px}
 .choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.choices label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;cursor:pointer;border-bottom:1px solid var(--rule);font-weight:400}
-.choices.two label:nth-child(odd){border-right:1px solid var(--rule)}
-.choices label:last-child{border-bottom:0}
-.choices.two label:nth-last-child(2):nth-child(odd){border-bottom:0}
-.choices input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
-.choices label:has(input:checked){background:var(--card);box-shadow:inset 3px 0 0 var(--ink);font-weight:600}
-.choices small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
-@media (max-width:520px){
-  .choices.two{grid-template-columns:minmax(0,1fr)}
-  .choices.two label:nth-child(odd){border-right:0}
-  .choices.two label:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--rule)}
-}
+.choices label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;border:1px solid var(--rule);border-radius:var(--radius-s);background:var(--card);font-weight:500;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.choices label:hover{border-color:var(--field)}
+.choices input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.choices label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:color-mix(in srgb,var(--accent) 16%,var(--card));font-weight:600}
+.choices small{display:block;margin-top:1px;color:var(--muted);font-size:.84rem;font-weight:400}
+@media (max-width:520px){ .choices.two{grid-template-columns:minmax(0,1fr)} }
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 @media (max-width:520px){ .row2{grid-template-columns:minmax(0,1fr)} }
 .err{color:var(--err);font-size:.92rem;font-weight:600}
 .err:empty{display:none}
-.progress{padding:16px 0 4px}
-.bar{height:8px;border:1px solid var(--ink);border-radius:var(--radius);margin-top:8px;overflow:hidden;background:var(--page)}
-.bar span{display:block;height:100%;background:var(--ink);width:25%}
+.progress{padding:18px 0 4px}
+.progress .label{color:var(--accent-ink)}
+.bar{height:6px;border-radius:999px;margin-top:10px;overflow:hidden;background:var(--rule)}
+.bar span{display:block;height:100%;border-radius:999px;background:var(--ink);width:25%}
 @media (prefers-reduced-motion: no-preference){ .bar span{transition:width .25s ease} }
-.step h4{font-family:var(--f-head);font-weight:800;font-size:1.3rem;letter-spacing:-0.02em;margin:14px 0 0;line-height:1.15}
+.step h4{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:calc(var(--s-title) * .88);margin:16px 0 0;line-height:1.15}
 .step h4:focus{outline:none}
-.step h4,.summary h4{scroll-margin-top:96px}
-.step h4:focus-visible{outline:3px solid var(--ink)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:18px;border-top:2px solid var(--ink);margin-top:4px}
+.step h4,.summary h4{scroll-margin-top:100px}
+.step h4:focus-visible{outline:3px solid var(--focus)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--rule);margin-top:8px}
 .actions .btn-primary{margin-left:auto}
-.callout{margin:16px 0 4px;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--page);display:grid;gap:4px}
+.callout{margin:16px 0 4px;padding:14px 16px;border:1px solid var(--rule);border-radius:var(--radius-s);background:var(--tint);display:grid;gap:4px}
 .callout strong{font-weight:700}
-.summary h4{font-family:var(--f-head);font-weight:800;font-size:1.4rem;letter-spacing:-0.02em;margin:16px 0 12px}
+.summary h4{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:calc(var(--s-title) * .88);margin:18px 0 12px;line-height:1.15}
 .summary h4:focus{outline:none}
-.sum-list{margin:0;border-top:2px solid var(--ink)}
-.sum-list > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.sum-list dt{margin:0}
+.sum-list{margin:0;border-top:1px solid var(--rule)}
+.sum-list > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.sum-list dt{margin:0;padding-top:3px}
 .sum-list dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
-@media (max-width:460px){ .sum-list > div{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:460px){ .sum-list > div{grid-template-columns:minmax(0,1fr)} .form-head,.form-body{padding-left:18px;padding-right:18px} }
 .status{font-weight:600;min-height:1.5em}
 .status.ok{color:var(--ok)}
 
 /* Footer */
-.footer{background:var(--band);color:var(--on-band);padding:56px 0 40px;font-size:.95rem}
-.footer .label{color:var(--band-muted)}
+.footer{position:relative;isolation:isolate;background:var(--band);color:var(--on-band);padding:64px 0 40px;font-size:.95rem;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 420px at 0% 100%,color-mix(in srgb,var(--band-hi) 80%,transparent),transparent 70%)}
+.footer .label{color:var(--accent)}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
 @media (max-width:820px){ .foot-grid{grid-template-columns:minmax(0,1fr)} }
-.foot-name{font-family:var(--f-head);font-weight:800;font-size:1.6rem;letter-spacing:-0.03em;line-height:1.05}
-.footer ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.foot-name{font-family:var(--f-brand);font-weight:var(--w-brand);letter-spacing:var(--ls-brand);font-size:calc(var(--s-brand) * 1.35);line-height:1.1}
+.footer ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
 .footer a{text-decoration:none}
-.footer a:hover{text-decoration:underline}
-.wordmark{font-family:var(--f-head);font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(4rem,16vw,13rem);letter-spacing:-0.06em;line-height:.78;color:var(--wordmark);margin:56px 0 -8px;white-space:nowrap;user-select:none}
-.footer{overflow:hidden}
-.foot-legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--band-rule);display:grid;gap:10px;color:var(--band-muted);font-size:.88rem;max-width:860px}
+.footer a:hover{text-decoration:underline;color:var(--accent)}
+.wordmark{font-family:var(--f-head);font-weight:var(--w-wm);font-size:var(--s-wm);letter-spacing:var(--ls-wm);line-height:1;color:var(--wordmark);margin:40px 0 -6px;white-space:nowrap;user-select:none}
+.foot-legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--band-rule);display:grid;gap:10px;color:var(--band-muted);font-size:.88rem;max-width:860px}
 
 /* Mobile action bar */
 .mbar{display:none}
 @media (max-width:760px){
-  .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--band);border-top:1px solid var(--band-rule);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
-  .mbar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:var(--radius);text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-band);border:1px solid var(--band-muted)}
-  .mbar a.btn-primary{color:var(--on-accent);border-color:var(--accent)}
+  .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--band-deep);border-top:1px solid var(--band-rule);padding:8px var(--gutter) calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:var(--radius-s);text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-band);border:1px solid color-mix(in srgb,var(--on-band) 40%,transparent)}
+  .mbar a.btn-primary{color:var(--on-cta);border-color:var(--cta)}
   .mbar a:focus-visible{outline:3px solid var(--on-band);outline-offset:2px}
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
 
 /* Scroll effects (only where the browser supports scroll-driven animation) */
-.schedule li:hover .num{transform:translateX(6px);color:var(--ink)}
-.schedule li:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion: no-preference){
-    .sec-head,.schedule li,.levers li,.steps4 li,.process li,.ledger > div,.limits,.panel,.faq details,.glossary > div{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    .sec-head,.schedule li,.levers li,.steps4 li,.process li,.ledger > div,.limits,.panel,.faq{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
     .limits .bar-fill{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
-    .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
+    .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mark);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
   }
 }
-@keyframes reveal{from{opacity:0;transform:translateY(32px)}}
+@keyframes reveal{from{opacity:0;transform:translateY(28px)}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* Estimator chart */
-.est-chart{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--rule)}
+.est-chart{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
 .est-chart figcaption{display:flex;justify-content:space-between;gap:12px}
 .ec-wrap{position:relative;margin-top:8px}
 .ec-wrap svg{display:block;width:100%;height:150px;cursor:crosshair;touch-action:pan-y}
 .ec-wrap .grid{stroke:var(--rule);stroke-width:1}
-.ec-wrap .axis-t{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.ec-wrap .axis-t{fill:var(--muted);font-family:var(--f-body);font-size:10px;font-variant-numeric:tabular-nums}
 .ec-wrap .area{fill:var(--ink);opacity:.07}
 .ec-wrap .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .ec-wrap .drop{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
 .ec-wrap .dot{fill:var(--ink);stroke:var(--card);stroke-width:2}
-.ec-wrap .ann{fill:var(--ink);font-family:var(--f-mono);font-size:10px;font-weight:600}
+.ec-wrap .ann{fill:var(--ink);font-family:var(--f-body);font-size:10px;font-weight:700}
 .ec-wrap .cross{stroke:var(--muted);stroke-width:1}
 .ec-wrap .hdot{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--page);font-family:var(--f-mono);font-size:.74rem;line-height:1.35;padding:6px 8px;border-radius:var(--radius);white-space:nowrap;transform:translate(-50%,-100%);margin-top:-6px;z-index:2}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--page);font-size:.74rem;font-weight:500;line-height:1.35;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-6px;z-index:2;font-variant-numeric:tabular-nums}
 
 /* Limits chart */
-.limits{margin:56px 0 0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:960px){ .limits{grid-template-columns:240px minmax(0,1fr);column-gap:48px} .limits > *:not(.lim-head){grid-column:2} }
-.lim-head h3{font-size:1.6rem;margin-top:8px;font-variation-settings:'wdth' 85}
-.lim-rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.limits{margin:clamp(32px,4vw,48px) 0 0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius-l);box-shadow:var(--shadow-s);padding:clamp(22px,3.5vw,40px)}
+@media (min-width:960px){ .limits{grid-template-columns:230px minmax(0,1fr);column-gap:44px} .limits > *:not(.lim-head){grid-column:2} }
+.lim-head .label{color:var(--label)}
+.lim-head h3{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:var(--s-title);line-height:1.15;margin-top:10px}
+.lim-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .lim-rows li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);transition:opacity .2s}
 .lim-rows:hover li:not(:hover){opacity:.45}
 .lim-name{font-weight:600;line-height:1.3}
 .lim-name small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
 .bar-track{position:relative;height:30px;background-image:linear-gradient(var(--rule),var(--rule)),linear-gradient(var(--rule),var(--rule)),linear-gradient(var(--rule),var(--rule)),linear-gradient(var(--rule),var(--rule));background-size:1px 100%;background-repeat:no-repeat;background-position:25% 0,50% 0,75% 0,100% 0}
-.bar-fill{position:absolute;left:0;top:7px;height:16px;background:var(--ink);border-radius:0 4px 4px 0;transform-origin:left}
-.bar-val{position:absolute;top:50%;transform:translateY(-50%);line-height:1;font-family:var(--f-mono);font-weight:600;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lim-axis{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:20px;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.bar-fill{position:absolute;left:0;top:6px;height:18px;background:var(--ink);border-radius:0 999px 999px 0;transform-origin:left}
+.bar-val{position:absolute;top:50%;transform:translateY(-50%);line-height:1;font-weight:700;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lim-axis{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:20px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .lim-axis div{position:relative;height:1.2em}
 .lim-axis span{position:absolute;transform:translateX(-50%)}
 .lim-axis span:first-child{transform:none}
@@ -489,24 +568,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
 @media print{
-  .strip,.site-header,.mbar,.lane,.opening{display:none}
+  .strip,.site-header,.mbar,.stage,.opening{display:none}
+  .tour-list li{min-height:0}
+  .tour.live .chapter{opacity:1 !important}
 }
-
-/* Editorial serif type (Playfair Display), set last so it wins */
-h1,h2,h3,.brand,.foot-name,.ledger dt,.wordmark,.est-head h2,.rig-head h2,.lim-head h3,.form-head h3,.step h4,.summary h4{font-variation-settings:normal;letter-spacing:-0.01em}
-h1,h2{font-weight:700}
-h3,.ledger dt,.step h4,.summary h4{font-weight:700}
-.hero h1{font-weight:700;letter-spacing:-0.02em;line-height:.98;font-size:clamp(2.9rem,7.6vw,6rem)}
-.hero h1 .hl{font-style:italic;font-weight:600}
-h2{line-height:1.02;letter-spacing:-0.015em}
-.secnum,.steps4 .num,.process .num,.schedule .num{font-variation-settings:normal;font-style:italic;font-weight:400;letter-spacing:-0.01em}
-.brand{font-weight:800;letter-spacing:-0.005em;font-size:1.2rem}
-.wordmark{font-weight:800;letter-spacing:-0.035em;font-style:normal}
-.est-total{font-family:var(--f-head);font-weight:700;letter-spacing:-0.02em}
-.est-total small{font-family:var(--f-mono)}
-.faq summary{font-family:var(--f-head);font-weight:700;font-size:1.18rem}
-.lede{font-size:clamp(1.1rem,1.6vw,1.25rem)}
 </style>
+<noscript><style>.stage{display:none}.tour-list li{min-height:0}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -536,7 +603,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Foresight Insurance Group, back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="logo-bg" x=".5" y=".5" width="39" height="39" rx="4"/><text x="19" y="30.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="27" fill="#F6F2E9">F</text><circle cx="30" cy="29" r="3.6" fill="#D8BE8A"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><path id="logo-shield" d="M20 3.2 33.6 7.8v10.9c0 8.6-5.6 14.8-13.6 18.1C12 33.5 6.4 27.3 6.4 18.7V7.8Z"/><clipPath id="logo-clip"><use href="#logo-shield"/></clipPath></defs><use href="#logo-shield" class="logo-fill"/><g clip-path="url(#logo-clip)"><path class="logo-sun" d="M15.4 17a4.6 4.6 0 0 1 9.2 0Z"/><path class="logo-hz" d="M6 17h28"/><path class="logo-road" d="M11 38.5 18.3 17.9M29 38.5 21.7 17.9"/><path class="logo-dash" d="M20 34v-4.2M20 27v-2.8M20 22v-1.8"/></g><use href="#logo-shield" class="logo-edge"/></svg>
       <span>Foresight Insurance Group<small>Trucking insurance agency</small></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -556,46 +623,71 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <main id="main">
 <span id="top" class="anchor"></span>
 
-<!-- 4. Hero -->
-<section class="hero" aria-labelledby="hero-title">
+<!-- 4. Hero and coverage tour. The truck is drawn in 3D and turns to show each coverage as you read. -->
+<section class="hero tour" aria-labelledby="hero-title">
   <div class="wrap">
-    <dl class="docbar">
-      <div><dt class="label">Named insured</dt><dd>Your operation</dd></div>
-      <div><dt class="label">Producer</dt><dd>Foresight Insurance Group</dd></div>
-      <div><dt class="label">Coverage form</dt><dd>Commercial auto · Motor carrier</dd></div>
-      <div><dt class="label">Status</dt><dd>Agency, not an insurer</dd></div>
-    </dl>
-    <div>
-      <p class="label">Commercial trucking insurance</p>
-      <h1 id="hero-title"><span class="w"><span style="--i:0">Insurance</span></span> <span class="w"><span style="--i:1">that</span></span> <span class="w"><span style="--i:2">keeps</span></span> <span class="w"><span style="--i:3">your</span></span> <span class="w"><span style="--i:4">trucks</span></span> <span class="hl">under load.</span></h1>
-      <p class="lede">We place liability, cargo and physical damage coverage for your trucks with insurers that write trucking, and we handle your filings and certificates.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#request" data-request="quote">Quote my fleet <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="#request" data-request="claim">Report a claim</a>
-      </div>
-      <dl class="facts">
-        <div><dt class="label">Fleet size</dt><dd>1 to 100+ power units</dd></div>
-        <div><dt class="label">Federal filings</dt><dd>MCS-90 and BMC-91X filings handled</dd></div>
-        <div><dt class="label">Certificates</dt><dd>Certificates sent on request</dd></div>
-      </dl>
+    <div class="stage">
+      <canvas id="rig3d" role="img" aria-label="A white tractor-trailer shown in 3D. It turns to show each coverage as you read down the page."></canvas>
+      <p class="stage-hint" aria-hidden="true">Drag to turn</p>
     </div>
+    <div class="tour-copy">
+      <div class="hero-copy chapter" data-rig>
+        <p class="label eyebrow">Commercial trucking insurance</p>
+        <h1 id="hero-title"><span class="w"><span style="--i:0">Insurance</span></span> <span class="w"><span style="--i:1">that</span></span> <span class="w"><span style="--i:2">keeps</span></span> <span class="w"><span style="--i:3">your</span></span> <span class="w"><span style="--i:4">trucks</span></span> <span class="hl">under load.</span></h1>
+        <p class="lede">We place liability, cargo, physical damage and workers' comp coverage for your trucking business with insurers that write trucking. We also handle your filings and certificates.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#request" data-request="quote">Quote my fleet <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#request" data-request="claim">Report a claim</a>
+        </div>
+        <dl class="facts">
+          <div><dt class="label">Fleet size</dt><dd>1 to 100+ power units</dd></div>
+          <div><dt class="label">Federal filings</dt><dd>MCS-90 and BMC-91X filings handled</dd></div>
+          <div><dt class="label">Certificates</dt><dd>Certificates sent on request</dd></div>
+        </dl>
+      </div>
+      <div class="tour-head chapter" data-rig>
+        <p class="label eyebrow">Coverage tour</p>
+        <h2 id="rig-title">One rig. Five coverages that protect it.</h2>
+        <p class="live-only">Keep scrolling. The truck turns to show what each one pays for.</p>
+      </div>
+      <ol class="tour-list">
+        <li class="chapter" data-rig><span class="num">01</span><p class="label what">Everyone else on the road</p><h3>Primary auto liability</h3><p>Pays for injuries and damage you cause to other people with your truck.</p></li>
+        <li class="chapter" data-rig><span class="num">02</span><p class="label what">The load</p><h3>Motor truck cargo</h3><p>Pays for the freight you haul if it is damaged or stolen.</p></li>
+        <li class="chapter" data-rig><span class="num">03</span><p class="label what">Your truck</p><h3>Physical damage</h3><p>Pays to repair or replace your truck after a crash, fire, theft or storm.</p></li>
+        <li class="chapter" data-rig><span class="num">04</span><p class="label what">You and your drivers</p><h3>Workers' comp and occupational accident</h3><p>Pays medical bills and lost income when you or a driver gets hurt on the job.</p></li>
+        <li class="chapter" data-rig><span class="num">05</span><p class="label what">A trailer you don't own</p><h3>Trailer interchange</h3><p>Pays for damage to a trailer you pull but do not own.</p></li>
+      </ol>
+      <div class="tour-end">
+        <a class="btn btn-primary" href="#request" data-request="quote">Quote my fleet <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#coverage">See all seven coverages</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- 5. Estimator -->
+<!-- 5. Estimator -->
+<section class="section alt" id="estimate" aria-labelledby="est-intro">
+  <div class="wrap split">
+    <div class="sec-head">
+      <p class="label sec-label">Estimator</p>
+      <h2 id="est-intro">A rough price before the paperwork.</h2>
+      <p>Set your trucks, radius and coverage. The figure is illustrative. It is not a quote.</p>
+    </div>
     <aside class="estimator" aria-labelledby="est-title">
       <div class="est-head">
-        <h2 id="est-title">Ballpark your premium</h2>
+        <h3 id="est-title">Ballpark your premium</h3>
         <span class="tag">Estimate · not a quote</span>
       </div>
       <div class="est-row">
         <div class="est-top">
-          <label class="label" for="est-units">Item 1 · Power units</label>
+          <label class="label" for="est-units">Power units</label>
           <output id="est-units-out" for="est-units">3 trucks</output>
         </div>
         <input type="range" id="est-units" min="1" max="25" step="1" value="3" aria-describedby="est-units-out">
         <div class="range-ends" aria-hidden="true"><span>1</span><span>25</span></div>
       </div>
       <fieldset class="est-row">
-        <legend class="label">Item 2 · Radius of operation</legend>
+        <legend class="label">Radius of operation</legend>
         <div class="seg">
           <input type="radio" name="est-radius" id="er-local" value="0.85"><label for="er-local">Local<span>under 100 mi · ×0.85</span></label>
           <input type="radio" name="est-radius" id="er-regional" value="1" checked><label for="er-regional">Regional<span>100–500 mi · ×1</span></label>
@@ -603,7 +695,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
         </div>
       </fieldset>
       <fieldset class="est-row">
-        <legend class="label">Item 3 · Coverage</legend>
+        <legend class="label">Coverage</legend>
         <div class="seg">
           <input type="radio" name="est-cov" id="ec-liab" value="1" checked><label for="ec-liab">Liability<span>×1</span></label>
           <input type="radio" name="est-cov" id="ec-cargo" value="1.12"><label for="ec-cargo">+ Cargo<span>×1.12</span></label>
@@ -611,7 +703,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
         </div>
       </fieldset>
       <div class="est-row">
-        <p class="label" style="margin-bottom:8px">Item 4 · Years in business</p>
+        <p class="label" style="margin-bottom:8px">Years in business</p>
         <label class="check"><input type="checkbox" id="est-new"><span>New authority, under two years in business <span class="muted mono" style="font-size:.8rem">+25%</span></span></label>
       </div>
       <div class="est-result" aria-live="polite" aria-atomic="true">
@@ -635,83 +727,11 @@ h2{line-height:1.02;letter-spacing:-0.015em}
   </div>
 </section>
 
-<section class="rig" aria-labelledby="rig-title">
-  <div class="wrap">
-    <div class="rig-head">
-      <div>
-        <p class="label" style="color:var(--band-muted);margin-bottom:10px">Schedule of covered autos · Diagram</p>
-        <h2 id="rig-title">One rig. Five coverages that protect it.</h2>
-      </div>
-      <ul class="rig-key">
-        <li><b>01</b>Liability: everyone else on the road</li>
-        <li><b>02</b>Cargo: the load</li>
-        <li><b>03</b>Physical damage: your truck</li>
-        <li><b>05</b>Trailer interchange: a trailer you don't own</li>
-        <li><b>07</b>Occupational accident: you and your drivers</li>
-      </ul>
-    </div>
-    <svg class="rig-art" viewBox="0 0 1260 304" role="img" aria-labelledby="rig-desc">
-      <desc id="rig-desc">Line drawing of a tractor-trailer. Numbered markers match the coverage schedule: 01 liability ahead of the truck, 02 cargo in the trailer, 03 physical damage on the tractor, 05 trailer interchange on the trailer, 07 occupational accident at the driver's window.</desc>
-      <g class="truck">
-        <!-- trailer -->
-        <rect class="ln" x="60" y="58" width="690" height="176" rx="3"/>
-        <g class="thin">
-          <line x1="110" y1="58" x2="110" y2="234"/><line x1="160" y1="58" x2="160" y2="234"/><line x1="210" y1="58" x2="210" y2="234"/><line x1="260" y1="58" x2="260" y2="234"/><line x1="310" y1="58" x2="310" y2="234"/><line x1="360" y1="58" x2="360" y2="234"/><line x1="410" y1="58" x2="410" y2="234"/><line x1="460" y1="58" x2="460" y2="234"/><line x1="510" y1="58" x2="510" y2="234"/><line x1="560" y1="58" x2="560" y2="234"/><line x1="610" y1="58" x2="610" y2="234"/><line x1="660" y1="58" x2="660" y2="234"/><line x1="710" y1="58" x2="710" y2="234"/>
-        </g>
-        <g class="cargo">
-          <rect x="90" y="150" width="96" height="76"/><rect x="196" y="150" width="96" height="76"/><rect x="302" y="150" width="96" height="76"/><rect x="408" y="150" width="96" height="76"/><rect x="514" y="150" width="96" height="76"/><rect x="620" y="150" width="96" height="76"/>
-          <rect x="143" y="80" width="96" height="62"/><rect x="249" y="80" width="96" height="62"/><rect x="355" y="80" width="96" height="62"/><rect x="461" y="80" width="96" height="62"/>
-        </g>
-        <rect class="ln" x="60" y="234" width="690" height="10"/>
-        <line class="ln" x1="72" y1="66" x2="72" y2="226"/>
-        <path class="ln" d="M96 244 L96 284 L104 284"/>
-        <path class="ln" d="M568 244 L568 286 M556 288 L580 288"/>
-        <!-- tractor frame -->
-        <rect class="ln" x="640" y="242" width="478" height="12" rx="2"/>
-        <rect class="ln" x="664" y="234" width="80" height="8"/>
-        <!-- exhaust -->
-        <rect class="ln" x="776" y="16" width="9" height="226" rx="4"/>
-        <!-- cab and sleeper -->
-        <path class="solid" d="M792 242 L792 72 Q792 60 804 60 L934 60 Q948 60 952 74 L970 142 L1072 152 Q1104 156 1108 186 L1114 242 Z"/>
-        <path class="ln" d="M940 74 L957 140 L940 140 Z"/>
-        <rect class="ln" x="884" y="78" width="46" height="56" rx="4"/>
-        <path class="ln" d="M872 146 L960 146 L960 238 L872 238 Z"/>
-        <line class="ln" x1="884" y1="190" x2="900" y2="190"/>
-        <line class="thin" x1="806" y1="88" x2="866" y2="88"/><line class="thin" x1="806" y1="108" x2="866" y2="108"/>
-        <path class="ln" d="M962 92 L982 86 L984 112 L968 114"/>
-        <g class="thin"><line x1="1104" y1="170" x2="1104" y2="236"/><line x1="1098" y1="170" x2="1098" y2="236"/></g>
-        <rect class="ln" x="1080" y="196" width="22" height="12" rx="2"/>
-        <rect class="ln" x="1110" y="226" width="16" height="26" rx="2"/>
-        <rect class="solid" x="892" y="246" width="100" height="30" rx="14"/>
-        <path class="ln" d="M992 242 A50 50 0 0 1 1092 242"/>
-        <path class="ln" d="M660 242 Q660 222 680 222 L794 222 Q812 222 814 242"/>
-        <!-- wheels -->
-        <g class="wheel"><circle class="solid" cx="150" cy="270" r="32"/><circle class="ln" cx="150" cy="270" r="11"/><line class="thin" x1="150" y1="240" x2="150" y2="259"/></g>
-        <g class="wheel"><circle class="solid" cx="224" cy="270" r="32"/><circle class="ln" cx="224" cy="270" r="11"/><line class="thin" x1="224" y1="240" x2="224" y2="259"/></g>
-        <g class="wheel"><circle class="solid" cx="698" cy="270" r="32"/><circle class="ln" cx="698" cy="270" r="11"/><line class="thin" x1="698" y1="240" x2="698" y2="259"/></g>
-        <g class="wheel"><circle class="solid" cx="776" cy="270" r="32"/><circle class="ln" cx="776" cy="270" r="11"/><line class="thin" x1="776" y1="240" x2="776" y2="259"/></g>
-        <g class="wheel"><circle class="solid" cx="1042" cy="270" r="32"/><circle class="ln" cx="1042" cy="270" r="11"/><line class="thin" x1="1042" y1="240" x2="1042" y2="259"/></g>
-        <!-- markers -->
-        <path class="lead" d="M300 38 L300 112"/>
-        <g class="mk"><circle cx="300" cy="22" r="22"/><text x="300" y="23">02</text></g>
-        <path class="lead" d="M640 38 L640 58"/>
-        <g class="mk"><circle cx="640" cy="22" r="22"/><text x="640" y="23">05</text></g>
-        <g class="mk"><circle cx="907" cy="106" r="22"/><text x="907" y="107">07</text></g>
-        <g class="mk"><circle cx="1012" cy="186" r="22"/><text x="1012" y="187">03</text></g>
-      </g>
-      <path class="ahead" d="M1146 226 L1214 226"/>
-      <g class="mk"><circle cx="1234" cy="226" r="22"/><text x="1234" y="227">01</text></g>
-    </svg>
-  </div>
-</section>
-
-<div class="lane" aria-hidden="true"><svg preserveAspectRatio="none"><line x1="0" y1="3" x2="100%" y2="3"/></svg></div>
-
 <!-- 6. Coverage -->
-<section class="section" id="coverage" aria-labelledby="coverage-title" style="border-top:0">
+<section class="section" id="coverage" aria-labelledby="coverage-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">02</span>Schedule of coverages</p>
+      <p class="label sec-label">Schedule of coverages</p>
       <h2 id="coverage-title">Everything a motor carrier needs on one schedule.</h2>
       <p>Each line below is a separate coverage. We help you pick the ones your operation and your contracts call for.</p>
     </div>
@@ -719,10 +739,10 @@ h2{line-height:1.02;letter-spacing:-0.015em}
       <li><span class="num">01</span><h3>Primary auto liability</h3><p>Pays for injuries and damage you cause to other people with your truck. FMCSA and your brokers require it.</p></li>
       <li><span class="num">02</span><h3>Motor truck cargo</h3><p>Pays for the freight you haul if it is damaged or stolen while in your care.</p></li>
       <li><span class="num">03</span><h3>Physical damage</h3><p>Pays to repair or replace your own truck and trailer after a crash, fire, theft or storm.</p></li>
-      <li><span class="num">04</span><h3>Non-trucking liability</h3><p>Covers a leased-on owner-operator who is driving the truck for personal use, not under dispatch.</p></li>
+      <li><span class="num">04</span><h3>Workers' comp and occupational accident</h3><p>Pays medical bills and lost income when you or your drivers get hurt on the job.</p></li>
       <li><span class="num">05</span><h3>Trailer interchange</h3><p>Pays for damage to a trailer you pull but do not own, under a written interchange agreement.</p></li>
-      <li><span class="num">06</span><h3>General liability</h3><p>Covers injuries and damage that are not caused by driving, such as a slip at a customer's dock.</p></li>
-      <li><span class="num">07</span><h3>Occupational accident and workers' comp</h3><p>Pays medical bills and lost income when you or your drivers get hurt on the job.</p></li>
+      <li><span class="num">06</span><h3>Non-trucking liability</h3><p>Covers a leased-on owner-operator who is driving the truck for personal use, not under dispatch.</p></li>
+      <li><span class="num">07</span><h3>General liability</h3><p>Covers injuries and damage that are not caused by driving, such as a slip at a customer's dock.</p></li>
     </ol>
     <figure class="limits" aria-labelledby="lim-title">
       <div class="lim-head">
@@ -757,7 +777,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <section class="section alt" id="operation" aria-labelledby="operation-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">03</span>Operation type</p>
+      <p class="label sec-label">Operation type</p>
       <h2 id="operation-title">Pick how you run. See what you need.</h2>
     </div>
     <div class="tablist" role="tablist" aria-label="Type of operation">
@@ -857,7 +877,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <section class="section band" id="claims" aria-labelledby="claims-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">04</span>Claims</p>
+      <p class="label sec-label">Claims</p>
       <h2 id="claims-title">A truck that is down earns nothing.</h2>
       <p style="color:var(--band-muted)">Report early, keep good records, and we will push the claim along with the insurer.</p>
     </div>
@@ -897,20 +917,20 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 </section>
 
 <!-- 9. Why Foresight -->
-<section class="section" id="why" aria-labelledby="why-title" style="border-top:0">
-  <div class="wrap">
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap split">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">05</span>About the agency</p>
+      <p class="label sec-label">About the agency</p>
       <h2 id="why-title">We look down the road so you don't get surprised.</h2>
       <p>Foresight Insurance Group is an insurance agency. We do not issue policies ourselves. We place your coverage with insurers and work for you through the whole policy term.</p>
     </div>
     <dl class="ledger">
-      <div><dt><span class="label">01</span>Trucking is the focus</dt><dd>We work with motor carriers and owner-operators. You do not have to explain what a reefer or a bobtail is.</dd></div>
-      <div><dt><span class="label">02</span>Filings handled</dt><dd>We make sure your insurer files the BMC-91X with FMCSA and that the MCS-90 endorsement is on your policy, so your authority stays active.</dd></div>
-      <div><dt><span class="label">03</span>Certificates on request</dt><dd>Send us the broker or shipper details and we issue the certificate, with additional insured wording when your contract calls for it.</dd></div>
-      <div><dt><span class="label">04</span>Mid-term changes</dt><dd>Add or remove a driver, truck or trailer during the policy term. We get the insurer's approval and send updated documents.</dd></div>
-      <div data-if="insurers"><dt><span class="label">05</span>Insurers we place with</dt><dd>We are appointed with these insurers:<ul class="insurer-list" data-insurers></ul></dd></div>
-      <div><dt><span class="label" data-renewal-num>06</span>Renewal reviews</dt><dd>Before your renewal we go over your loss runs, drivers and equipment with you, then shop the coverage again if it makes sense.</dd></div>
+      <div><dt>Trucking is the focus</dt><dd>We work with motor carriers and owner-operators. You do not have to explain what a reefer or a bobtail is.</dd></div>
+      <div><dt>Filings handled</dt><dd>We make sure your insurer files the BMC-91X with FMCSA and that the MCS-90 endorsement is on your policy, so your authority stays active.</dd></div>
+      <div><dt>Certificates on request</dt><dd>Send us the broker or shipper details and we issue the certificate, with additional insured wording when your contract calls for it.</dd></div>
+      <div><dt>Mid-term changes</dt><dd>Add or remove a driver, truck or trailer during the policy term. We get the insurer's approval and send updated documents.</dd></div>
+      <div data-if="insurers"><dt>Insurers we place with</dt><dd>We are appointed with these insurers:<ul class="insurer-list" data-insurers></ul></dd></div>
+      <div><dt>Renewal reviews</dt><dd>Before your renewal we go over your loss runs, drivers and equipment with you, then shop the coverage again if it makes sense.</dd></div>
     </dl>
   </div>
 </section>
@@ -919,7 +939,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <section class="section alt" id="lower" aria-labelledby="lower-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">06</span>Underwriting factors</p>
+      <p class="label sec-label">Underwriting factors</p>
       <h2 id="lower-title">What underwriters look at, and what you can do about it.</h2>
     </div>
     <ul class="levers">
@@ -937,7 +957,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <section class="section" id="terms" aria-labelledby="terms-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">07</span>Definitions</p>
+      <p class="label sec-label">Definitions</p>
       <h2 id="terms-title">Trucking insurance words, translated.</h2>
     </div>
     <div class="search" role="search">
@@ -957,6 +977,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
       <div><dt>BMC-91X</dt><dd>The form your insurer files electronically with FMCSA to prove you carry the required liability. Your authority does not go active without it.</dd></div>
       <div><dt>MCS-90</dt><dd>A federal endorsement on your liability policy. It makes sure the public gets paid up to the federal minimum after a crash, even if the policy would not otherwise cover it. The insurer can then ask you to pay it back.</dd></div>
       <div><dt>Loss runs</dt><dd>A report from your insurer listing every claim on your policy, with dates and amounts paid. New insurers ask for three to five years of them.</dd></div>
+      <div><dt>Workers' compensation <span class="label">Workers' comp</span></dt><dd>Pays medical bills and lost wages when an employee is hurt on the job. Most states require it when you have employees. The rules differ by state.</dd></div>
       <div><dt>Occupational accident</dt><dd>Pays medical bills, lost income and death benefits for an owner-operator hurt on the job. It is often used in place of workers' comp, and it pays less.</dd></div>
       <div><dt>Reefer breakdown</dt><dd>Pays for spoiled freight when the refrigeration unit fails. Standard cargo coverage often leaves this out.</dd></div>
       <div><dt>UIIA</dt><dd>The Uniform Intermodal Interchange Agreement. Motor carriers sign it to pull containers and chassis at ports and rail yards, and it sets the insurance they must carry.</dd></div>
@@ -967,23 +988,24 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 
 <!-- 12. FAQ -->
 <section class="section alt" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
+  <div class="wrap split">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">08</span>Questions</p>
+      <p class="label sec-label">Questions</p>
       <h2 id="faq-title">Before you ask.</h2>
+      <p>If your question is not here, <a href="#request">ask us in the request form</a>.</p>
     </div>
     <div class="faq">
-      <details><summary><span class="label">Q1</span>What insurance do I need to activate my authority?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>What insurance do I need to activate my authority?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>For non-hazardous general freight across state lines, federal rules require at least $750,000 in liability. Your insurer files proof of it with FMCSA on the BMC-91X form, and your authority cannot go active until that filing is in.</p><p>The federal minimum is often not enough to get loads. Most brokers ask for $1,000,000 in liability and $100,000 in cargo. Hazardous materials need higher limits.</p></div></details>
-      <details><summary><span class="label">Q2</span>What does a leased-on owner-operator need?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>What does a leased-on owner-operator need?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>The carrier you are leased to usually covers liability while you are under dispatch. You usually carry non-trucking liability for off-dispatch driving, physical damage on your own truck, and occupational accident if the carrier does not cover you under workers' comp.</p><p>Your lease agreement decides the details. Send it to us and we will tell you what it asks for.</p></div></details>
-      <details><summary><span class="label">Q3</span>What drives the price?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>What drives the price?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Your drivers' records and experience, your years in business, your past claims, how far you run, what you haul, where the trucks are kept, what they are worth, and the limits and deductibles you choose. Each insurer weighs these differently, which is why we compare more than one.</p></div></details>
-      <details><summary><span class="label">Q4</span>Can new authorities get insured?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>Can new authorities get insured?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Yes. Fewer insurers write carriers with under two years in business, so prices are higher at the start. Prior CDL experience, a clean driving record and a clear plan for your freight and lanes all help. Expect to pay a down payment when you bind.</p></div></details>
-      <details><summary><span class="label">Q5</span>How do I get a certificate for a broker?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>How do I get a certificate for a broker?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Send us the broker's name, their email or fax, and any special wording they ask for, such as additional insured. Use the certificate request in the form below. We send the certificate to the broker and copy you.</p></div></details>
-      <details><summary><span class="label">Q6</span>What do you need to quote?<span class="plus" aria-hidden="true">+</span></summary>
+      <details><summary>What do you need to quote?<span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Your USDOT and MC numbers if you have them. A driver list with license numbers and dates of birth. A truck and trailer list with VINs and values. The freight you haul, the states you run, and three years of loss runs if you have been insured before.</p><p>We never ask for a Social Security number.</p></div></details>
     </div>
   </div>
@@ -993,7 +1015,7 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 <section class="section" id="quote" aria-labelledby="quote-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label sec-label"><span class="secnum">09</span>How a quote works</p>
+      <p class="label sec-label">How a quote works</p>
       <h2 id="quote-title">Three steps, and you know what each one needs.</h2>
       <p data-if="quoteTurnaround">Typical quote turnaround: <strong data-text="quoteTurnaround"></strong>.</p>
     </div>
@@ -1005,16 +1027,16 @@ h2{line-height:1.02;letter-spacing:-0.015em}
 
     <div class="quote-grid">
       <div>
-        <h3 style="font-size:clamp(1.6rem,3.5vw,2.1rem);letter-spacing:-0.03em">Tell us about your operation.</h3>
+        <h3 class="subhead">Tell us about your operation.</h3>
         <p class="muted" style="margin-top:10px">Have these ready and the quote goes faster. You can start without them.</p>
         <ul class="ready">
-          <li><span class="label">01</span><span>USDOT and MC numbers</span></li>
-          <li><span class="label">02</span><span>Driver list: name, license state and number, date of birth, years with a CDL</span></li>
-          <li><span class="label">03</span><span>Truck and trailer list with VINs and values</span></li>
-          <li><span class="label">04</span><span>Freight you haul and the states you run</span></li>
-          <li><span class="label">05</span><span>Three years of loss runs</span></li>
+          <li><span>USDOT and MC numbers</span></li>
+          <li><span>Driver list: name, license state and number, date of birth, years with a CDL</span></li>
+          <li><span>Truck and trailer list with VINs and values</span></li>
+          <li><span>Freight you haul and the states you run</span></li>
+          <li><span>Three years of loss runs</span></li>
         </ul>
-        <p class="no-ssn"><strong>We never ask for a Social Security number.</strong> Do not type one into this form or send one by email.</p>
+        <p class="no-ssn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></svg><span><strong>We never ask for a Social Security number.</strong> Do not type one into this form or send one by email.</span></p>
         <dl class="contact" data-if="phone email address hours claimsPhone">
           <div data-if="phone"><dt class="label">Phone</dt><dd><a data-tel="phone" href="#"><span data-text="phone"></span></a></dd></div>
           <div data-if="claimsPhone"><dt class="label">Claims</dt><dd><a data-tel="claimsPhone" href="#"><span data-text="claimsPhone"></span></a></dd></div>
@@ -1293,7 +1315,6 @@ const SETTINGS = {
     $$("[data-mail]").forEach(el => { const v = SETTINGS[el.dataset.mail]; if (has(v)) el.href = "mailto:" + v.trim(); });
     const ins = $("[data-insurers]");
     if (ins) SETTINGS.insurers.filter(has).forEach(n => { const li = document.createElement("li"); li.textContent = n; ins.appendChild(li); });
-    const rn = $("[data-renewal-num]"); if (rn) rn.textContent = has(SETTINGS.insurers) ? "06" : "05";
     const lic = $("[data-licenses]");
     if (lic){
       lic.style.listStyle = "none"; lic.style.padding = "0";
@@ -1788,12 +1809,1003 @@ const SETTINGS = {
       const keep = state.type === t && !state.done && state.step;
       setType(t);
       const step = keep ? state.step : stepsFor(t)[0];
-      if (history.replaceState) history.replaceState(null, "", "#request");
+      try { history.replaceState(null, "", "#request"); } catch (err) {}
       goTo(step, true);
     });
   }
 
+    /* ---------- 3D rig ---------- */
+  // Real-time 3D in plain WebGL2, no library and no model file: the truck is built here in code,
+  // then drawn with studio lighting, reflections and soft shadows. The camera follows the chapter in view.
+  function initRig(){
+    const scene = $(".tour"), cv = $("#rig3d");
+    if (!scene || !cv) return null;
+    const gl = cv.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "high-performance" });
+    if (!gl) throw new Error("WebGL2 is not available");
+    const RAD = Math.PI / 180;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease = t => t * t * (3 - 2 * t);
+    const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+    /* ----- Geometry tools. Metres. x runs forward, y up, z to the truck's right. ----- */
+    let out = [], side = 1;                       // vertices being built; side is -1 while building the mirrored half
+    const put = (p, n, m) => {
+      out.push(p[0], p[1], p[2] * side, n[0], n[1], n[2] * side, m);
+      // a mirrored triangle faces the other way, so its last two corners swap
+      if (side < 0 && out.length % 21 === 0) for (let k = out.length - 14; k < out.length - 7; k++){ const t = out[k]; out[k] = out[k + 7]; out[k + 7] = t; }
+    };
+    const both = fn => { fn(); side = -1; fn(); side = 1; };
+    const left = fn => { side = -1; fn(); side = 1; };
+    function grid(P, N, nu, nv, m, flip){
+      for (let j = 0; j < nv - 1; j++) for (let i = 0; i < nu - 1; i++){
+        const a = j * nu + i, b = a + 1, c = a + nu, d = c + 1;
+        (flip ? [a, d, b, a, c, d] : [a, b, d, a, d, c]).forEach(k => put(P[k], N[k], m));
+      }
+    }
+    // A box with rounded edges
+    function rbox(x0, x1, y0, y1, z0, z1, r, m, seg){
+      seg = seg || 2;
+      const lo = [x0, y0, z0], hi = [x1, y1, z1];
+      r = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2));
+      const ticks = k => {
+        if (!r) return [lo[k], hi[k]];
+        const a = [], b = [];
+        for (let i = 0; i <= seg; i++){ const d = r * (1 - Math.tan((seg - i) / seg * Math.PI / 4)); a.push(lo[k] + d); b.unshift(hi[k] - d); }
+        return a.concat(b);
+      };
+      const T = [ticks(0), ticks(1), ticks(2)];
+      for (let ax = 0; ax < 3; ax++) for (let sg = 0; sg < 2; sg++){
+        const u = (ax + 1) % 3, v = (ax + 2) % 3, P = [], N = [];
+        for (let j = 0; j < T[v].length; j++) for (let i = 0; i < T[u].length; i++){
+          const p = [0, 0, 0]; p[ax] = sg ? hi[ax] : lo[ax]; p[u] = T[u][i]; p[v] = T[v][j];
+          const c = p.map((q, k) => clamp(q, lo[k] + r, hi[k] - r));
+          let d = [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
+          if (!r){ d = [0, 0, 0]; d[ax] = sg ? 1 : -1; }
+          d = norm(d);
+          P.push([c[0] + d[0] * r, c[1] + d[1] * r, c[2] + d[2] * r]); N.push(d);
+        }
+        grid(P, N, T[u].length, T[v].length, m, !sg);
+      }
+    }
+    // A profile of [radius, along] points turned around an axis; smooth where the profile bends gently
+    function lathe(prof, c, ax, n, m){
+      const seg = prof.slice(1).map((q, k) => { const dr = q[0] - prof[k][0], da = q[1] - prof[k][1], l = Math.hypot(dr, da) || 1; return [da / l, -dr / l]; });
+      const nrm = (k, s) => {
+        const o = k === s ? s - 1 : s + 1;
+        if (o < 0 || o >= seg.length || seg[s][0] * seg[o][0] + seg[s][1] * seg[o][1] < .64) return seg[s];
+        const x = seg[s][0] + seg[o][0], y = seg[s][1] + seg[o][1], l = Math.hypot(x, y) || 1;
+        return [x / l, y / l];
+      };
+      const at = (r, a, cs, sn) => ax === "x" ? [c[0] + a, c[1] + r * cs, c[2] + r * sn] : ax === "y" ? [c[0] + r * sn, c[1] + a, c[2] + r * cs] : [c[0] + r * cs, c[1] + r * sn, c[2] + a];
+      const dir = (nr, na, cs, sn) => ax === "x" ? [na, nr * cs, nr * sn] : ax === "y" ? [nr * sn, na, nr * cs] : [nr * cs, nr * sn, na];
+      for (let s = 0; s < seg.length; s++){
+        const P = [], N = [], ends = [nrm(s, s), nrm(s + 1, s)];
+        for (let j = 0; j < 2; j++) for (let i = 0; i <= n; i++){
+          const f = i / n * Math.PI * 2, cs = Math.cos(f), sn = Math.sin(f), q = prof[s + j];
+          P.push(at(q[0], q[1], cs, sn)); N.push(dir(ends[j][0], ends[j][1], cs, sn));
+        }
+        grid(P, N, n + 1, 2, m);
+      }
+    }
+    // A straight round bar between two points
+    function rod(a, b, r, m, n){
+      n = n || 8;
+      const d = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), u = norm(cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = cross(d, u), P = [], N = [];
+      [a, b].forEach(e => { for (let i = 0; i <= n; i++){ const f = i / n * Math.PI * 2, cs = Math.cos(f), sn = Math.sin(f), q = [u[0] * cs + v[0] * sn, u[1] * cs + v[1] * sn, u[2] * cs + v[2] * sn]; P.push([e[0] + q[0] * r, e[1] + q[1] * r, e[2] + q[2] * r]); N.push(q); } });
+      grid(P, N, n + 1, 2, m);
+    }
+    // Round the corners of an outline. Points are [x, y, radius], counter-clockwise.
+    function rounded(pts, steps){
+      const o = [], n = pts.length;
+      pts.forEach((b, k) => {
+        const a = pts[(k + n - 1) % n], c = pts[(k + 1) % n], r = b[2] || 0;
+        let ux = a[0] - b[0], uy = a[1] - b[1], vx = c[0] - b[0], vy = c[1] - b[1];
+        const lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+        ux /= lu; uy /= lu; vx /= lv; vy /= lv;
+        const half = Math.acos(clamp(ux * vx + uy * vy, -1, 1)) / 2;
+        if (!r || half > 1.55){ o.push([b[0], b[1]]); return; }
+        const t = Math.min(r / Math.tan(half), lu * .49, lv * .49), rr = t * Math.tan(half), bl = Math.hypot(ux + vx, uy + vy);
+        const cx = b[0] + (ux + vx) / bl * rr / Math.sin(half), cy = b[1] + (uy + vy) / bl * rr / Math.sin(half);
+        const a0 = Math.atan2(b[1] + uy * t - cy, b[0] + ux * t - cx);
+        let da = Math.atan2(b[1] + vy * t - cy, b[0] + vx * t - cx) - a0;
+        while (da > Math.PI) da -= 2 * Math.PI;
+        while (da < -Math.PI) da += 2 * Math.PI;
+        const st = Math.max(1, Math.round((steps || 5) * Math.abs(da) / 1.5708));
+        for (let i = 0; i <= st; i++) o.push([cx + rr * Math.cos(a0 + da * i / st), cy + rr * Math.sin(a0 + da * i / st)]);
+      });
+      return o;
+    }
+    // Cut a simple counter-clockwise outline into triangles
+    function ears(p){
+      const idx = p.map((_, k) => k), tris = [];
+      const area = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      let guard = p.length * p.length + 8;
+      while (idx.length > 3 && guard-- > 0){
+        let cut = -1, flat = -1;
+        for (let k = 0; k < idx.length && cut < 0; k++){
+          const i0 = idx[(k + idx.length - 1) % idx.length], i1 = idx[k], i2 = idx[(k + 1) % idx.length], a = p[i0], b = p[i1], c = p[i2], ar = area(a, b, c);
+          if (Math.abs(ar) < 1e-10){ flat = k; continue; }
+          if (ar < 0) continue;
+          let clear = true;
+          for (const j of idx){
+            if (j === i0 || j === i1 || j === i2) continue;
+            const q = p[j];
+            if (area(a, b, q) > 0 && area(b, c, q) > 0 && area(c, a, q) > 0){ clear = false; break; }
+          }
+          if (clear){ tris.push([i0, i1, i2]); cut = k; }
+        }
+        if (cut < 0) cut = flat;
+        if (cut < 0) break;
+        idx.splice(cut, 1);
+      }
+      if (idx.length === 3) tris.push(idx.slice());
+      return tris;
+    }
+    // A side outline pulled across the width, with rounded edges. zA and zB give the two sides at any point.
+    function skin(o, zA, zB, b, m, steps){
+      steps = steps || 3;
+      const n = o.length, en = [], vn = [], hard = [];
+      for (let k = 0; k < n; k++){ const p = o[k], q = o[(k + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; en.push([dy / l, -dx / l]); }
+      for (let k = 0; k < n; k++){
+        const e0 = en[(k + n - 1) % n], e1 = en[k];
+        let x = e0[0] + e1[0], y = e0[1] + e1[1];
+        const l = Math.hypot(x, y) || 1; x /= l; y /= l;
+        vn.push([x, y, 1 / Math.max(.35, x * e1[0] + y * e1[1])]);
+        hard.push(e0[0] * e1[0] + e0[1] * e1[1] < .7);
+      }
+      for (let k = 0; k < n; k++){
+        const P = [], N = [];
+        for (let j = 0; j < 2; j++){
+          const kk = (k + j) % n, p = o[kk], v = vn[kk], nx = hard[kk] ? en[k][0] : v[0], ny = hard[kk] ? en[k][1] : v[1];
+          const a = zA(p[0], p[1]), bb = zB(p[0], p[1]), r = Math.min(b, (bb - a) / 2);
+          for (let s = 0; s < 2; s++) for (let i = 0; i <= steps; i++){
+            const th = (s ? steps - i : i) / steps * Math.PI / 2, sn = Math.sin(th), cs = Math.cos(th), ins = r * v[2] * (1 - sn);
+            P.push([p[0] - v[0] * ins, p[1] - v[1] * ins, s ? bb - r + r * cs : a + r - r * cs]);
+            N.push(norm([nx * sn, ny * sn, s ? cs : -cs]));
+          }
+        }
+        grid(P, N, 2 * steps + 2, 2, m, true);
+      }
+      const inner = o.map((p, k) => [p[0] - vn[k][0] * b * vn[k][2], p[1] - vn[k][1] * b * vn[k][2]]);
+      ears(inner).forEach(t => [0, 1].forEach(s => (s ? t : [t[0], t[2], t[1]]).forEach(i => { const p = inner[i]; put([p[0], p[1], s ? zB(p[0], p[1]) : zA(p[0], p[1])], [0, 0, s ? 1 : -1], m); })));
+    }
+    // A flat shape with rounded corners. to3 places each outline point in space; n is the way it faces.
+    function plate(pts, to3, n, m, steps){
+      const o = pts[0].length > 2 ? rounded(pts, steps || 4) : pts;
+      ears(o).forEach(t => {
+        const q = t.map(i => to3(o[i][0], o[i][1])), g = cross([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]]);
+        (g[0] * n[0] + g[1] * n[1] + g[2] * n[2] < 0 ? [q[0], q[2], q[1]] : q).forEach(p => put(p, n, m));
+      });
+    }
+
+    /* ----- The model ----- */
+    const PAINT = 0, CHROME = 1, RUBBER = 2, DARK = 3, GLASS = 4, LAMP = 5, AMBER = 6, RED = 7, CARD = 8, CARP = 9, DRV = 10, ALU = 11, WOOD = 12, TAPE = 13, TAPER = 14, STEEL = 15, CHAMP = 16;
+    const meshes = {};
+    const mesh = (name, fn) => { out = []; fn(); meshes[name] = new Float32Array(out); };
+    const circle = (cx, cy, r, n) => Array.from({ length: n }, (_, k) => [cx + r * Math.cos(k / n * 6.2832), cy + r * Math.sin(k / n * 6.2832)]);
+    // the cut a wheel makes in the bottom edge of a body outline (bottom edge at height yb)
+    const arch = (cx, cy, r, yb, n) => { const a = Math.asin((yb - cy) / r); return Array.from({ length: n + 1 }, (_, k) => { const f = Math.PI - a - (Math.PI - 2 * a) * k / n; return [cx + r * Math.cos(f), cy + r * Math.sin(f), 0]; }); };
+    function disc(c, nrm, r, n, m){
+      const u = norm(cross(nrm, Math.abs(nrm[2]) < .9 ? [0, 0, 1] : [1, 0, 0])), v = cross(nrm, u);
+      for (let k = 0; k < n; k++){
+        const f0 = k / n * 6.2832, f1 = (k + 1) / n * 6.2832;
+        put(c, nrm, m);
+        put([c[0] + r * (u[0] * Math.cos(f0) + v[0] * Math.sin(f0)), c[1] + r * (u[1] * Math.cos(f0) + v[1] * Math.sin(f0)), c[2] + r * (u[2] * Math.cos(f0) + v[2] * Math.sin(f0))], nrm, m);
+        put([c[0] + r * (u[0] * Math.cos(f1) + v[0] * Math.sin(f1)), c[1] + r * (u[1] * Math.cos(f1) + v[1] * Math.sin(f1)), c[2] + r * (u[2] * Math.cos(f1) + v[2] * Math.sin(f1))], nrm, m);
+      }
+    }
+
+    // Tractor: a conventional with a sleeper. Half width of the body at any point of its side outline:
+    const wTr = (x, y) => lerp(1.22, lerp(.95, .86, clamp((x - 20.95) / 1.35, 0, 1)), ease(clamp((x - 20.5) / .45, 0, 1))) - .05 * clamp((y - 2.1) / 1.9, 0, 1);
+    const onSide = d => (x, y) => [x, y, wTr(x, y) + d];
+    mesh("truck", () => {
+      skin(rounded([[17.4, 1.02, .1], [22.34, 1.02, .1], [22.34, 1.72, .22], [20.72, 2.1, .16], [20.02, 3.06, .3], [19.2, 3.78, .9], [18.2, 4.05, .6], [17.4, 4.05, .12]], 7), (x, y) => -wTr(x, y), wTr, .07, PAINT, 4);
+      // glass
+      plate([[-1.04, .1, .09], [1.04, .1, .09], [1, .9, .14], [-1, .9, .14]], (u, s) => [20.72 - .7 * s + .0065, 2.1 + .96 * s + .0048, u], [.808, .589, 0], GLASS);
+      rbox(20, 20.36, 3.0, 3.05, -1.15, 1.15, .02, PAINT, 2);
+      both(() => { rod([20.7, 2.16, .62], [20.47, 2.5, .2], .012, DARK, 5); rod([19.43, 1.75, 1.245], [19.43, 2.85, 1.24], .016, CHROME, 6); });
+      both(() => {
+        plate([[19.56, 2.2, .07], [20.56, 2.2, .07], [20.1, 2.88, .1], [19.56, 2.88, .07]], onSide(.006), [0, 0, 1], GLASS);
+        plate([[17.95, 2.38, .06], [18.8, 2.38, .06], [18.8, 2.8, .06], [17.95, 2.8, .06]], onSide(.006), [0, 0, 1], GLASS);
+        plate([[17.48, 1.5], [20.6, 1.5], [20.6, 1.56], [17.48, 1.56]], onSide(.004), [0, 0, 1], CHAMP);
+        [[[19.495, 1.1], [19.505, 1.1], [19.505, 2.96], [19.495, 2.96]], [[20.6, 1.1], [20.61, 1.1], [20.61, 2.14], [20.6, 2.14]], [[19.5, 1.095], [20.61, 1.095], [20.61, 1.105], [19.5, 1.105]], [[19.5, 2.955], [20.08, 2.955], [20.08, 2.965], [19.5, 2.965]]].forEach(q => plate(q, onSide(.003), [0, 0, 1], DARK));
+        rbox(19.6, 19.8, 1.9, 1.95, 1.2, 1.25, .012, CHROME, 1);
+        // fender with its wheel arch, headlight and turn signal
+        skin(rounded([[20.5, 1.02, 0]].concat(arch(21.25, .52, .6, 1.02, 12), [[22.38, 1.02, .09], [22.38, 1.36, .14], [21.95, 1.64, .3], [20.95, 1.7, .25], [20.5, 1.5, .1]]), 5), () => .8, () => 1.28, .06, PAINT, 3);
+        rbox(22.34, 22.405, 1.1, 1.3, .9, 1.19, .03, LAMP, 2);
+        rbox(22.34, 22.4, 1.1, 1.3, 1.195, 1.265, .02, AMBER, 1);
+        rbox(22.585, 22.61, .59, .72, .76, 1.02, .01, LAMP, 1);
+        // mirror
+        rbox(20.5, 20.6, 2.22, 2.86, 1.42, 1.56, .03, DARK, 2);
+        plate([[1.435, 2.24, .02], [1.545, 2.24, .02], [1.545, 2.84, .02], [1.435, 2.84, .02]], (u, y) => [20.497, y, u], [-1, 0, 0], ALU);
+        rod([20.4, 2.72, 1.19], [20.55, 2.8, 1.45], .018, CHROME, 6);
+        rod([20.62, 2.3, 1.19], [20.55, 2.28, 1.45], .018, CHROME, 6);
+        // exhaust stack with heat shield
+        lathe([[0, 1], [.085, 1], [.085, 4.3], [.066, 4.3], [.066, 4.05]], [17.18, 0, 1.1], "y", 16, CHROME);
+        lathe([[.085, 1.85], [.106, 1.9], [.106, 3], [.085, 3.05]], [17.18, 0, 1.1], "y", 16, STEEL);
+        // fuel tank with straps and a step
+        lathe([[0, 18.15], [.24, 18.15], [.31, 18.22], [.31, 20.38], [.24, 20.45], [0, 20.45]], [0, .68, .99], "x", 24, CHROME);
+        [18.6, 19.92].forEach(x => lathe([[.31, x], [.319, x], [.319, x + .08], [.31, x + .08]], [0, .68, .99], "x", 24, DARK));
+        rbox(19.55, 20.4, .985, 1.015, .78, 1.22, .008, DARK, 1);
+        rbox(13.98, 22.2, .74, .98, .33, .44, .012, DARK, 1);
+        rbox(13.9, 13.925, .8, .92, .2, .42, .01, RED, 1);
+        rbox(13.9, 13.93, .16, .96, .68, 1.28, .005, RUBBER, 1);
+      });
+      left(() => {
+        plate([[19.72, 2.205, 0], [20.28, 2.205, 0], [20.18, 2.4, .09], [19.82, 2.4, .09]], onSide(.009), [0, 0, 1], DRV);
+        plate(circle(20, 2.58, .15, 20), onSide(.009), [0, 0, 1], DRV);
+      });
+      // grille, bumper, roof lights
+      plate([[-.6, 1.12, .04], [.6, 1.12, .04], [.6, 1.6, .04], [-.6, 1.6, .04]], (u, y) => [22.344, y, u], [1, 0, 0], DARK);
+      for (let k = -3; k <= 3; k++) rbox(22.34, 22.375, 1.13, 1.59, k * .15 - .014, k * .15 + .014, .008, CHROME, 1);
+      rbox(22.34, 22.38, 1.59, 1.63, -.64, .64, .01, CHROME, 1); rbox(22.34, 22.38, 1.09, 1.13, -.64, .64, .01, CHROME, 1);
+      both(() => rbox(22.34, 22.38, 1.09, 1.63, .6, .64, .01, CHROME, 1));
+      rbox(22.26, 22.6, .46, .86, -1.27, 1.27, .06, CHROME, 3);
+      [-.8, -.4, 0, .4, .8].forEach(z => rbox(19.74, 19.83, 3.27, 3.34, z - .06, z + .06, .015, AMBER, 1));
+      // chassis
+      rbox(13.92, 14, .72, 1, -.46, .46, .012, DARK, 1);
+      lathe([[0, .98], [.42, .98], [.52, 1.04], [.52, 1.14], [.5, 1.16], [0, 1.16]], [15.25, 0, 0], "y", 28, DARK);
+      rod([14.62, .52, -.68], [14.62, .52, .68], .11, DARK, 10); rod([15.9, .52, -.68], [15.9, .52, .68], .11, DARK, 10); rod([21.25, .52, -.95], [21.25, .52, .95], .09, DARK, 10);
+    });
+
+    // Trailer shell: a 53-foot dry van. It turns to glass in the cargo chapter.
+    mesh("van", () => {
+      rbox(0, 16.15, 1.24, 4.1, -1.3, 1.3, .035, PAINT, 2);
+      both(() => {
+        for (let k = 0; k < 13; k++) rbox(.598 + k * 1.24, .642 + k * 1.24, 1.5, 4, 1.298, 1.312, .004, PAINT, 1);
+        rbox(.02, 16.13, 1.24, 1.4, 1.296, 1.318, .008, CHAMP, 1);
+        rbox(.02, 16.13, 4, 4.1, 1.296, 1.316, .008, CHAMP, 1);
+        for (let k = 0; k < 34; k++){
+          const x = .3 + k * .457;
+          plate([[x, 1.425], [x + .28, 1.425], [x + .28, 1.475], [x, 1.475]], (u, y) => [u, y, 1.3012], [0, 0, 1], TAPER);
+          plate([[x + .28, 1.425], [x + .457, 1.425], [x + .457, 1.475], [x + .28, 1.475]], (u, y) => [u, y, 1.3012], [0, 0, 1], TAPE);
+        }
+        rbox(15.9, 16, 1.3, 1.34, 1.316, 1.33, .004, AMBER, 1); rbox(8, 8.1, 1.3, 1.34, 1.316, 1.33, .004, AMBER, 1); rbox(.15, .25, 1.3, 1.34, 1.316, 1.33, .004, RED, 1);
+        // rear door, lock rods, lights
+        rbox(-.02, 0, 1.38, 4.02, .008, 1.22, .008, PAINT, 1);
+        [.3, .92].forEach(z => { rod([-.045, 1.3, z], [-.045, 4.06, z], .016, STEEL, 6); rbox(-.075, -.03, 1.86, 1.9, z - .13, z + .02, .008, STEEL, 1); });
+        rbox(-.045, -.03, 1.27, 1.33, .95, 1.2, .01, RED, 1); rbox(-.045, -.03, 1.27, 1.33, .62, .87, .01, RED, 1);
+      });
+      rbox(-.03, .02, 1.24, 1.36, -1.3, 1.3, .01, STEEL, 1);
+      [-.15, 0, .15].forEach(z => rbox(-.012, 0, 4.04, 4.075, z - .04, z + .04, .005, RED, 1));
+    });
+    mesh("vanx", () => {
+      rbox(.15, 16, 1.1, 1.24, -1.22, 1.22, .01, DARK, 1);
+      rbox(.6, 4.1, .8, 1.1, -.56, .56, .02, DARK, 1);
+      rod([1.7, .52, -.68], [1.7, .52, .68], .11, DARK, 10); rod([2.98, .52, -.68], [2.98, .52, .68], .11, DARK, 10);
+      rbox(-.07, .03, .5, .6, -1.2, 1.2, .012, STEEL, 1);
+      rod([12.36, .62, -.86], [12.36, .62, .86], .025, STEEL, 6);
+      both(() => {
+        rbox(-.05, .03, .6, 1.12, .7, .78, .01, STEEL, 1);
+        rbox(.93, .96, .16, .98, .68, 1.28, .005, RUBBER, 1);
+        rbox(12.28, 12.44, .5, 1.12, .84, .98, .015, STEEL, 1);
+      });
+    });
+    mesh("legs", () => both(() => { rbox(12.31, 12.41, .12, .9, .86, .96, .012, STEEL, 1); rbox(12.2, 12.52, .06, .12, .78, 1.04, .012, STEEL, 1); }));
+    mesh("cargo", () => {
+      [[1.5, 1.9, 1.5, 1.2, 1.9, 1.5, 1.7, 1.3, 1.5], [1.7, 1.5, 1.2, 1.9, 1.5, 1.9, 1.3, 1.5, 1.1]].forEach((hs, row) => hs.forEach((h, k) => {
+        const x = .5 + k * 1.7, z0 = row ? .08 : -1.2, z1 = row ? 1.2 : -.08;
+        rbox(x, x + 1.5, 1.27, 1.39, z0 + .02, z1 - .02, .01, WOOD, 1);
+        rbox(x + .03, x + 1.47, 1.39, 1.39 + h, z0 + .04, z1 - .04, .03, CARD, 2);
+      }));
+    });
+
+    // Wheels: axle along local z, outer face toward +z
+    const tyre = (a0, a1) => lathe([[.29, a0], [.34, a0 - .014], [.42, a0 - .012], [.492, a0 + .022], [.52, a0 + .07], [.52, a1 - .07], [.492, a1 - .022], [.42, a1 + .012], [.34, a1 + .014], [.29, a1]], [0, 0, 0], "z", 40, RUBBER);
+    const nuts = (r, a0, a1, n) => { for (let k = 0; k < n; k++) lathe([[.016, a0], [.016, a1], [0, a1]], [r * Math.cos(k / n * 6.2832), r * Math.sin(k / n * 6.2832), 0], "z", 6, CHROME); };
+    mesh("wheelS", () => {
+      tyre(-.15, .15);
+      lathe([[.3, .15], [.295, .165], [.275, .165], [.262, .14], [.2, .1], [.15, .1], [.14, .16], [.11, .19], [0, .195]], [0, 0, 0], "z", 40, ALU);
+      nuts(.175, .1, .128, 10);
+      for (let k = 0; k < 10; k++){ const f = (k + .5) / 10 * 6.2832, e = [Math.cos(f), Math.sin(f)]; disc([e[0] * .2299, e[1] * .2299, .1232], [e[0] * -.542, e[1] * -.542, .84], .021, 10, RUBBER); }
+    });
+    mesh("wheelD", () => {
+      tyre(.03, .3); tyre(-.3, -.03);
+      lathe([[.3, .3], [.295, .315], [.275, .315], [.262, .29], [.215, .12], [.16, .12], [.15, .19], [.12, .215], [0, .22]], [0, 0, 0], "z", 40, ALU);
+      nuts(.187, .12, .148, 10);
+    });
+
+    // Another road user, for the liability chapter. Local x from 0 (rear) to 4.4 (front).
+    const wCar = (x, y) => .86 - .17 * ease(clamp((y - .92) / .56, 0, 1)) - .06 * clamp((x - 3.5) / .9, 0, 1);
+    mesh("car", () => {
+      skin(rounded([[.06, .32, .1]].concat(arch(.85, .33, .4, .32, 10), arch(3.55, .33, .4, .32, 10), [[4.36, .32, .12], [4.4, .74, .18], [3.25, .96, .25], [2.55, 1.46, .3], [1.05, 1.5, .3], [.3, 1.02, .2], [.03, .9, .1]]), 5), (x, y) => -wCar(x, y), wCar, .09, CARP, 4);
+      plate([[-.72, .14, .06], [.72, .14, .06], [.6, .86, .08], [-.6, .86, .08]], (u, s) => [3.25 - .7 * s + .0046, .96 + .5 * s + .0065, u], [.581, .814, 0], GLASS);
+      plate([[-.6, .15, .08], [.6, .15, .08], [.7, .85, .06], [-.7, .85, .06]], (u, s) => [1.05 - .75 * s - .0043, 1.5 - .48 * s + .0067, u], [-.539, .843, 0], GLASS);
+      both(() => {
+        plate([[.75, 1, .06], [2.98, 1, .08], [2.47, 1.38, .1], [1.33, 1.4, .1]], (x, y) => [x, y, wCar(x, y) + .005], [0, 0, 1], GLASS);
+        plate([[1.87, 1], [1.95, 1], [1.95, 1.39], [1.87, 1.39]], (x, y) => [x, y, wCar(x, y) + .007], [0, 0, 1], DARK);
+        rbox(4.36, 4.425, .6, .72, .5, .78, .02, LAMP, 1);
+        rbox(-.005, .05, .72, .86, .5, .8, .02, RED, 1);
+        rbox(2.95, 3.06, 1, 1.08, .84, .98, .02, CARP, 1);
+      });
+    });
+
+    // Lamps that glow: position, size, colour, group, and the way the lamp points (0 ahead, 1 back, 2 out to its side)
+    const glows = [];
+    [1, -1].forEach(s => {
+      glows.push([22.42, 1.2, s * 1.05, .95, 1, .93, .78, 0, 0], [22.63, .655, s * .89, .5, 1, .93, .78, 0, 0], [15.95, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2], [8.05, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2],
+        [-.06, 1.3, s * 1.07, .5, 1, .1, .06, 1, 1], [-.06, 1.3, s * .74, .5, 1, .1, .06, 1, 1], [4.44, .66, s * .64, .6, 1, .95, .85, 2, 0], [-.03, .79, s * .65, .5, 1, .1, .06, 2, 1]);
+    });
+    [-.8, -.4, 0, .4, .8].forEach(z => glows.push([19.8, 3.33, z, .26, 1, .55, .12, 0, 0]));
+
+    // Wheel positions: x, z of the centre, type, group, scale
+    const wheels = [];
+    [1, -1].forEach(s => wheels.push([21.25, s * 1.1, "wheelS", 0, 1], [14.62, s * .98, "wheelD", 0, 1], [15.9, s * .98, "wheelD", 0, 1], [1.7, s * .98, "wheelD", 1, 1], [2.98, s * .98, "wheelD", 1, 1], [.85, s * .8, "wheelS", 2, .635], [3.55, s * .8, "wheelS", 2, .635]));
+
+    /* ----- Camera poses, one per chapter. "box" is what has to stay in view. ----- */
+    // az, el, D: angle round the truck (0 is head on, 90 the driver's side), height angle and distance, for a wide stage.
+    // "tall" holds the same three for a tall stage, where a closer, more head-on view fills the space better.
+    const K = [
+      { az: 36, el: 9, D: 44, tall: [24, 6, 24], box: [0, 22.6, 0, 4.2, -1.3, 1.3], xr: 0, gap: 0, car: 70, v: 7, drv: 0 },
+      { az: 62, el: 16, D: 52, tall: [30, 12, 28], box: [0, 25.6, 0, 4.2, -1.9, 1.3], xr: 0, gap: 0, car: 62, v: 7, drv: 0 },
+      { az: 20, el: 20, D: 44, tall: [14, 16, 34], box: [13, 33.5, 0, 4.2, -4.7, 1.3], xr: 0, gap: 0, car: 28, v: 7, drv: 0 },
+      { az: 128, el: 14, D: 40, tall: [142, 12, 28], box: [-.4, 17.6, .3, 4.2, -1.3, 1.3], xr: 1, gap: 0, car: 58, v: 7, drv: 0 },
+      { az: 42, el: 10, D: 30, tall: [38, 8, 20], box: [16.4, 22.7, 0, 4.2, -1.3, 1.3], xr: 0, gap: 0, car: 60, v: 3, drv: 0 },
+      { az: 84, el: 6, D: 26, tall: [72, 5, 22], box: [17, 22.8, .2, 4.2, -1.3, -1.2], xr: 0, gap: 0, car: 60, v: 0, drv: 1 },
+      { az: 108, el: 22, D: 52, tall: [148, 16, 30], box: [-3.3, 22.6, 0, 4.2, -1.3, 1.3], xr: 0, gap: 3.2, car: 60, v: 0, drv: 0 }
+    ];
+    const P = JSON.parse(JSON.stringify(K[0]));
+    const marks = [
+      { n: "01", a: [24.4, .02, -.9], g: 0 },
+      { n: "02", a: [8, 3.2, 0], g: 1 },
+      { n: "03", a: [21.7, 1.78, -.95], g: 0 },
+      { n: "04", a: [19.98, 2.93, -1.22], g: 0 },
+      { n: "05", a: [15.2, 4.08, -1.3], g: 1 }
+    ];
+    const stage = cv.parentNode;
+    // a colour or font name set on the page, and "#RRGGBB" as linear light
+    const css = name => getComputedStyle(scene).getPropertyValue(name).trim();
+    const lin = (hex, or) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(hex), h = m ? m[1] : or;
+      return [0, 2, 4].map(k => { const y = parseInt(h.substr(k, 2), 16) / 255; return y <= .04045 ? y / 12.92 : Math.pow((y + .055) / 1.055, 2.4); });
+    };
+    let lit = [.75, .5, .2], themeKey = "";
+    marks.forEach(m => { m.el = document.createElement("span"); m.el.className = "mk"; m.el.textContent = m.n; m.el.setAttribute("aria-hidden", "true"); stage.appendChild(m.el); });
+
+    /* ----- Materials: colour, roughness, then metal, glow, clear coat, and 1 for window glass ----- */
+    const MA = new Float32Array(80), MB = new Float32Array(80);
+    [
+      [.84, .85, .87, .5, 0, 0, 1],         // pearl white paint
+      [.93, .9, .85, .16, 1, 0, 0],         // chrome
+      [.02, .022, .028, .8, 0, 0, 0],       // rubber
+      [.06, .07, .095, .42, .6, 0, 0],      // dark satin metal
+      [.01, .016, .03, .05, 0, 0, .22, 1],  // glass
+      [1, .95, .84, .3, 0, 3, 0],           // headlamp
+      [1, .5, .08, .3, 0, 1.7, 0],          // amber lamp
+      [.9, .06, .04, .3, 0, 1.3, 0],        // red lamp
+      [.6, .45, .28, .85, 0, 0, 0],         // cardboard
+      [.33, .36, .42, .34, .55, 0, 1],      // the other car's paint
+      [.04, .055, .09, .6, 0, 0, 0],        // driver
+      [.88, .89, .92, .2, 1, 0, 0],         // polished aluminium
+      [.46, .33, .19, .9, 0, 0, 0],         // pallet wood
+      [.86, .86, .84, .4, 0, .1, 0],        // white reflective tape
+      [.7, .05, .04, .4, 0, .08, 0],        // red reflective tape
+      [.55, .57, .61, .36, 1, 0, 0],        // steel
+      [.92, .78, .52, .42, 1, 0, 0]         // satin champagne trim
+    ].forEach((m, k) => { MA.set(m.slice(0, 4), k * 4); MB.set(m.slice(4), k * 4); });
+
+    /* ----- Shaders ----- */
+    const HEAD = "#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\n";
+    // The studio: one key light with a soft shadow, a ceiling softbox, a strip light along the driver's side,
+    // a warm rim light on the far side and a fill in front. Reflections are found by following the ray to each light.
+    const LIGHT = `
+uniform vec3 uCam, uL;
+uniform mat4 uLVP;
+uniform sampler2DShadow uSh;
+uniform vec3 uShR;
+uniform vec4 uMove;
+uniform vec2 uRes;
+const float PI = 3.14159265;
+const vec3 KEY = vec3(2.1, 2.02, 1.9);
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+float shadow(vec3 P, vec3 N){
+  vec4 s = uLVP * vec4(P + N * (.02 + .07 * (1. - clamp(dot(N, uL), 0., 1.))), 1.);
+  vec3 c = s.xyz * .5 + .5;
+  if (c.x < 0. || c.x > 1. || c.y < 0. || c.y > 1. || c.z > 1.) return 1.;
+  float a = ign(gl_FragCoord.xy) * 6.2832, sum = 0.;
+  for (int i = 0; i < 12; i++){
+    float r = sqrt((float(i) + .5) / 12.), t = float(i) * 2.39996 + a;
+    sum += texture(uSh, vec3(c.xy + vec2(cos(t), sin(t)) * r * uShR.xy, c.z - uShR.z));
+  }
+  return sum / 12.;
+}
+float boxm(float d, float h, float s){ float t = clamp((h + s - abs(d)) / (2. * s), 0., 1.); return t * t * (3. - 2. * t); }
+float pool(vec2 p){ vec2 d = (p - vec2(11., -1.)) / vec2(32., 14.); return exp(-dot(d, d)); }
+float fade(vec2 p){ return 1. - smoothstep(.42, 1., length((p - vec2(11., -1.5)) / vec2(48., 25.))); }
+float edge(){ vec2 q = abs(gl_FragCoord.xy / uRes * 2. - 1.); q *= q * q; return 1. - smoothstep(.52, 1., pow(q.x + q.y, 1. / 3.)); }
+vec3 sky(float h){ return mix(vec3(.09, .115, .18), vec3(.016, .024, .05), smoothstep(-.02, .65, h)); }
+// g is 1 for window glass. A window takes less of every lamp and sees the side lamps as soft slanted bars, so it stays dark and never goes flat.
+float bars(float u, float g){ return mix(1., .1 + .9 * smoothstep(-.3, 1., sin(u * .8 + 3.14)), g); }
+vec3 env(vec3 P, vec3 R, float r, float g){
+  float s = .012 + r * .5, h = R.y, w = 1. - .66 * g;
+  vec3 c = sky(h);
+  if (h < s){
+    vec2 q = P.xz - R.xz * (P.y / min(h, -.02));
+    c = mix(c, vec3(.03, .037, .055) + vec3(.1, .108, .13) * pool(q) * smoothstep(-1., -.05, h), smoothstep(s, -s, h + .01));
+  }
+  c += vec3(1., .84, .6) * (.5 / (1. + 5. * r)) * exp(-h * h / (.0012 + r * r * .09));
+  if (h > .002){
+    float t = (11. - P.y) / h, e = s * t + .05 + g * 2.5; vec3 q = P + R * t;
+    c += vec3(4.4, 4.5, 4.7) * w * boxm(q.x - 11., 21., e) * boxm(q.z, 4.6, e);
+  }
+  if (R.z < -.002){
+    float t = (-15. - P.z) / R.z, e = s * t + .05; vec3 q = P + R * t;
+    c += vec3(2.5, 2.6, 2.8) * w * bars(q.x - q.y * 1.3, g) * boxm(q.x - 11., 27., e) * (1. - smoothstep(.4 - e, 4.6 + e, q.y)) * step(0., q.y + e);
+  }
+  if (R.z > .002){
+    float t = (15. - P.z) / R.z, e = s * t + .05; vec3 q = P + R * t;
+    c += vec3(2.9, 2.2, 1.3) * w * bars(q.x - q.y * 1.3, g) * boxm(q.x - 11., 24., e) * (1. - smoothstep(.6 - e, 4.4 + e, q.y)) * step(0., q.y + e);
+  }
+  if (R.x > .002){
+    float t = (48. - P.x) / R.x, e = s * t + .05; vec3 q = P + R * t;
+    c += vec3(2., 2.05, 2.2) * w * boxm(q.z, 9., e) * (1. - smoothstep(.4 - e, 5. + e, q.y)) * step(0., q.y + e);
+  }
+  return c;
+}
+vec3 irr(vec3 N){
+  vec3 c = mix(vec3(.03, .04, .06), vec3(.32, .34, .4), smoothstep(-1., 1., N.y));
+  return c + vec3(.14, .15, .19) * max(-N.z, 0.) + vec3(.16, .12, .07) * max(N.z, 0.) + vec3(.06, .065, .08) * max(N.x, 0.);
+}
+vec3 tone(vec3 c){
+  c = clamp(c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14), 0., 1.);
+  return mix(12.92 * c, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c));
+}
+`;
+    const VS_SCENE = `#version 300 es
+layout(location=0) in vec3 aP;
+layout(location=1) in vec3 aN;
+layout(location=2) in float aM;
+uniform mat4 uVP, uM;
+uniform vec4 uA[20], uB[20];
+out vec3 vP, vN;
+flat out vec4 vA, vB;
+void main(){
+  vec4 w = uM * vec4(aP, 1.);
+  int m = int(aM + .5);
+  vP = w.xyz; vN = mat3(uM) * aN; vA = uA[m]; vB = uB[m];
+  gl_Position = uVP * w;
+}`;
+    // uFx: how see-through, how much shadow it takes, strength as a floor reflection (0 for the real thing)
+    const FS_SCENE = HEAD + LIGHT + `
+in vec3 vP, vN;
+flat in vec4 vA, vB;
+uniform vec4 uFx;
+out vec4 o;
+void main(){
+  vec3 N = normalize(vN);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCam - vP), base = vA.rgb;
+  float rough = vA.a, metal = vB.x, coat = vB.z, nv = max(dot(N, V), .001);
+  vec3 F0 = mix(vec3(.04), base, metal), dif = base * (1. - metal), R = reflect(-V, N), H = normalize(uL + V);
+  float nl = max(dot(N, uL), 0.), nh = max(dot(N, H), 0.), vh = max(dot(V, H), 0.);
+  vec3 key = KEY * nl * mix(1., shadow(vP, N), uFx.y) * (.25 + .75 * pool(vP.xz));
+  float a2 = rough * rough; a2 *= a2;
+  float d = nh * nh * (a2 - 1.) + 1., k = (rough + 1.) * (rough + 1.) / 8.;
+  float spec = a2 / (PI * d * d) / (4. * (nl * (1. - k) + k) * (nv * (1. - k) + k));
+  vec3 col = (dif / PI + spec * (F0 + (1. - F0) * pow(1. - vh, 5.))) * key;
+  float ao = (.45 + .55 * smoothstep(0., 1.1, vP.y)) * mix(.8, 1., smoothstep(.5, 3.6, vP.y));
+  col += dif * irr(N) * ao + mix(env(vP, R, rough, vB.w), irr(R) * 1.7, smoothstep(.2, .8, rough)) * (F0 + (max(vec3(1. - rough), F0) - F0) * pow(1. - nv, 5.)) * (.4 + .6 * ao);
+  if (coat > 0.){
+    float fc = (.04 + .96 * pow(1. - nv, 5.)) * coat, dc = nh * nh * (.0012 - 1.) + 1.;
+    col = col * (1. - fc) + (env(vP, R, .04, vB.w) + key * (.0012 / (PI * dc * dc)) * .25) * fc;
+  }
+  col = tone(col + base * vB.y) + (ign(gl_FragCoord.xy) - .5) / 255.;
+  float al = mix(1., .06 + .5 * pow(1. - nv, 3.), uFx.x);
+  if (uFx.z > 0.){
+    vec3 dv = vP - uCam;
+    al = uFx.z * (.04 + .96 * pow(1. - dv.y / length(dv), 5.)) * exp(-vP.y / 1.5) * fade(uCam.xz - dv.xz * (uCam.y / dv.y)) * edge();
+  }
+  o = vec4(col * al, al);
+}`;
+    const VS_GROUND = `#version 300 es
+layout(location=0) in vec3 aP;
+uniform mat4 uVP;
+out vec3 vP;
+void main(){ vP = aP; gl_Position = uVP * vec4(aP, 1.); }`;
+    // The floor takes the colour of the page around it, so it has no edge. Road paint, grain, shadows and light are added on top.
+    const FS_GROUND = HEAD + LIGHT + `
+in vec3 vP;
+uniform vec3 uBand;
+out vec4 o;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+float sdBox(vec2 p, vec2 c, vec2 h){ vec2 d = abs(p - c) - h; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
+void main(){
+  vec2 p = vP.xz, rp = vec2(p.x + uMove.z, p.y);
+  vec3 V = normalize(uCam - vP);
+  float fw = max(fwidth(p.x), fwidth(p.y));
+  float grain = mix(.5, vnoise(rp * 7.) * .55 + vnoise(rp * 23.) * .45, clamp(.035 / fw, 0., 1.));
+  vec3 alb = uBand * (.8 + .4 * grain);
+  float aw = fwidth(p.y) * 1.1 + .003, ax = fwidth(p.x) * 1.1 + .003;
+  float line = max(1. - smoothstep(.06 - aw, .06 + aw, abs(p.y - 1.85)), 1. - smoothstep(.06 - aw, .06 + aw, abs(p.y + 5.55)));
+  float dash = (1. - smoothstep(.06 - aw, .06 + aw, abs(p.y + 1.85))) * (1. - smoothstep(1.5 - ax, 1.5 + ax, abs(fract(rp.x / 12.) * 12. - 1.5)));
+  alb = mix(alb, vec3(.042, .038, .03) * (.85 + .3 * grain), max(line, dash) * .9 * clamp(.09 / aw, 0., 1.));
+  float ao = mix(.3, 1., smoothstep(-.5, 1.6, sdBox(p, vec2(18.2, 0.), vec2(4.3, 1.2))));
+  ao *= mix(.42, 1., smoothstep(-.8, 2.4, sdBox(p, vec2(8.07 - uMove.y, 0.), vec2(8.07, 1.25))));
+  ao *= mix(.35, 1., smoothstep(-.3, 1.1, sdBox(p, vec2(uMove.x + 2.2, -3.7), vec2(2.15, .8))));
+  vec3 col = alb * (ao + 1.7 * shadow(vP, vec3(0., 1., 0.)) * pool(p));
+  vec2 hp = vec2(p.x - 22.4, abs(p.y) - .95);
+  float beam = smoothstep(.2, 3., hp.x) * exp(-hp.x / 7.) * exp(-pow(hp.y / (.75 + max(hp.x, 0.) * .11), 2.));
+  col += vec3(.075, .064, .046) * beam * (.6 + .4 * grain);
+  col += sky(V.y) * (.04 + .96 * pow(1. - V.y, 5.)) * .22 * ao;
+  col = tone(col) + (ign(gl_FragCoord.xy) - .5) / 255.;
+  float a = fade(p) * edge();
+  o = vec4(col * a, a);
+}`;
+    // The name on the trailer: a picture drawn once with the page's own font, then lit like the paint under it
+    const VS_DECAL = `#version 300 es
+layout(location=0) in vec3 aP;
+layout(location=1) in vec3 aN;
+layout(location=2) in vec2 aT;
+uniform mat4 uVP, uM;
+out vec3 vP, vN;
+out vec2 vT;
+void main(){ vec4 w = uM * vec4(aP, 1.); vP = w.xyz; vN = aN; vT = aT; gl_Position = uVP * w; }`;
+    const FS_DECAL = HEAD + LIGHT + `
+in vec3 vP, vN;
+in vec2 vT;
+uniform sampler2D uTex;
+uniform vec4 uFx;
+out vec4 o;
+void main(){
+  vec4 t = texture(uTex, vT);
+  if (t.a < .004) discard;
+  vec3 N = normalize(vN), base = pow(t.rgb / t.a, vec3(2.2));
+  vec3 key = KEY * max(dot(N, uL), 0.) * shadow(vP, N) * (.25 + .75 * pool(vP.xz));
+  float ao = (.45 + .55 * smoothstep(0., 1.1, vP.y)) * mix(.8, 1., smoothstep(.5, 3.6, vP.y)), al = t.a * (1. - uFx.x);
+  o = vec4((tone(base * (key / PI + irr(N) * ao)) + (ign(gl_FragCoord.xy) - .5) / 255.) * al, al);
+}`;
+    const VS_DEPTH = `#version 300 es
+layout(location=0) in vec3 aP;
+uniform mat4 uVP, uM;
+void main(){ gl_Position = uVP * uM * vec4(aP, 1.); }`;
+    const FS_DEPTH = "#version 300 es\nprecision highp float;\nvoid main(){}";
+    const VS_GLOW = `#version 300 es
+layout(location=0) in vec3 aP;
+layout(location=1) in vec3 aN;
+layout(location=2) in vec3 aC;
+uniform mat4 uVP;
+uniform vec3 uCam, uRt, uUp;
+out vec2 vQ;
+out vec3 vC;
+void main(){
+  vQ = aN.xy; vC = aC;
+  gl_Position = uVP * vec4(aP + normalize(uCam - aP) * .25 + (uRt * aN.x + uUp * aN.y) * aN.z, 1.);
+}`;
+    const FS_GLOW = `#version 300 es
+precision highp float;
+in vec2 vQ;
+in vec3 vC;
+out vec4 o;
+void main(){
+  float r = length(vQ), g = pow(max(1. - r, 0.), 2.4);
+  o = vec4(vC * (g * .3 + .6 * exp(-r * r * 110.)), 0.);
+}`;
+
+    /* ----- Everything that lives on the graphics card. Built again if the card drops it. ----- */
+    let pScene, pGround, pDepth, pGlow, pDecal, VAO, groundVao, glowVao, glowBuf, decalVao, brandTex, shTex, shFbo, SW, SH, shKey, lost = false;
+    const glowData = new Float32Array(glows.length * 54);
+    function compile(type, src){
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("shader: " + gl.getShaderInfoLog(s));
+      return s;
+    }
+    function program(vs, fs){
+      const p = gl.createProgram(), u = {};
+      gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("program: " + gl.getProgramInfoLog(p));
+      for (let k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; k >= 0; k--){ const name = gl.getActiveUniform(p, k).name.replace("[0]", ""); u[name] = gl.getUniformLocation(p, name); }
+      return { p, u };
+    }
+    function attribs(sizes){
+      const stride = sizes.reduce((a, b) => a + b, 0) * 4;
+      let at = 0;
+      sizes.forEach((n, k) => { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, n, gl.FLOAT, false, stride, at); at += n * 4; });
+    }
+    function setup(){
+      pScene = program(VS_SCENE, FS_SCENE); pGround = program(VS_GROUND, FS_GROUND); pDepth = program(VS_DEPTH, FS_DEPTH); pGlow = program(VS_GLOW, FS_GLOW); pDecal = program(VS_DECAL, FS_DECAL);
+      VAO = {};
+      Object.keys(meshes).forEach(name => {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, meshes[name], gl.STATIC_DRAW);
+        attribs([3, 3, 1]);
+        VAO[name] = { vao, n: meshes[name].length / 7 };
+      });
+      groundVao = gl.createVertexArray();
+      gl.bindVertexArray(groundVao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-90, 0, -60, -90, 0, 60, 130, 0, 60, -90, 0, -60, 130, 0, 60, 130, 0, -60]), gl.STATIC_DRAW);
+      attribs([3]);
+      glowVao = gl.createVertexArray(); glowBuf = gl.createBuffer();
+      gl.bindVertexArray(glowVao); gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf); gl.bufferData(gl.ARRAY_BUFFER, glowData, gl.DYNAMIC_DRAW);
+      attribs([3, 3, 3]);
+      // the name sits on both sides of the trailer and reads the right way round on each
+      const bx = [3.3, 12.9, 2.05, 3.55, 1.3135];
+      decalVao = gl.createVertexArray();
+      gl.bindVertexArray(decalVao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 1].reduce((a, sd) => {
+        const xa = sd < 0 ? bx[1] : bx[0], xb = sd < 0 ? bx[0] : bx[1], q = [[xa, bx[2], 0, 0], [xb, bx[2], 1, 0], [xb, bx[3], 1, 1], [xa, bx[3], 0, 1]];
+        return a.concat(...[0, 1, 2, 0, 2, 3].map(k => [q[k][0], q[k][1], sd * bx[4], 0, 0, sd, q[k][2], q[k][3]]));
+      }, [])), gl.STATIC_DRAW);
+      attribs([3, 3, 2]);
+      gl.bindVertexArray(null);
+      brandTex = gl.createTexture();
+      drawBrand();
+      // the shadow map: a long, narrow picture of the scene as the key light sees it
+      SW = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)); SH = 1024;
+      shTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, shTex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SW, SH);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+      shFbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0);
+      gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      shKey = "";
+    }
+
+    function drawBrand(){
+      const c = document.createElement("canvas"), x = c.getContext("2d"), NAVY = css("--rig-name") || "#0E1B33", SAND = css("--rig-sun") || "#D8BE8A", GOLD = css("--rig-sub") || "#84672F";
+      c.width = 2048; c.height = 320;
+      const fam = css("--f-brand") || "system-ui, sans-serif";
+      const d = sel => { const e = $(sel); return e ? e.getAttribute("d") : ""; };
+      let x0 = 12;
+      if (d("#logo-shield")){
+        const k = 290 / 33.6, shield = new Path2D(d("#logo-shield"));
+        x.save(); x.translate(12 - 6.4 * k, 15 - 3.2 * k); x.scale(k, k);
+        x.fillStyle = NAVY; x.fill(shield);
+        x.save(); x.clip(shield);
+        x.fillStyle = SAND; x.fill(new Path2D(d(".logo-sun")));
+        x.strokeStyle = SAND; x.lineWidth = 1.1; x.stroke(new Path2D(d(".logo-hz")));
+        x.lineCap = "round"; x.lineWidth = 1.3; x.stroke(new Path2D(d(".logo-dash")));
+        x.strokeStyle = "#F7F4EC"; x.lineWidth = 1.5; x.stroke(new Path2D(d(".logo-road")));
+        x.restore(); x.restore();
+        x0 = 12 + 27.2 * k + 78;
+      }
+      // letters are placed one by one so both lines can be spaced to the same width
+      const line = (txt, weight, px, y, width, color) => {
+        x.font = weight + " " + px + "px " + fam;
+        const ws = Array.from(txt).map(ch => x.measureText(ch).width), gap = (width - ws.reduce((a, b) => a + b, 0)) / (txt.length - 1);
+        x.fillStyle = color;
+        let at = x0;
+        Array.from(txt).forEach((ch, k) => { x.fillText(ch, at, y); at += ws[k] + gap; });
+      };
+      x.textBaseline = "alphabetic";
+      x.font = "700 100px " + fam;
+      const w100 = Array.from("FORESIGHT").reduce((a, ch) => a + x.measureText(ch).width, 0), width = 2036 - x0, px = Math.min(250, (width - 8 * 14) / w100 * 100);
+      line("FORESIGHT", 700, px, 26 + px * .72, width, NAVY);
+      line("INSURANCE GROUP", 600, 58, 302, width, GOLD);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, brandTex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const an = gl.getExtension("EXT_texture_filter_anisotropic");
+      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.activeTexture(gl.TEXTURE0);
+    }
+
+    // The key light, and the box it has to cover
+    const LDIR = norm([.25, .85, -.45]), LVP = new Float32Array(16), SHR = new Float32Array(3);
+    (() => {
+      const r = norm([1 - LDIR[0] * LDIR[0], -LDIR[0] * LDIR[1], -LDIR[0] * LDIR[2]]), u = cross(LDIR, r), bb = [-4.4, 34.5, 0, 4.4, -5, 1.6];
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (let k = 0; k < 8; k++) [r, u, LDIR].forEach((ax, i) => {
+        const d = bb[k & 1] * ax[0] + bb[2 + (k >> 1 & 1)] * ax[1] + bb[4 + (k >> 2)] * ax[2];
+        lo[i] = Math.min(lo[i], d - .3); hi[i] = Math.max(hi[i], d + .3);
+      });
+      const sx = 2 / (hi[0] - lo[0]), sy = 2 / (hi[1] - lo[1]), sz = 2 / (hi[2] - lo[2]);
+      LVP.set([r[0] * sx, u[0] * sy, -LDIR[0] * sz, 0, r[1] * sx, u[1] * sy, -LDIR[1] * sz, 0, r[2] * sx, u[2] * sy, -LDIR[2] * sz, 0, -lo[0] * sx - 1, -lo[1] * sy - 1, hi[2] * sz - 1, 1]);
+      SHR.set([.1 / (hi[0] - lo[0]), .1 / (hi[1] - lo[1]), .04 / (hi[2] - lo[2])]);
+    })();
+
+    /* ----- Camera ----- */
+    const pad = [72, 24, 24, 24];                  // room kept clear around the truck: top, right, bottom, left
+    const VP = new Float32Array(16), VPm = new Float32Array(16), eyeM = new Float32Array(3), band = new Float32Array(3);
+    const mI = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), mT = new Float32Array(mI), mG = new Float32Array(mI), mC = new Float32Array(mI), mW = new Float32Array(mI);
+    let W = 600, H = 400, dpr = 1, cam = [0, 0, 0], R, U, F, foc, cx, cy, spin = 0, driven = 0, legY = 0, tris = 0;
+    function setCamera(){
+      const az = (P.az + spin) * RAD, el = P.el * RAD, ce = Math.cos(el), b = P.box;
+      const d = [ce * Math.cos(az), Math.sin(el), -ce * Math.sin(az)];
+      cam = [(b[0] + b[1]) / 2 + P.D * d[0], (b[2] + b[3]) / 2 + P.D * d[1], (b[4] + b[5]) / 2 + P.D * d[2]];
+      F = [-d[0], -d[1], -d[2]];
+      const rl = Math.hypot(F[2], F[0]);
+      R = [-F[2] / rl, 0, F[0] / rl];
+      U = cross(R, F);
+      // fit the box into the stage
+      let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+      for (let k = 0; k < 8; k++){
+        const x = b[k & 1] - cam[0], y = b[2 + (k >> 1 & 1)] - cam[1], z = b[4 + (k >> 2)] - cam[2], w = 1 / (x * F[0] + y * F[1] + z * F[2]);
+        const u = (x * R[0] + z * R[2]) * w, v = (x * U[0] + y * U[1] + z * U[2]) * w;
+        u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+      }
+      const aw = Math.max(40, W - pad[1] - pad[3]), ah = Math.max(40, H - pad[0] - pad[2]);
+      foc = Math.min(aw / (u1 - u0), ah / (v1 - v0));
+      cx = pad[3] + aw / 2 - foc * (u0 + u1) / 2;
+      cy = pad[0] + ah / 2 + foc * (v0 + v1) / 2;
+    }
+    // World to screen in one matrix. The mirrored one draws the scene upside down, as the floor reflects it.
+    function viewProj(out, mirror){
+      const n = Math.max(2, P.D - 60), f = P.D + 110, A = (f + n) / (f - n), B = -2 * f * n / (f - n);
+      const a = 2 * foc / W, c0 = 2 * cx / W - 1, b = 2 * foc / H, c1 = 1 - 2 * cy / H;
+      const dR = R[0] * cam[0] + R[1] * cam[1] + R[2] * cam[2], dU = U[0] * cam[0] + U[1] * cam[1] + U[2] * cam[2], dF = F[0] * cam[0] + F[1] * cam[1] + F[2] * cam[2];
+      for (let k = 0; k < 3; k++){
+        const s = mirror && k === 1 ? -1 : 1;
+        out[k * 4] = s * (a * R[k] + c0 * F[k]); out[k * 4 + 1] = s * (b * U[k] + c1 * F[k]); out[k * 4 + 2] = s * A * F[k]; out[k * 4 + 3] = s * F[k];
+      }
+      out[12] = -a * dR - c0 * dF; out[13] = -b * dU - c1 * dF; out[14] = B - A * dF; out[15] = -dF;
+    }
+    // Colours the scene takes from the page: the floor, the stripe on the truck, the lit driver and the lettering.
+    // Says whether the lettering has to be drawn again.
+    function readTheme(){
+      lin(css("--band"), "0E1B33").forEach((y, k) => {
+        const a = 2.51 - 2.43 * y, b = .03 - .59 * y;                    // the tone curve, run backwards
+        band[k] = (-b + Math.sqrt(b * b + .56 * a * y)) / (2 * a);
+      });
+      const metal = css("--rig-metal") !== "0";                          // the stripe is polished metal, or satin paint that keeps its colour under the lights
+      MA.set(lin(css("--rig-trim"), "F6E5BF"), 64); MA[67] = metal ? .42 : .62; MB[64] = metal ? 1 : 0; MB[66] = metal ? 0 : .1;
+      lit = lin(css("--rig-glow"), "E1BC7C");
+      const key = ["--rig-name", "--rig-sub", "--rig-sun", "--f-brand"].map(css).join("|"), changed = key !== themeKey;
+      themeKey = key;
+      return changed;
+    }
+
+    /* ----- Drawing ----- */
+    function common(pr, vp, eye){
+      const u = pr.u;
+      gl.useProgram(pr.p);
+      gl.uniformMatrix4fv(u.uVP, false, vp);
+      if (u.uCam) gl.uniform3fv(u.uCam, eye);
+      if (u.uL) gl.uniform3fv(u.uL, LDIR);
+      if (u.uLVP) gl.uniformMatrix4fv(u.uLVP, false, LVP);
+      if (u.uSh) gl.uniform1i(u.uSh, 0);
+      if (u.uShR) gl.uniform3fv(u.uShR, SHR);
+      if (u.uMove) gl.uniform4f(u.uMove, P.car, P.gap, driven % 1200, 0);
+      if (u.uRes) gl.uniform2f(u.uRes, cv.width, cv.height);
+      if (u.uA){ gl.uniform4fv(u.uA, MA); gl.uniform4fv(u.uB, MB); }
+      return u;
+    }
+    // pass 0: the shadow map, 1: the floor reflection, 2: the picture itself
+    function drawScene(u, pass, fz){
+      const draw = (name, m) => { gl.uniformMatrix4fv(u.uM, false, m); gl.bindVertexArray(VAO[name].vao); gl.drawArrays(gl.TRIANGLES, 0, VAO[name].n); tris += VAO[name].n / 3; };
+      const inside = P.xr > (pass === 1 ? .5 : .01);
+      draw("truck", mI);
+      mT[12] = -P.gap; draw("vanx", mT);
+      mG[12] = -P.gap; mG[13] = legY; draw("legs", mG);
+      if (pass === 0 || !inside) draw("van", mT);
+      wheels.forEach(w => {
+        const s = w[4], ang = driven / (.52 * s), c = Math.cos(ang) * s, sn = Math.sin(ang) * s, lf = w[1] < 0;
+        if (w[3] === 2 && P.car > 90) return;
+        mW[0] = lf ? -c : c; mW[1] = lf ? sn : -sn; mW[4] = sn; mW[5] = c; mW[10] = lf ? -s : s;
+        mW[12] = w[0] + (w[3] === 1 ? -P.gap : w[3] === 2 ? P.car : 0); mW[13] = .52 * s; mW[14] = w[1] + (w[3] === 2 ? -3.7 : 0);
+        draw(w[2], mW);
+      });
+      if (P.car <= 90){ mC[12] = P.car; mC[14] = -3.7; draw("car", mC); }
+      if (pass && inside){
+        gl.uniform4f(u.uFx, 0, 0, fz, 0);
+        draw("cargo", mT);
+        gl.uniform4f(u.uFx, 0, 1, fz, 0);
+      }
+    }
+    let reflect = .55, sharp = 2;         // floor reflection strength, and the most device pixels per page pixel
+    function render(){
+      if (lost) return;
+      setCamera();
+      tris = 0;
+      legY = lerp(.36, -.04, clamp(P.gap / 1.2, 0, 1));
+      // the driver lights up in the workers' comp chapter
+      [.04, .055, .09].forEach((c, k) => { MA[40 + k] = lerp(c, lit[k], P.drv); });
+      MB[41] = .7 * P.drv;
+      gl.activeTexture(gl.TEXTURE0);
+      // 1. shadows, only when something that casts one has moved
+      const key = P.gap.toFixed(3) + "|" + P.car.toFixed(2);
+      if (key !== shKey){
+        shKey = key;
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.viewport(0, 0, SW, SH);
+        gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+        gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+        gl.useProgram(pDepth.p); gl.uniformMatrix4fv(pDepth.u.uVP, false, LVP);
+        drawScene(pDepth.u, 0, 0);
+        gl.disable(gl.POLYGON_OFFSET_FILL);
+        tris = 0;
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+      gl.colorMask(true, true, true, true); gl.depthMask(true);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.bindTexture(gl.TEXTURE_2D, shTex);
+      // 2. the floor
+      viewProj(VP, false);
+      let u = common(pGround, VP, cam);
+      gl.uniform3fv(u.uBand, band);
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+      gl.bindVertexArray(groundVao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      // 3. the reflection in the floor: depth first, then one faint layer of colour
+      if (reflect){
+        viewProj(VPm, true);
+        eyeM[0] = cam[0]; eyeM[1] = -cam[1]; eyeM[2] = cam[2];
+        u = common(pScene, VPm, eyeM);
+        gl.uniform4f(u.uFx, 0, 1, reflect, 0);
+        gl.frontFace(gl.CW); gl.depthFunc(gl.LESS);
+        gl.colorMask(false, false, false, false); drawScene(u, 1, reflect);
+        gl.colorMask(true, true, true, true); gl.depthFunc(gl.EQUAL); gl.depthMask(false);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        drawScene(u, 1, reflect);
+        gl.frontFace(gl.CCW); gl.disable(gl.BLEND); gl.depthMask(true); gl.depthFunc(gl.LESS);
+        tris = 0;
+      }
+      // 4. the truck
+      u = common(pScene, VP, cam);
+      gl.uniform4f(u.uFx, 0, 1, 0, 0);
+      drawScene(u, 2, 0);
+      if (P.xr > .01){               // the trailer as glass: inside faces first, then outside
+        gl.uniform4f(u.uFx, P.xr, 1 - P.xr, 0, 0); gl.uniformMatrix4fv(u.uM, false, mT);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+        gl.bindVertexArray(VAO.van.vao);
+        gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, VAO.van.n);
+        gl.cullFace(gl.BACK); gl.drawArrays(gl.TRIANGLES, 0, VAO.van.n);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+        tris += VAO.van.n / 3;
+      }
+      if (P.xr < .99){               // the name on the trailer
+        u = common(pDecal, VP, cam);
+        gl.uniform1i(u.uTex, 1); gl.uniform4f(u.uFx, P.xr, 1, 0, 0); gl.uniformMatrix4fv(u.uM, false, mT);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, brandTex); gl.activeTexture(gl.TEXTURE0);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+        gl.bindVertexArray(decalVao); gl.drawArrays(gl.TRIANGLES, 0, 12);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+      }
+      // 5. lamps glow
+      let at = 0, shown = 0;
+      glows.forEach(g => {
+        if (g[7] === 2 && P.car > 90) return;
+        const x = g[0] + (g[7] === 1 ? -P.gap : g[7] === 2 ? P.car : 0), z = g[2] + (g[7] === 2 ? -3.7 : 0);
+        // a lamp shines the way it points: seen from the side it glows a little, from behind not at all
+        const dx = cam[0] - x, dz = cam[2] - z, dl = Math.hypot(dx, cam[1] - g[1], dz);
+        const f = Math.pow(clamp(((g[8] === 1 ? -dx : g[8] === 2 ? Math.sign(g[2]) * dz : dx) / dl + .2) / .85, 0, 1), 1.6);
+        [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]].forEach(q => { glowData.set([x, g[1], z, q[0], q[1], g[3] * (.55 + .45 * f), g[4] * f, g[5] * f, g[6] * f], at); at += 9; });
+        shown++;
+      });
+      u = common(pGlow, VP, cam);
+      gl.uniform3fv(u.uRt, R); gl.uniform3fv(u.uUp, U);
+      gl.bindVertexArray(glowVao); gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, glowData);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.disable(gl.CULL_FACE);
+      gl.drawArrays(gl.TRIANGLES, 0, shown * 6);
+      gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+      // 6. the numbered markers sit on top, as ordinary page elements
+      marks.forEach(m => {
+        const x = m.a[0] - (m.g === 1 ? P.gap : 0) - cam[0], y = m.a[1] - cam[1], z = m.a[2] - cam[2], w = foc / (x * F[0] + y * F[1] + z * F[2]);
+        m.el.style.transform = "translate(" + (cx + (x * R[0] + z * R[2]) * w).toFixed(1) + "px," + (cy - (x * U[0] + y * U[1] + z * U[2]) * w).toFixed(1) + "px)";
+      });
+    }
+    function size(){
+      const b = stage.getBoundingClientRect();
+      W = Math.max(200, Math.round(b.width)); H = Math.max(140, Math.round(b.height));
+      dpr = Math.min(sharp, window.devicePixelRatio || 1, Math.sqrt(2.6e6 / (W * H)));
+      const w = Math.round(W * dpr), h = Math.round(H * dpr);
+      if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+    }
+
+    /* ----- Wiring: the chapter being read sets the pose ----- */
+    const chapters = $$("[data-rig]", scene), still = matchMedia("(prefers-reduced-motion: reduce)"), mbar = $(".mbar");
+    let aim = 0, at = 0, active = -1, raf = 0, then = 0, seen = false, grab = null, lineAt = .5, shape = 0, slow = 0, foot = 40, bar = 0;
+    function pose(t){
+      const k = Math.min(K.length - 2, Math.floor(t)), f = ease(clamp((t - k - .22) / .56, 0, 1)), a = K[k], b = K[k + 1];
+      ["az", "el", "D"].forEach((key, i) => { P[key] = lerp(lerp(a[key], a.tall[i], shape), lerp(b[key], b.tall[i], shape), f); });
+      ["xr", "gap", "car", "v", "drv"].forEach(key => { P[key] = lerp(a[key], b[key], f); });
+      for (let i = 0; i < 6; i++) P.box[i] = lerp(a.box[i], b.box[i], f);
+    }
+    function mark(k){
+      if (k === active) return;
+      active = k;
+      chapters.forEach((c, i) => c.classList.toggle("on", i === k));
+      marks.forEach((m, i) => m.el.classList.toggle("on", k === 1 || i === k - 2));
+      scene.dataset.ch = k;
+    }
+    // Where the reading line sits among the chapters: 2.5 is halfway from the third to the fourth
+    function read(){
+      const line = window.innerHeight * lineAt;
+      // keep the truck in the part of the stage that is on screen: at the top of the page its foot is still below the fold,
+      // and on a small screen the bar of buttons covers the bottom edge
+      pad[2] = foot + Math.max(0, stage.getBoundingClientRect().bottom - window.innerHeight + bar);
+      let t = chapters.length - 1, prev = 0;
+      for (let k = 0; k < chapters.length; k++){
+        const b = chapters[k].getBoundingClientRect(), c = (b.top + b.bottom) / 2;
+        if (line < c){ t = k ? k - 1 + (line - prev) / (c - prev) : 0; break; }
+        prev = c;
+      }
+      aim = clamp(t, 0, K.length - 1);
+      kick();
+    }
+    function frame(now){
+      raf = 0;
+      const gapT = now - then, dt = Math.min(.05, Math.max(0, gapT / 1000));
+      then = now;
+      at = still.matches ? Math.round(aim) : Math.abs(aim - at) < .0008 ? aim : at + (aim - at) * (1 - Math.exp(-dt * 7));
+      if (!grab && spin){ spin *= Math.exp(-dt * 4); if (Math.abs(spin) < .03) spin = 0; }
+      pose(at); mark(Math.round(aim));
+      if (!still.matches) driven += P.v * dt;
+      render();
+      // a slow device gets a lighter picture: first no floor reflection, then fewer pixels
+      slow = gapT > 40 && gapT < 400 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 45 && (reflect || sharp > 1)){ slow = 0; if (reflect) reflect = 0; else { sharp = 1; size(); } }
+      if (seen && !document.hidden && (at !== aim || spin || grab || (!still.matches && P.v > .01))) raf = requestAnimationFrame(frame);
+    }
+    function kick(){
+      if (raf || lost || !seen || document.hidden) return;
+      then = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function fit(){
+      size();
+      lineAt = parseFloat(getComputedStyle(stage).getPropertyValue("--read")) || .5;
+      shape = clamp((H / W - .5) / .45, 0, 1);
+      pad[0] = W > 560 ? 86 : 66; pad[1] = pad[3] = Math.max(14, W * .05); foot = H > 420 ? 40 : 18; bar = mbar ? mbar.offsetHeight : 0;
+      read();
+      if (!raf){ pose(at); render(); }
+    }
+
+    // Drag sideways to turn the truck. It swings back when let go. Up and down still scrolls the page.
+    stage.addEventListener("pointerdown", e => {
+      if (e.button) return;
+      grab = { x: e.clientX, s: spin, id: e.pointerId };
+      stage.classList.add("drag"); scene.classList.add("turned");
+      kick();
+    });
+    window.addEventListener("pointermove", e => {
+      if (!grab || e.pointerId !== grab.id) return;
+      spin = clamp(grab.s - (e.clientX - grab.x) * .3, -80, 80);
+      kick();
+    });
+    const drop = e => { if (grab && e.pointerId === grab.id){ grab = null; stage.classList.remove("drag"); kick(); } };
+    window.addEventListener("pointerup", drop);
+    window.addEventListener("pointercancel", drop);
+
+    cv.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+    cv.addEventListener("webglcontextrestored", () => { lost = false; setup(); kick(); });
+    window.addEventListener("scroll", read, { passive: true });
+    document.addEventListener("visibilitychange", kick);
+    still.addEventListener("change", read);
+    new ResizeObserver(fit).observe(stage);
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; kick(); }).observe(scene);
+    // the name on the trailer is drawn with the page's own font, so it is drawn again once that font has arrived
+    const relabel = () => { if (!lost){ drawBrand(); if (seen) kick(); else render(); } };
+    const fonts = () => {
+      if (!document.fonts || !document.fonts.load) return;
+      const fam = css("--f-brand") || "sans-serif";
+      Promise.all([document.fonts.load("700 40px " + fam), document.fonts.load("600 40px " + fam)]).then(relabel, () => {});
+    };
+    // the floor, the stripe and the lettering take their colours from the page, so follow a change of light, dark or theme
+    const recolor = () => { if (lost) return; if (readTheme()){ drawBrand(); fonts(); } if (seen) kick(); else render(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+    new MutationObserver(recolor).observe(document.documentElement, { attributes: true });
+
+    setup(); readTheme(); fit(); fonts();
+    scene.classList.add("live");
+    return { P, K, marks, render, size, pad, readTheme, drawBrand, gl, set drive(v){ driven = v; }, get drive(){ return driven; }, set spin(v){ spin = v; }, count: () => tris };
+  }
+
+  function initTour(){
+    const tour = $(".tour"), header = $(".site-header");
+    if (!tour) return;
+    // the truck stays just under the header, so the page needs to know how tall the header is
+    if (header && "ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", header.offsetHeight + "px")).observe(header);
+    // build the scene after the first paint, so the text never waits for it
+    requestAnimationFrame(() => setTimeout(() => { try { initRig(); } catch (err) { tour.classList.add("flat"); } }, 0));
+  }
+
   applySettings();
+  initTour();
   initMenu();
   initEstimator();
   initTabs();
