@@ -466,8 +466,10 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);hei
 .ready li::before{content:"";position:absolute;left:0;top:.14em;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--accent) 36%,transparent)}
 .ready li::after{content:"";position:absolute;left:8px;top:calc(.14em + 5px);width:6px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;rotate:45deg}
 .contact{margin:28px 0 0;border-top:1px solid var(--rule)}
-.contact > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+/* label and value side by side while the value has 300px or more; in a narrower column the value moves under its label and takes the full width */
+.contact > div{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:3px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.contact dt{flex:0 0 76px}
+.contact dd{flex:1 1 300px;min-width:0;margin:0;font-weight:600;overflow-wrap:anywhere}
 .no-ssn{margin-top:26px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:var(--radius);font-size:.95rem;line-height:1.5;background:var(--tint)}
 .no-ssn svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--accent-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
@@ -514,6 +516,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--rule);margin-top:8px}
 .actions .btn-primary{margin-left:auto}
 .callout{margin:16px 0 4px;padding:14px 16px;border:1px solid var(--rule);border-radius:var(--radius-s);background:var(--tint);display:grid;gap:4px}
+.callout > *{min-width:0;overflow-wrap:anywhere}
+.callout .way{font-weight:600;font-size:.95rem}   /* at this size the part after the @ fits the notice on a 360px phone */
 .callout strong{font-weight:700}
 .summary h4{font-family:var(--f-title);font-weight:var(--w-title);letter-spacing:var(--ls-title);font-size:calc(var(--s-title) * .88);margin:18px 0 12px;line-height:1.15}
 .summary h4:focus{outline:none}
@@ -1338,7 +1342,7 @@ const SETTINGS = {
   website: "foresighttruckinginsurance.com",
   phone: "",            // e.g. "(555) 555-0100"
   claimsPhone: "",      // after-hours or claims line
-  email: "",            // e.g. "quotes@foresighttruckinginsurance.com"
+  email: "office@foresighttruckinginsurance.com",
   address: "",          // e.g. "100 Main St, Suite 2, City, ST 00000"
   hours: "",            // e.g. "Mon–Fri, 8 am to 6 pm Central"
   licenses: [],         // e.g. [{ label: "Texas agency license", number: "0000000" }]
@@ -1363,6 +1367,8 @@ const SETTINGS = {
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
   const has = v => Array.isArray(v) ? v.filter(x => x && (typeof x === "string" ? x.trim() : (x.number || "").trim())).length > 0 : !!(v && String(v).trim());
+  // An email address as text that may wrap after the @, never in the middle of a word.
+  const mailText = v => { const f = document.createDocumentFragment(), at = v.indexOf("@"); if (at > 0) f.append(v.slice(0, at + 1), document.createElement("wbr"), v.slice(at + 1)); else f.append(v); return f; };
   const store = {
     get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
     set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -1375,7 +1381,7 @@ const SETTINGS = {
       const keys = el.dataset.if.split(/\s+/);
       el.hidden = !keys.some(k => k.startsWith("!") ? !has(SETTINGS[k.slice(1)]) : has(SETTINGS[k]));
     });
-    $$("[data-text]").forEach(el => { const v = SETTINGS[el.dataset.text]; if (has(v)) el.textContent = v; });
+    $$("[data-text]").forEach(el => { const v = SETTINGS[el.dataset.text]; if (!has(v)) return; if (el.dataset.text === "email") el.replaceChildren(mailText(v.trim())); else el.textContent = v; });
     $$("[data-tel]").forEach(el => { const v = SETTINGS[el.dataset.tel]; if (has(v)) el.href = "tel:" + v.replace(/[^\d+]/g, ""); });
     $$("[data-mail]").forEach(el => { const v = SETTINGS[el.dataset.mail]; if (has(v)) el.href = "mailto:" + v.trim(); });
     const ins = $("[data-insurers]");
@@ -1802,18 +1808,23 @@ const SETTINGS = {
     const connected = has(SETTINGS.formEndpoint);
     const strong = document.createElement("strong");
     const span = document.createElement("span");
+    const more = [];   // further lines of the notice
     if (connected){
       strong.textContent = "Not sent yet.";
       span.textContent = "Check your answers, then choose “Send my request”.";
     } else {
       strong.textContent = "Nothing has been sent.";
-      const how = [];
-      if (has(SETTINGS.email)) how.push("email it to " + SETTINGS.email);
-      if (has(SETTINGS.phone)) how.push("call " + SETTINGS.phone);
+      // The address stands on a line of its own, with no full stop after it: it reads cleanly and copies cleanly.
+      const byMail = has(SETTINGS.email), byPhone = has(SETTINGS.phone);
       span.textContent = "Online requests are not connected yet, so this summary stays in your browser. " +
-        (how.length ? "Copy it and " + how.join(", or ") + "." : "Copy it and keep it until we open.");
+        (byMail ? "Copy it and email it to:" : byPhone ? "Copy it and call " + SETTINGS.phone.trim() + "." : "Copy it and keep it until we open.");
+      if (byMail){
+        const way = document.createElement("span"); way.className = "way"; way.append(mailText(SETTINGS.email.trim()));
+        more.push(way);
+        if (byPhone){ const or = document.createElement("span"); or.textContent = "Or call " + SETTINGS.phone.trim() + "."; more.push(or); }
+      }
     }
-    notice.append(strong, span);
+    notice.append(strong, span, ...more);
     if (state.type === "claim"){
       const c = document.createElement("span");
       c.innerHTML = "<strong>To report this claim now, call the claims number on your policy or ID card.</strong>";
@@ -1823,6 +1834,7 @@ const SETTINGS = {
     $("#btn-send").hidden = !connected;
     const mail = $("#btn-mail");
     mail.hidden = !has(SETTINGS.email);
+    mail.classList.toggle("btn-primary", !connected);
     if (has(SETTINGS.email)) mail.href = "mailto:" + SETTINGS.email.trim() + "?subject=" + encodeURIComponent(TYPE_LABEL[state.type] + " request") + "&body=" + encodeURIComponent(summaryText());
     $("#sum-status").textContent = ""; $("#sum-status").className = "status";
     render(); saveDraft(); focusStep();
