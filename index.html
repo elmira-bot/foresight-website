@@ -24,8 +24,10 @@
   --page:#FFFFFF; --tint:#F3F6FB; --card:#FFFFFF;
   --ink:#0A2148; --muted:#55627B; --rule:#E2E8F1; --line:#CCD6E5; --field:#7B88A2;
   --accent:#BFD4F4; --accent-hi:#D9E6FA; --accent-edge:#8DAEE0; --on-accent:#0A2148; --label:#B31942; --accent-ink:#1F55A8;
-  --cta:#D22239; --cta-hi:#B81B31; --cta-edge:#8E1226; --on-cta:#FFFFFF; --cta-sheen:rgba(255,255,255,.2);
+  --cta:#D22239; --cta-hi:#B81B31; --cta-edge:#8E1226; --on-cta:#FFFFFF; --cta-sheen:rgba(255,255,255,.2); --cta-shade:transparent;
+  --cta-fill:var(--cta); --cta-fill-hi:var(--cta-hi); --cta-line:var(--cta); --cta-line-hi:var(--cta-hi);
   --mark:#D22239; --mark-band:#E23A52; --mark-h:2px; --hl-ink:var(--on-band); --hl-bar:#D22239;
+  --hl-fill:linear-gradient(var(--hl-bar),var(--hl-bar)) 0 94%/100% .08em no-repeat; --hl-clip:border-box; --hl-text:currentColor;
   --open-bg:#FFFFFF; --open-ink:#0A2148; --open-label:#B31942;
   --mk-bg:#D22239; --mk-ink:#FFFFFF; --mk-edge:#FFFFFF; --mk-line:#E23A52;
   --band:#09214A; --band-deep:#061838; --band-hi:#1A4A94; --on-band:#FFFFFF; --band-muted:#BAC7DF; --band-rule:#1F3D73; --band-card:rgba(255,255,255,.05);
@@ -92,8 +94,8 @@ p{margin:0}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.8em 1.5em;border-radius:var(--radius-s);font:600 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer;border:1px solid color-mix(in srgb,var(--btn-ink) 45%,transparent);background:transparent;color:var(--btn-ink);text-align:center;transition:background-color .2s,border-color .2s,box-shadow .2s,translate .2s}
 .btn:hover{text-decoration:none;background:color-mix(in srgb,var(--btn-ink) 8%,transparent);border-color:var(--btn-ink)}
-.btn-primary{background:var(--cta);border-color:var(--cta);color:var(--on-cta);box-shadow:inset 0 1px 0 var(--cta-sheen),0 10px 22px -12px color-mix(in srgb,var(--cta-edge) 90%,transparent)}
-.btn-primary:hover{background:var(--cta-hi);border-color:var(--cta-hi);translate:0 -1px}
+.btn-primary{background:var(--cta-fill) border-box;border-color:var(--cta-line);color:var(--on-cta);box-shadow:inset 0 1px 0 var(--cta-sheen),inset 0 -1px 0 var(--cta-shade),0 10px 22px -12px color-mix(in srgb,var(--cta-edge) 90%,transparent)}
+.btn-primary:hover{background:var(--cta-fill-hi) border-box;border-color:var(--cta-line-hi);translate:0 -1px}
 .btn-small{min-height:42px;padding:.5em 1.1em;font-size:.93rem;white-space:nowrap}
 .linkbtn{background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .arrow{font-weight:500;transition:translate .2s}
@@ -188,6 +190,10 @@ section[id],[id].anchor{scroll-margin-top:92px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .05em .24em;margin:-.14em -.05em -.24em}
 .w > span{display:inline-block}
 .hl{display:inline-block;white-space:nowrap;color:var(--hl-ink);background:linear-gradient(var(--hl-bar),var(--hl-bar)) 0 94%/100% .08em no-repeat;font-style:var(--hl-style);font-weight:var(--hl-weight)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hl{background:var(--hl-fill);-webkit-background-clip:var(--hl-clip);background-clip:var(--hl-clip);-webkit-text-fill-color:var(--hl-text)}
+}
+@media (forced-colors:active){ .hl{background:none;-webkit-text-fill-color:currentColor} }
 @media (prefers-reduced-motion: no-preference){
   .w > span{animation:rise .95s cubic-bezier(.16,.84,.2,1) both;animation-delay:calc(var(--i) * 65ms + 80ms)}
   .hl{animation:rise-soft .9s cubic-bezier(.16,.84,.2,1) both;animation-delay:.5s}
@@ -547,7 +553,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 @media (max-width:760px){
   .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--band-deep);border-top:1px solid var(--band-rule);padding:8px var(--gutter) calc(8px + env(safe-area-inset-bottom));gap:8px}
   .mbar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:var(--radius-s);text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-band);border:1px solid color-mix(in srgb,var(--on-band) 40%,transparent)}
-  .mbar a.btn-primary{color:var(--on-cta);border-color:var(--cta)}
+  .mbar a.btn-primary{color:var(--on-cta);border-color:var(--cta-line)}
   .mbar a:focus-visible{outline:3px solid var(--on-band);outline-offset:2px}
   .footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
@@ -608,6 +614,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   .strip,.site-header,.mbar,.stage,.opening,.wall,.wordmark{display:none}
   .tour-list li{min-height:0}
   .tour.live .chapter{opacity:1 !important}
+  .hl{background:none;-webkit-text-fill-color:currentColor}
 }
 </style>
 <noscript><style>.stage{display:none}.tour-list li{min-height:0}</style></noscript>
@@ -2685,7 +2692,7 @@ void main(){
         gl.uniform4f(u.uFx, 0, 1, fz, 0);
       }
     }
-    let reflect = .55, sharp = 2;         // floor reflection strength, and the most device pixels per page pixel
+    let reflect = .55, sharp = 3;         // floor reflection strength, and the most device pixels per page pixel
     function render(){
       if (lost) return;
       setCamera();
@@ -2781,7 +2788,8 @@ void main(){
     function size(){
       const b = stage.getBoundingClientRect();
       W = Math.max(200, Math.round(b.width)); H = Math.max(140, Math.round(b.height));
-      dpr = Math.min(sharp, window.devicePixelRatio || 1, Math.sqrt(2.6e6 / (W * H)));
+      // every pixel the screen has, phones at 3x included, up to about six million of them (a 4K screen gets all of its own)
+      dpr = Math.min(sharp, window.devicePixelRatio || 1, Math.sqrt(6e6 / (W * H)));
       const w = Math.round(W * dpr), h = Math.round(H * dpr);
       if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
     }
@@ -2826,9 +2834,10 @@ void main(){
       pose(at); mark(Math.round(aim));
       if (!still.matches) driven += P.v * dt;
       render();
-      // a slow device gets a lighter picture: first no floor reflection, then fewer pixels
+      // a slow device gets a lighter picture: first no floor reflection, then a fifth fewer pixels each way at a time,
+      // so it settles on the sharpest picture it can keep moving
       slow = gapT > 40 && gapT < 400 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 45 && (reflect || sharp > 1)){ slow = 0; if (reflect) reflect = 0; else { sharp = 1; size(); } }
+      if (slow > 45 && (reflect || sharp > 1)){ slow = 0; if (reflect) reflect = 0; else { sharp = Math.max(1, dpr * .8); size(); render(); } }
       if (seen && !document.hidden && (at !== aim || spin || grab || (!still.matches && P.v > .01))) raf = requestAnimationFrame(frame);
     }
     function kick(){
@@ -2892,7 +2901,7 @@ void main(){
     }).filter(h => h.cv);
     if (!hosts.length || !window.WebGL2RenderingContext || !("IntersectionObserver" in window)) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ratio = () => Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = () => Math.min(window.devicePixelRatio || 1, 3);    // every pixel the screen has, phones at 3x included
     let gl = null, glc = null, loc = null, state = 0, raf = 0;      // state: 0 not built, 2 building, 1 ready, -1 not available
 
     // A soft copy of the outlines. Its slope gives every edge a smooth, rounded bevel and tells the sides which way they face.
@@ -2928,6 +2937,7 @@ uniform float uDepth;                // thickness of the letters
 uniform vec4 uPaint;                 // a painted finish in this colour when its last value is 1; satin metal when it is 0
 out vec4 o;
 const vec3 SUN = vec3(-.46, -.62, .64);    // the main light: up, to the left and in front of the wall
+const float BEVEL = 2.6;                   // width of the angled edge, in units of the logo drawing
 float S, LOD, T;
 vec2 uv(vec2 p){ return (p - uMap.xy) * uMap.z / uTex; }
 float cov(vec2 p, float lod){ return dot(textureLod(uMask, uv(p), lod).rgb, uChan); }
@@ -2937,13 +2947,17 @@ vec2 slope(vec2 p){ return vec2(soft(p + vec2(T, 0)) - soft(p - vec2(T, 0)), sof
 float hash(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.5); return fract(p.x * p.y); }
 float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-// The room the metal reflects: a dark floor, a pale ceiling with a long light, a warm lamp to the left, a cool window to the right.
+// The room the metal reflects: a dark wooden floor, warm walls, a pale ceiling with a long light, a tall warm light at
+// the far left that catches the left edges, a warm lamp left of centre and a cool window right of centre.
+// The lamp and the window turn the faces from warm champagne at one end of the sign to pearl at the other,
+// and the balance shifts as the view moves. The numbers were fitted to a photograph of a champagne metal sign.
 vec3 room(vec3 r, float rough){
-  float up = -r.y, w = mix(.12, .5, rough);
-  vec3 c = mix(vec3(.02, .024, .034), vec3(.3, .3, .31), smoothstep(-.55, .5, up));
+  float up = -r.y, w = mix(.12, .5, rough), wall = smoothstep(-.6, .2, up);
+  vec3 c = mix(vec3(.09, .06, .035), vec3(.248, .134, .053), smoothstep(-.55, .5, up));
   c += vec3(1.9, 1.8, 1.6) * smoothstep(.5 - w, .5 + w, up);
-  c += vec3(.62, .56, .46) * exp(-pow((r.x + .5) / (w + .2), 2.)) * smoothstep(-.6, .2, up);
-  c += vec3(.5, .54, .6) * exp(-pow((r.x - .14) / (w + .2), 2.)) * smoothstep(-.5, .3, up);
+  c += vec3(2.1, 1.75, 1.3) * exp(-pow((r.x + 1.) / (w + .08), 2.)) * wall;
+  c += vec3(.8, .558, .134) * exp(-pow((r.x + .73) / (w + .31), 2.)) * wall;
+  c += vec3(.758, 1.089, 1.576) * exp(-pow((r.x - .23) / (w + .045), 2.)) * wall;
   c += vec3(.3, .29, .27) * smoothstep(.3, 1., r.z);
   return c;
 }
@@ -2964,7 +2978,7 @@ void main(){
   vec2 rel = (P - uView.xy - uView.zw * .5) / uView.z;
   vec2 tilt = uTilt + rel / 6.;
   vec3 V = normalize(vec3(-(uTilt + rel / 1.5), 1.));       // reflections change faster across the sign than the outlines do
-  // Front faces: flat, with a narrow rounded edge
+  // Front faces: level, with the edge cut at an angle the way a jeweller bevels metal
   vec2 q = P - tilt * uDepth;
   vec3 m = textureLod(uMask, uv(q), LOD).rgb;
   float aTop = aa(dot(m, uChan));
@@ -2973,8 +2987,15 @@ void main(){
   if (aTop > 0.){
     float fy = q.y * min(1.9, ppu * .55);                                     // brushing: fine lines along the sign, about two pixels thick
     float brush = (vnoise(vec2(q.x * .017, fy)) - .5 + .5 * (vnoise(vec2(q.x * .07, fy * 2.1)) - .5)) * (1. - uPaint.a);
-    vec3 N = normalize(vec3(-slope(q) * 3.3 * uMap.w + vec2(0., brush * .03), 1.));
-    top = shade(N, V, mix(vec3(1., .79, .47), vec3(1., .63, .19), gold), .44 + brush * .06) * (1. + brush * .07);
+    // The soft copy says how far inside the outline this point is. Out to BEVEL units the surface is one flat facet
+    // facing away from the shape; past that it is the level face. A thin stroke is all facet and comes to a ridge.
+    float sIn = clamp(soft(q), .002, .998);
+    float inside = uMap.w * log(sIn / (1. - sIn)) / 1.702;
+    vec2 g = slope(q);
+    vec2 away = -g / (length(g) + .03 / uMap.w);
+    float facet = 1. - smoothstep(BEVEL * .72, BEVEL, inside);
+    vec3 N = normalize(vec3(away * 1.15 * facet + vec2(0., brush * .03), 1.));
+    top = shade(N, V, mix(vec3(.8, .69, .54), vec3(.58, .445, .205), gold), .44 + brush * .06) * (1. + brush * .07);    // champagne metal for the lettering, a deeper gold for the lion
   }
   // Sides: slices from just under the face down to the wall. The highest slice that is inside gives the point that shows.
   float aSide = 0., hHit = -1.; vec2 qHit = P;
@@ -2993,7 +3014,7 @@ void main(){
     vec2 n = length(g) > 1e-5 ? -normalize(g) : normalize(tilt + 1e-4);       // the way this side faces
     float lit = .2 + .5 * max(-n.y, 0.) + .36 * max(-n.x, 0.) + .22 * max(n.x, 0.) + .03 * max(n.y, 0.);
     float deep = clamp(hHit / uDepth, 0., 1.);
-    vec3 tint = uPaint.a > .5 ? uPaint.rgb * 1.25 : mix(vec3(1., .74, .42), vec3(1., .6, .2), smoothstep(.3, .7, textureLod(uMask, uv(qHit), LOD).g));
+    vec3 tint = uPaint.a > .5 ? uPaint.rgb * 1.25 : mix(vec3(.74, .5, .24), vec3(.7, .44, .15), smoothstep(.3, .7, textureLod(uMask, uv(qHit), LOD).g));   // the sides are a darker bronze
     side = tint * lit * mix(.55, 1., deep);                                   // darker toward the wall
   }
   float a = aTop + aSide * (1. - aTop);
@@ -3018,7 +3039,7 @@ void main(){
       if (!at("#logo-lion", "d") || !at("#logo-word", "d")) return false;
       // Finer than the largest sign on this screen, so edges stay crisp, and no larger: a phone needs far less than a desktop.
       const need = Math.max(0, ...hosts.map(h => h.el.getBoundingClientRect().width * ratio() / h.view[2]));
-      const k = Math.max(1, Math.min(1.75, (need || 1) * 1.6)), TW = Math.round(VB[2] * k), TH = Math.round(VB[3] * k);
+      const k = Math.max(1, Math.min(2.6, (need || 1) * 1.3)), TW = Math.round(VB[2] * k), TH = Math.round(VB[3] * k);
       // The logo's outlines, drawn large. Red marks every raised part, green the gold parts (lion, ring and rule), blue the word alone.
       const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
       c.width = TW; c.height = TH;
@@ -3035,7 +3056,7 @@ void main(){
       x.fill(shape("#logo-word"), "evenodd");
       const px = x.getImageData(0, 0, TW, TH).data, grid = new Float32Array(TW * TH);
       for (let i = 0; i < grid.length; i++) grid[i] = px[i * 4] / 255;
-      const sigma = soften(grid, TW, TH, k < 1.25 ? 1 : 2) / k;
+      const sigma = soften(grid, TW, TH, Math.max(1, Math.round(1.7 * k - .5))) / k;    // about the same softness on the wall at every size
       glc = document.createElement("canvas");
       gl = glc.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
       if (!gl) return false;
