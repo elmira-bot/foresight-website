@@ -1941,6 +1941,7 @@ const SETTINGS = {
 
     /* ----- Geometry tools. Metres. x runs forward, y up, z to the truck's right. ----- */
     let out = [], side = 1;                       // vertices being built; side is -1 while building the mirrored half
+    let solids = null;                            // while a body that shades its neighbours is built: the list of the spaces its parts fill
     const put = (p, n, m) => {
       out.push(p[0], p[1], p[2] * side, n[0], n[1], n[2] * side, m);
       // a mirrored triangle faces the other way, so its last two corners swap
@@ -1959,6 +1960,7 @@ const SETTINGS = {
       seg = seg || 2;
       const lo = [x0, y0, z0], hi = [x1, y1, z1];
       r = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2));
+      if (solids) solids.push([0, x0, x1, y0, y1, side < 0 ? -z1 : z0, side < 0 ? -z0 : z1]);
       const ticks = k => {
         if (!r) return [lo[k], hi[k]];
         const a = [], b = [];
@@ -1981,6 +1983,7 @@ const SETTINGS = {
     }
     // A profile of [radius, along] points turned around an axis; smooth where the profile bends gently
     function lathe(prof, c, ax, n, m){
+      if (solids && ax !== "z") solids.push([1, ax, c[0], c[1], c[2] * side, prof]);
       const seg = prof.slice(1).map((q, k) => { const dr = q[0] - prof[k][0], da = q[1] - prof[k][1], l = Math.hypot(dr, da) || 1; return [da / l, -dr / l]; });
       const nrm = (k, s) => {
         const o = k === s ? s - 1 : s + 1;
@@ -2002,6 +2005,7 @@ const SETTINGS = {
     // A straight round bar between two points
     function rod(a, b, r, m, n){
       n = n || 8;
+      if (solids && r >= .05 && a[0] === b[0] && a[1] === b[1]) solids.push([2, a[0], a[1], Math.min(a[2] * side, b[2] * side), Math.max(a[2] * side, b[2] * side), r]);   // an axle
       const d = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), u = norm(cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = cross(d, u), P = [], N = [];
       [a, b].forEach(e => { for (let i = 0; i <= n; i++){ const f = i / n * Math.PI * 2, cs = Math.cos(f), sn = Math.sin(f), q = [u[0] * cs + v[0] * sn, u[1] * cs + v[1] * sn, u[2] * cs + v[2] * sn]; P.push([e[0] + q[0] * r, e[1] + q[1] * r, e[2] + q[2] * r]); N.push(q); } });
       grid(P, N, n + 1, 2, m);
@@ -2056,6 +2060,7 @@ const SETTINGS = {
     // A side outline pulled across the width, with rounded edges. zA and zB give the two sides at any point.
     function skin(o, zA, zB, b, m, steps){
       steps = steps || 3;
+      if (solids) solids.push([3, o, zA, zB, side]);
       const n = o.length, en = [], vn = [], hard = [];
       for (let k = 0; k < n; k++){ const p = o[k], q = o[(k + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; en.push([dy / l, -dx / l]); }
       for (let k = 0; k < n; k++){
@@ -2093,7 +2098,9 @@ const SETTINGS = {
     /* ----- The model ----- */
     const PAINT = 0, CHROME = 1, RUBBER = 2, DARK = 3, GLASS = 4, LAMP = 5, AMBER = 6, RED = 7, CARD = 8, CARP = 9, DRV = 10, ALU = 11, WOOD = 12, TAPE = 13, TAPER = 14, STEEL = 15, CHAMP = 16;
     const meshes = {};
-    const mesh = (name, fn) => { out = []; fn(); meshes[name] = new Float32Array(out); };
+    const parts = [[], [], []];                   // the spaces filled by the tractor, by the trailer and by the car
+    // "body" names the one of those three that this mesh belongs to, if its parts shade their neighbours
+    const mesh = (name, fn, body) => { out = []; solids = body === undefined ? null : parts[body]; fn(); solids = null; meshes[name] = new Float32Array(out); };
     const circle = (cx, cy, r, n) => Array.from({ length: n }, (_, k) => [cx + r * Math.cos(k / n * 6.2832), cy + r * Math.sin(k / n * 6.2832)]);
     // the cut a wheel makes in the bottom edge of a body outline (bottom edge at height yb)
     const arch = (cx, cy, r, yb, n) => { const a = Math.asin((yb - cy) / r); return Array.from({ length: n + 1 }, (_, k) => { const f = Math.PI - a - (Math.PI - 2 * a) * k / n; return [cx + r * Math.cos(f), cy + r * Math.sin(f), 0]; }); };
@@ -2124,14 +2131,26 @@ const SETTINGS = {
         rbox(19.6, 19.8, 1.9, 1.95, 1.2, 1.25, .012, CHROME, 1);
         // fender with its wheel arch, headlight and turn signal
         skin(rounded([[20.5, 1.02, 0]].concat(arch(21.25, .52, .6, 1.02, 12), [[22.38, 1.02, .09], [22.38, 1.36, .14], [21.95, 1.64, .3], [20.95, 1.7, .25], [20.5, 1.5, .1]]), 5), () => .8, () => 1.28, .06, PAINT, 3);
-        rbox(22.34, 22.405, 1.1, 1.3, .9, 1.19, .03, LAMP, 2);
-        rbox(22.34, 22.4, 1.1, 1.3, 1.195, 1.265, .02, AMBER, 1);
+        // headlamp: a dark glossy housing, two round lamps in chrome rings, a strip of light above them, the turn signal at the outer end
+        rbox(22.33, 22.41, 1.07, 1.33, .85, 1.25, .035, GLASS, 2);
+        [.955, 1.085].forEach(z => {
+          lathe([[.046, 0], [.058, .004], [.058, .014], [.046, .014]], [22.405, 1.19, z], "x", 20, CHROME);
+          disc([22.4135, 1.19, z], [1, 0, 0], .046, 20, LAMP);
+        });
+        rbox(22.404, 22.416, 1.285, 1.302, .88, 1.15, .004, LAMP, 1);
+        rbox(22.35, 22.418, 1.1, 1.29, 1.165, 1.232, .018, AMBER, 1);
         rbox(22.585, 22.61, .59, .72, .76, 1.02, .01, LAMP, 1);
-        // mirror
+        // mirror, with a CB antenna on its bracket
         rbox(20.5, 20.6, 2.22, 2.86, 1.42, 1.56, .03, DARK, 2);
         plate([[1.435, 2.24, .02], [1.545, 2.24, .02], [1.545, 2.84, .02], [1.435, 2.84, .02]], (u, y) => [20.497, y, u], [-1, 0, 0], ALU);
         rod([20.4, 2.72, 1.19], [20.55, 2.8, 1.45], .018, CHROME, 6);
         rod([20.62, 2.3, 1.19], [20.55, 2.28, 1.45], .018, CHROME, 6);
+        rod([20.55, 2.86, 1.49], [20.55, 2.99, 1.49], .015, CHROME, 6);
+        rod([20.55, 2.99, 1.49], [20.52, 4.24, 1.49], .008, DARK, 5);
+        // a small mirror on the fender, the kind that shows the driver the blind side of the hood
+        rod([21.93, 1.63, 1.16], [21.93, 1.93, 1.3], .013, DARK, 5);
+        rbox(21.895, 21.965, 1.89, 2.07, 1.22, 1.38, .03, DARK, 2);
+        plate([[1.235, 1.905, .02], [1.365, 1.905, .02], [1.365, 2.055, .02], [1.235, 2.055, .02]], (u, y) => [21.892, y, u], [-1, 0, 0], ALU);
         // exhaust stack with heat shield
         lathe([[0, 1], [.085, 1], [.085, 4.3], [.066, 4.3], [.066, 4.05]], [17.18, 0, 1.1], "y", 16, CHROME);
         lathe([[.085, 1.85], [.106, 1.9], [.106, 3], [.085, 3.05]], [17.18, 0, 1.1], "y", 16, STEEL);
@@ -2139,6 +2158,9 @@ const SETTINGS = {
         lathe([[0, 18.15], [.24, 18.15], [.31, 18.22], [.31, 20.38], [.24, 20.45], [0, 20.45]], [0, .68, .99], "x", 24, CHROME);
         [18.6, 19.92].forEach(x => lathe([[.31, x], [.319, x], [.319, x + .08], [.31, x + .08]], [0, .68, .99], "x", 24, DARK));
         rbox(19.55, 20.4, .985, 1.015, .78, 1.22, .008, DARK, 1);
+        // battery and tool box under the sleeper, with a step on top
+        rbox(16.72, 17.98, .5, .98, .8, 1.22, .035, DARK, 2);
+        rbox(16.74, 17.96, .975, 1, .82, 1.225, .006, ALU, 1);
         rbox(13.98, 22.2, .74, .98, .33, .44, .012, DARK, 1);
         rbox(13.9, 13.925, .8, .92, .2, .42, .01, RED, 1);
         rbox(13.9, 13.93, .16, .96, .68, 1.28, .005, RUBBER, 1);
@@ -2148,17 +2170,22 @@ const SETTINGS = {
         plate(circle(20, 2.58, .15, 20), onSide(.009), [0, 0, 1], DRV);
       });
       // grille, bumper, roof lights
-      plate([[-.6, 1.12, .04], [.6, 1.12, .04], [.6, 1.6, .04], [-.6, 1.6, .04]], (u, y) => [22.344, y, u], [1, 0, 0], DARK);
-      for (let k = -3; k <= 3; k++) rbox(22.34, 22.375, 1.13, 1.59, k * .15 - .014, k * .15 + .014, .008, CHROME, 1);
-      rbox(22.34, 22.38, 1.59, 1.63, -.64, .64, .01, CHROME, 1); rbox(22.34, 22.38, 1.09, 1.13, -.64, .64, .01, CHROME, 1);
-      both(() => rbox(22.34, 22.38, 1.09, 1.63, .6, .64, .01, CHROME, 1));
-      rbox(22.26, 22.6, .46, .86, -1.27, 1.27, .06, CHROME, 3);
+      // the grille: a tall chrome shell standing proud of the nose, a dark core, fine upright bars and two cross bars
+      rbox(22.28, 22.44, .93, 1.7, -.58, .58, .055, CHROME, 3);
+      plate([[-.5, 1, .035], [.5, 1, .035], [.5, 1.63, .035], [-.5, 1.63, .035]], (u, y) => [22.4415, y, u], [1, 0, 0], DARK);
+      for (let k = -6; k <= 6; k++){ const w = k ? .009 : .016; rbox(22.44, k ? 22.458 : 22.464, 1.012, 1.618, k * .076 - w, k * .076 + w, .005, CHROME, 1); }
+      [1.21, 1.42].forEach(y => rbox(22.44, 22.452, y - .007, y + .007, -.49, .49, .004, CHROME, 1));
+      // the bumper: painted like the cab, a line of the trim colour along its face, a dark opening in the middle and a dark air dam under it
+      rbox(22.26, 22.6, .46, .86, -1.27, 1.27, .06, PAINT, 3);
+      plate([[-1.2, .776], [1.2, .776], [1.2, .802], [-1.2, .802]], (u, y) => [22.6012, y, u], [1, 0, 0], CHAMP);
+      plate([[-.45, .56, .03], [.45, .56, .03], [.45, .76, .03], [-.45, .76, .03]], (u, y) => [22.6015, y, u], [1, 0, 0], DARK);
+      rbox(22.18, 22.54, .28, .47, -1.2, 1.2, .03, DARK, 1);
       [-.8, -.4, 0, .4, .8].forEach(z => rbox(19.74, 19.83, 3.27, 3.34, z - .06, z + .06, .015, AMBER, 1));
       // chassis
       rbox(13.92, 14, .72, 1, -.46, .46, .012, DARK, 1);
       lathe([[0, .98], [.42, .98], [.52, 1.04], [.52, 1.14], [.5, 1.16], [0, 1.16]], [15.25, 0, 0], "y", 28, DARK);
       rod([14.62, .52, -.68], [14.62, .52, .68], .11, DARK, 10); rod([15.9, .52, -.68], [15.9, .52, .68], .11, DARK, 10); rod([21.25, .52, -.95], [21.25, .52, .95], .09, DARK, 10);
-    });
+    }, 0);
 
     // Trailer shell: a 53-foot dry van. It turns to glass in the cargo chapter.
     mesh("van", () => {
@@ -2180,7 +2207,7 @@ const SETTINGS = {
       });
       rbox(-.03, .02, 1.24, 1.36, -1.3, 1.3, .01, STEEL, 1);
       [-.15, 0, .15].forEach(z => rbox(-.012, 0, 4.04, 4.075, z - .04, z + .04, .005, RED, 1));
-    });
+    }, 1);
     mesh("vanx", () => {
       rbox(.15, 16, 1.1, 1.24, -1.22, 1.22, .01, DARK, 1);
       rbox(.6, 4.1, .8, 1.1, -.56, .56, .02, DARK, 1);
@@ -2192,7 +2219,7 @@ const SETTINGS = {
         rbox(.93, .96, .16, .98, .68, 1.28, .005, RUBBER, 1);
         rbox(12.28, 12.44, .5, 1.12, .84, .98, .015, STEEL, 1);
       });
-    });
+    }, 1);
     mesh("legs", () => both(() => { rbox(12.31, 12.41, .12, .9, .86, .96, .012, STEEL, 1); rbox(12.2, 12.52, .06, .12, .78, 1.04, .012, STEEL, 1); }));
     mesh("cargo", () => {
       [[1.5, 1.9, 1.5, 1.2, 1.9, 1.5, 1.7, 1.3, 1.5], [1.7, 1.5, 1.2, 1.9, 1.5, 1.9, 1.3, 1.5, 1.1]].forEach((hs, row) => hs.forEach((h, k) => {
@@ -2230,12 +2257,12 @@ const SETTINGS = {
         rbox(-.005, .05, .72, .86, .5, .8, .02, RED, 1);
         rbox(2.95, 3.06, 1, 1.08, .84, .98, .02, CARP, 1);
       });
-    });
+    }, 2);
 
     // Lamps that glow: position, size, colour, group, and the way the lamp points (0 ahead, 1 back, 2 out to its side)
     const glows = [];
     [1, -1].forEach(s => {
-      glows.push([22.42, 1.2, s * 1.05, .95, 1, .93, .78, 0, 0], [22.63, .655, s * .89, .5, 1, .93, .78, 0, 0], [15.95, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2], [8.05, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2],
+      glows.push([22.43, 1.19, s * 1.02, .8, 1, .93, .78, 0, 0], [22.63, .655, s * .89, .5, 1, .93, .78, 0, 0], [15.95, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2], [8.05, 1.32, s * 1.34, .34, 1, .55, .12, 1, 2],
         [-.06, 1.3, s * 1.07, .5, 1, .1, .06, 1, 1], [-.06, 1.3, s * .74, .5, 1, .1, .06, 1, 1], [4.44, .66, s * .64, .6, 1, .95, .85, 2, 0], [-.03, .79, s * .65, .5, 1, .1, .06, 2, 1]);
     });
     [-.8, -.4, 0, .4, .8].forEach(z => glows.push([19.8, 3.33, z, .26, 1, .55, .12, 0, 0]));
@@ -2243,6 +2270,83 @@ const SETTINGS = {
     // Wheel positions: x, z of the centre, type, group, scale
     const wheels = [];
     [1, -1].forEach(s => wheels.push([21.25, s * 1.1, "wheelS", 0, 1], [14.62, s * .98, "wheelD", 0, 1], [15.9, s * .98, "wheelD", 0, 1], [1.7, s * .98, "wheelD", 1, 1], [2.98, s * .98, "wheelD", 1, 1], [.85, s * .8, "wheelS", 2, .635], [3.55, s * .8, "wheelS", 2, .635]));
+    wheels.forEach(w => { const hw = (w[2] === "wheelS" ? .16 : .3) * w[4]; parts[w[3]].push([2, w[0], .52 * w[4], w[1] - hw, w[1] + hw, .52 * w[4]]); });
+
+    // What the truck fills, in cells of 10 cm: red holds the tractor, green the trailer, blue the car.
+    // The picture reads it to darken what lies close under or between parts, and the road where a tyre stands on it.
+    const VOL = { at: [-1.2, 0, -2.4], n: [256, 64, 48], cell: .1 };
+    function volume(){
+      const n = VOL.n, h = VOL.cell, o = VOL.at, nx = n[0], ny = n[1], cells = nx * ny * n[2], data = new Uint8Array(cells * 4), f = new Float32Array(cells);
+      const lo = (v, k) => Math.max(0, Math.floor((v - o[k]) / h)), hi = (v, k) => Math.min(n[k] - 1, Math.ceil((v - o[k]) / h) - 1);
+      const share = (a, b, k, i) => Math.max(0, Math.min(b, o[k] + (i + 1) * h) - Math.max(a, o[k] + i * h)) / h;       // how much of cell i lies between a and b
+      const add = (ix, iy, iz, c) => { if (c > 0){ const i = (iz * ny + iy) * nx + ix; f[i] = 1 - (1 - f[i]) * (1 - Math.min(1, c)); } };
+      // a round solid about one axis (0 x, 1 y, 2 z): the other two coordinates of its centre line, where it starts and ends, its radius at both ends
+      const turn = (ax, ca, cb, a0, a1, r0, r1) => {
+        if (a1 < a0){ let t = a0; a0 = a1; a1 = t; t = r0; r0 = r1; r1 = t; }
+        if (a1 - a0 < 1e-6) return;
+        const ua = (ax + 1) % 3, ub = (ax + 2) % 3, at = [0, 0, 0];
+        for (let i = lo(a0, ax); i <= hi(a1, ax); i++){
+          const s = share(a0, a1, ax, i), mid = clamp(o[ax] + (i + .5) * h, a0, a1), r = r0 + (r1 - r0) * (mid - a0) / (a1 - a0);
+          if (r <= 0) continue;
+          for (let j = lo(ca - r, ua); j <= hi(ca + r, ua); j++) for (let k = lo(cb - r, ub); k <= hi(cb + r, ub); k++){
+            let c = 0;
+            for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++){ const u = o[ua] + (j + (p + .5) / 3) * h - ca, v = o[ub] + (k + (q + .5) / 3) * h - cb; if (u * u + v * v <= r * r) c++; }
+            at[ax] = i; at[ua] = j; at[ub] = k;
+            add(at[0], at[1], at[2], s * c / 9);
+          }
+        }
+      };
+      parts.forEach((list, ch) => {
+        f.fill(0);
+        list.forEach(s => {
+          if (s[0] === 0){                           // a box
+            for (let iz = lo(s[5], 2); iz <= hi(s[6], 2); iz++){
+              const cz = share(s[5], s[6], 2, iz);
+              for (let iy = lo(s[3], 1); iy <= hi(s[4], 1); iy++){
+                const cy = cz * share(s[3], s[4], 1, iy);
+                for (let ix = lo(s[1], 0); ix <= hi(s[2], 0); ix++) add(ix, iy, iz, cy * share(s[1], s[2], 0, ix));
+              }
+            }
+          } else if (s[0] === 1){                    // a turned profile: one round slice per stretch of it
+            const pr = s[5];
+            for (let k = 0; k < pr.length - 1; k++){
+              if (s[1] === "x") turn(0, s[3], s[4], s[2] + pr[k][1], s[2] + pr[k + 1][1], pr[k][0], pr[k + 1][0]);
+              else turn(1, s[4], s[2], s[3] + pr[k][1], s[3] + pr[k + 1][1], pr[k][0], pr[k + 1][0]);
+            }
+          } else if (s[0] === 2) turn(2, s[1], s[2], s[3], s[4], s[5], s[5]);      // a wheel or an axle
+          else {
+            // a side outline pulled across the width: every column of cells inside the outline is filled from one side to the other
+            const ol = s[1], col = new Float32Array(n[2]), cross = [[], [], []];
+            let xa = 1e9, xb = -1e9, ya = 1e9, yb = -1e9;
+            ol.forEach(p => { xa = Math.min(xa, p[0]); xb = Math.max(xb, p[0]); ya = Math.min(ya, p[1]); yb = Math.max(yb, p[1]); });
+            const i0 = lo(xa, 0), i1 = hi(xb, 0), j0 = lo(ya, 1), j1 = hi(yb, 1);
+            for (let iy = j0; iy <= j1; iy++){
+              // where the three lines of sample points in this row of cells cross the outline: a point is inside when an odd number of crossings lie beyond it
+              for (let q = 0; q < 3; q++){
+                const y = o[1] + (iy + (q + .5) / 3) * h, cr = cross[q];
+                cr.length = 0;
+                for (let i = 0, j = ol.length - 1; i < ol.length; j = i++){ const a = ol[i], b = ol[j]; if ((a[1] > y) !== (b[1] > y)) cr.push((b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]); }
+              }
+              for (let ix = i0; ix <= i1; ix++){
+                let any = false;
+                for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++){
+                  const x = o[0] + (ix + (p + .5) / 3) * h, cr = cross[q];
+                  let c = 0;
+                  for (let i = 0; i < cr.length; i++) if (x < cr[i]) c++;
+                  if (!(c & 1)) continue;
+                  if (!any){ col.fill(0); any = true; }
+                  const y = o[1] + (iy + (q + .5) / 3) * h, za = s[2](x, y), zb = s[3](x, y), z0 = s[4] < 0 ? -zb : za, z1 = s[4] < 0 ? -za : zb;
+                  for (let iz = lo(z0, 2); iz <= hi(z1, 2); iz++) col[iz] += share(z0, z1, 2, iz) / 9;
+                }
+                if (any) for (let iz = 0; iz < n[2]; iz++) add(ix, iy, iz, col[iz]);
+              }
+            }
+          }
+        });
+        for (let i = 0, k = ch; i < cells; i++, k += 4) data[k] = f[i] * 255 + .5;      // a byte array drops the fraction, so this rounds
+      });
+      return data;
+    }
 
     /* ----- Camera poses, one per chapter. "box" is what has to stay in view. ----- */
     // az, el, D: angle round the truck (0 is head on, 90 the driver's side), height angle and distance, for a wide stage.
@@ -2297,7 +2401,7 @@ const SETTINGS = {
     ].forEach((m, k) => { MA.set(m.slice(0, 4), k * 4); MB.set(m.slice(4), k * 4); });
 
     /* ----- Shaders ----- */
-    const HEAD = "#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\n";
+    const HEAD = "#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nprecision mediump sampler3D;\n";
     // The studio: one key light with a soft shadow, a ceiling softbox, a strip light along the driver's side,
     // a warm rim light on the far side and a fill in front. Reflections are found by following the ray to each light.
     const LIGHT = `
@@ -2321,6 +2425,23 @@ float shadow(vec3 P, vec3 N){
   }
   return sum / 12.;
 }
+// How much of the truck fills the space around a point. The volume holds the tractor, the trailer and the car apart,
+// so the trailer is read where it stands now and the car where it drives. A higher "lod" reads a wider, softer space.
+uniform sampler3D uVol;
+float fill(vec3 p, float lod){
+  float o = 0.;
+  if (abs(p.z) < 2.4){
+    vec3 q = (p - vec3(-1.2, 0., -2.4)) / vec3(25.6, 6.4, 4.8);
+    o = textureLod(uVol, q, lod).r + textureLod(uVol, q + vec3(uMove.y / 25.6, 0., 0.), lod).g;
+  }
+  if (p.z < -1.9 && p.z > -5.5) o += textureLod(uVol, (p - vec3(uMove.x - 1.2, 0., -6.1)) / vec3(25.6, 6.4, 4.8), lod).b;
+  return o;
+}
+// The share of the light from all around that still reaches a point facing n: less where other parts stand close in front of it
+float open(vec3 p, vec3 n){
+  float o = fill(p + n * .2, 0.) + .7 * fill(p + n * .42, 1.) + .5 * fill(p + n * .85, 2.) + .36 * fill(p + n * 1.7, 3.);
+  return 1. - min(o * 1.1, .9);
+}
 float boxm(float d, float h, float s){ float t = clamp((h + s - abs(d)) / (2. * s), 0., 1.); return t * t * (3. - 2. * t); }
 float pool(vec2 p){ vec2 d = (p - vec2(11., -1.)) / vec2(32., 14.); return exp(-dot(d, d)); }
 float fade(vec2 p){ return 1. - smoothstep(.42, 1., length((p - vec2(11., -1.5)) / vec2(48., 25.))); }
@@ -2330,7 +2451,7 @@ vec3 sky(float h){ return mix(vec3(.09, .115, .18), vec3(.016, .024, .05), smoot
 float bars(float u, float g){ return mix(1., .1 + .9 * smoothstep(-.3, 1., sin(u * .8 + 3.14)), g); }
 vec3 env(vec3 P, vec3 R, float r, float g){
   float s = .012 + r * .5, h = R.y, w = 1. - .66 * g;
-  vec3 c = sky(h);
+  vec3 c = sky(h) + g * vec3(.25, .4, .7) * smoothstep(.15, .95, h);       // a window that faces up shows a little of the room above it
   if (h < s){
     vec2 q = P.xz - R.xz * (P.y / min(h, -.02));
     c = mix(c, vec3(.03, .037, .055) + vec3(.1, .108, .13) * pool(q) * smoothstep(-1., -.05, h), smoothstep(s, -s, h + .01));
@@ -2369,25 +2490,68 @@ layout(location=1) in vec3 aN;
 layout(location=2) in float aM;
 uniform mat4 uVP, uM;
 uniform vec4 uA[20], uB[20];
-out vec3 vP, vN;
+out vec3 vP, vO;
+centroid out vec3 vN;     // read inside the part even where it covers only a corner of a pixel: a thin chrome rod stays one line, not a row of dashes
 flat out vec4 vA, vB;
+flat out float vK;
 void main(){
   vec4 w = uM * vec4(aP, 1.);
   int m = int(aM + .5);
-  vP = w.xyz; vN = mat3(uM) * aN; vA = uA[m]; vB = uB[m];
+  vP = w.xyz; vN = mat3(uM) * aN; vO = aP; vA = uA[m]; vB = uB[m]; vK = aM;
   gl_Position = uVP * w;
 }`;
     // uFx: how see-through, how much shadow it takes, strength as a floor reflection (0 for the real thing)
     const FS_SCENE = HEAD + LIGHT + `
-in vec3 vP, vN;
+in vec3 vP, vO;
+centroid in vec3 vN;
 flat in vec4 vA, vB;
+flat in float vK;
 uniform vec4 uFx;
+uniform mat4 uM;
+uniform float uObj;       // what is being drawn: 1 a single wheel, 2 a pair of wheels, 3 the trailer's shell, 0 anything else
 out vec4 o;
+float h3(vec3 p){ p = fract(p * .3183099 + .1) * 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n3(vec3 x){
+  vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1., 0., 0.)), f.x), mix(h3(i + vec3(0., 1., 0.)), h3(i + vec3(1., 1., 0.)), f.x), f.y),
+             mix(mix(h3(i + vec3(0., 0., 1.)), h3(i + vec3(1., 0., 1.)), f.x), mix(h3(i + vec3(0., 1., 1.)), h3(i + vec3(1., 1., 1.)), f.x), f.y), f.z);
+}
 void main(){
   vec3 N = normalize(vN);
   if (!gl_FrontFacing) N = -N;
   vec3 V = normalize(uCam - vP), base = vA.rgb;
-  float rough = vA.a, metal = vB.x, coat = vB.z, nv = max(dot(N, V), .001);
+  float rough = vA.a, metal = vB.x, coat = vB.z;
+  int mat = int(vK + .5);
+  float fo = length(fwidth(vO.xy)), fz = fwidth(vO.z);      // how much of the part one pixel covers
+  if (mat == 2 && uObj > .5 && uObj < 2.5){
+    // A tyre. Its tread: three grooves around it and cross cuts in the ribs between, wider on the shoulders.
+    // Far away the pattern is finer than a pixel and fades to its average, so it never flickers.
+    float r = length(vO.xy), two = step(1.5, uObj), wide = mix(.13, .115, two);
+    float t = mix(vO.z, abs(vO.z) - .165, two) / wide;
+    if (r > .487){
+      float ft = fz / wide, fp = fo / (6.2832 * r);
+      float groove = 1. - smoothstep(.05 - ft, .05 + ft, min(abs(t), abs(abs(t) - .42)));
+      float rib = step(.42, abs(t)), n = mix(72., 36., rib), cw = mix(.1, .17, rib);
+      float cut = 1. - smoothstep(cw - fp * n, cw + fp * n, abs(fract(atan(vO.y, vO.x) / 6.2832 * n + step(0., t) * .5 + rib * .25) - .5));
+      float pat = max(groove, cut * .85 * (1. - smoothstep(.1, .28, fp * n)));
+      float tread = mix(.26, pat, 1. - smoothstep(.03, .09, ft));
+      base = mix(vec3(.05, .048, .045), vec3(.007), tread); rough = mix(.9, 1., tread);
+    } else if (r > .3){
+      // Its side wall: a raised ring near the rim and one near the shoulder
+      vec3 rad = normalize(mat3(uM) * vec3(vO.xy / r, 0.));
+      float d1 = (r - .345) / .007, d2 = (r - .468) / .006;
+      float slope = (-2.2 * d1 * exp(-d1 * d1) - 1.8 * d2 * exp(-d2 * d2)) * (1. - smoothstep(.004, .012, fo));
+      N = normalize(N - rad * slope * .45);
+      base = vec3(.03, .03, .032); rough = .6;
+    }
+  } else if (mat == 0 && uObj > 2.5 && abs(N.z) > .9){
+    // The trailer's long sides: each sheet between two posts bows a little, so the lights slide across it sheet by sheet
+    N = normalize(N + vec3(sin((vO.x - .62) * 5.0671) * .006, sin(vO.y * 4.1 + vO.x * .6) * .003, 0.));
+  }
+  // Road dust on everything low: a little duller, a little less glossy
+  float dust = smoothstep(1.8, .4, vP.y) * (.3 + .7 * n3(vO * vec3(2.1, 4.6, 2.1) + 7.3)) * (1. - vB.w) * step(vB.y, .01);
+  base = mix(base, vec3(.2, .185, .16), dust * mix(.26, .08, metal)); rough = mix(rough, .85, dust * mix(.4, .12, metal)); coat *= 1. - dust * .55;
+  float nv = max(dot(N, V), .001);
   vec3 F0 = mix(vec3(.04), base, metal), dif = base * (1. - metal), R = reflect(-V, N), H = normalize(uL + V);
   float nl = max(dot(N, uL), 0.), nh = max(dot(N, H), 0.), vh = max(dot(V, H), 0.);
   vec3 key = KEY * nl * mix(1., shadow(vP, N), uFx.y) * (.25 + .75 * pool(vP.xz));
@@ -2395,11 +2559,12 @@ void main(){
   float d = nh * nh * (a2 - 1.) + 1., k = (rough + 1.) * (rough + 1.) / 8.;
   float spec = a2 / (PI * d * d) / (4. * (nl * (1. - k) + k) * (nv * (1. - k) + k));
   vec3 col = (dif / PI + spec * (F0 + (1. - F0) * pow(1. - vh, 5.))) * key;
-  float ao = (.45 + .55 * smoothstep(0., 1.1, vP.y)) * mix(.8, 1., smoothstep(.5, 3.6, vP.y));
+  float amb = mix(1., open(vP, N), uFx.y);
+  float ao = (.45 + .55 * smoothstep(0., 1.1, vP.y)) * mix(.8, 1., smoothstep(.5, 3.6, vP.y)) * amb;
   col += dif * irr(N) * ao + mix(env(vP, R, rough, vB.w), irr(R) * 1.7, smoothstep(.2, .8, rough)) * (F0 + (max(vec3(1. - rough), F0) - F0) * pow(1. - nv, 5.)) * (.4 + .6 * ao);
   if (coat > 0.){
     float fc = (.04 + .96 * pow(1. - nv, 5.)) * coat, dc = nh * nh * (.0012 - 1.) + 1.;
-    col = col * (1. - fc) + (env(vP, R, .04, vB.w) + key * (.0012 / (PI * dc * dc)) * .25) * fc;
+    col = col * (1. - fc) + (env(vP, R, .04, vB.w) * (.3 + .7 * amb) + key * (.0012 / (PI * dc * dc)) * .25) * fc;
   }
   col = tone(col + base * vB.y) + (ign(gl_FragCoord.xy) - .5) / 255.;
   float al = mix(1., .06 + .5 * pow(1. - nv, 3.), uFx.x);
@@ -2435,7 +2600,9 @@ void main(){
   float ao = mix(.3, 1., smoothstep(-.5, 1.6, sdBox(p, vec2(18.2, 0.), vec2(4.3, 1.2))));
   ao *= mix(.42, 1., smoothstep(-.8, 2.4, sdBox(p, vec2(8.07 - uMove.y, 0.), vec2(8.07, 1.25))));
   ao *= mix(.35, 1., smoothstep(-.3, 1.1, sdBox(p, vec2(uMove.x + 2.2, -3.7), vec2(2.15, .8))));
-  vec3 col = alb * (ao + 1.7 * shadow(vP, vec3(0., 1., 0.)) * pool(p));
+  // where a tyre stands on the road, and close under the truck, the road is darker still
+  float touch = 1. - min(.95 * fill(vP + vec3(0., .1, 0.), 0.) + .6 * fill(vP + vec3(0., .28, 0.), 1.) + .4 * fill(vP + vec3(0., .6, 0.), 2.), .92);
+  vec3 col = alb * (ao * touch + 1.7 * shadow(vP, vec3(0., 1., 0.)) * pool(p) * mix(1., touch, .6));
   vec2 hp = vec2(p.x - 22.4, abs(p.y) - .95);
   float beam = smoothstep(.2, 3., hp.x) * exp(-hp.x / 7.) * exp(-pow(hp.y / (.75 + max(hp.x, 0.) * .11), 2.));
   col += vec3(.075, .064, .046) * beam * (.6 + .4 * grain);
@@ -2495,7 +2662,7 @@ void main(){
 }`;
 
     /* ----- Everything that lives on the graphics card. Built again if the card drops it. ----- */
-    let pScene, pGround, pDepth, pGlow, pDecal, VAO, groundVao, glowVao, glowBuf, decalVao, brandTex, shTex, shFbo, SW, SH, shKey, lost = false;
+    let pScene, pGround, pDepth, pGlow, pDecal, VAO, groundVao, glowVao, glowBuf, decalVao, brandTex, volTex, volData, shTex, shFbo, SW, SH, shKey, lost = false;
     const glowData = new Float32Array(glows.length * 54);
     function compile(type, src){
       const s = gl.createShader(type);
@@ -2544,6 +2711,15 @@ void main(){
       gl.bindVertexArray(null);
       brandTex = gl.createTexture();
       drawBrand();
+      // the space the truck fills, with coarser copies of itself for the wider, softer readings
+      volData = volData || volume();
+      volTex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, volTex);
+      gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, VOL.n[0], VOL.n[1], VOL.n[2], 0, gl.RGBA, gl.UNSIGNED_BYTE, volData);
+      gl.generateMipmap(gl.TEXTURE_3D);
+      gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R].forEach(k => gl.texParameteri(gl.TEXTURE_3D, k, gl.CLAMP_TO_EDGE));
+      gl.activeTexture(gl.TEXTURE0);
       // the shadow map: a long, narrow picture of the scene as the key light sees it
       SW = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)); SH = 1024;
       shTex = gl.createTexture();
@@ -2664,15 +2840,21 @@ void main(){
       if (u.uL) gl.uniform3fv(u.uL, LDIR);
       if (u.uLVP) gl.uniformMatrix4fv(u.uLVP, false, LVP);
       if (u.uSh) gl.uniform1i(u.uSh, 0);
+      if (u.uVol) gl.uniform1i(u.uVol, 2);
       if (u.uShR) gl.uniform3fv(u.uShR, SHR);
       if (u.uMove) gl.uniform4f(u.uMove, P.car, P.gap, driven % 1200, 0);
       if (u.uRes) gl.uniform2f(u.uRes, cv.width, cv.height);
       if (u.uA){ gl.uniform4fv(u.uA, MA); gl.uniform4fv(u.uB, MB); }
       return u;
     }
+    const KIND = { wheelS: 1, wheelD: 2, van: 3 };     // the meshes whose surface the picture details up close
     // pass 0: the shadow map, 1: the floor reflection, 2: the picture itself
     function drawScene(u, pass, fz){
-      const draw = (name, m) => { gl.uniformMatrix4fv(u.uM, false, m); gl.bindVertexArray(VAO[name].vao); gl.drawArrays(gl.TRIANGLES, 0, VAO[name].n); tris += VAO[name].n / 3; };
+      const draw = (name, m) => {
+        gl.uniformMatrix4fv(u.uM, false, m);
+        if (u.uObj) gl.uniform1f(u.uObj, KIND[name] || 0);
+        gl.bindVertexArray(VAO[name].vao); gl.drawArrays(gl.TRIANGLES, 0, VAO[name].n); tris += VAO[name].n / 3;
+      };
       const inside = P.xr > (pass === 1 ? .5 : .01);
       draw("truck", mI);
       mT[12] = -P.gap; draw("vanx", mT);
@@ -2746,7 +2928,7 @@ void main(){
       gl.uniform4f(u.uFx, 0, 1, 0, 0);
       drawScene(u, 2, 0);
       if (P.xr > .01){               // the trailer as glass: inside faces first, then outside
-        gl.uniform4f(u.uFx, P.xr, 1 - P.xr, 0, 0); gl.uniformMatrix4fv(u.uM, false, mT);
+        gl.uniform4f(u.uFx, P.xr, 1 - P.xr, 0, 0); gl.uniformMatrix4fv(u.uM, false, mT); gl.uniform1f(u.uObj, 3);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
         gl.bindVertexArray(VAO.van.vao);
         gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, VAO.van.n);
