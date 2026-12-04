@@ -16,6 +16,13 @@ Open `index.html` and find `const SETTINGS` near the top of the `<script>` block
 
 Anything left empty stays hidden on the page. The "Opening soon" banner shows until a phone or email is set. While `formEndpoint` is empty, the request form shows a summary and sends nothing.
 
+## Search engines
+
+- `robots.txt` lets search engines read the whole site and points them to the sitemap.
+- `sitemap.xml` lists the site's pages. When a page is added, add its address here.
+- The `google-site-verification` tag in the `<head>` of `index.html` keeps the site verified in Google Search Console, under the office@ Google account. Do not remove it.
+- The page builds its schema.org business data (`InsuranceAgency`) from `SETTINGS`: name, email, phone and address. Write the address as `street, city, ST 00000`.
+
 ## Hosting
 
 Served with GitHub Pages from the `main` branch, root folder.
