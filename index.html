@@ -1349,8 +1349,8 @@ const SETTINGS = {
   licenses: [],         // e.g. [{ label: "Texas agency license", number: "0000000" }]
   insurers: [],         // appointed insurers, e.g. ["Insurer A", "Insurer B"]
   quoteTurnaround: "",  // e.g. "1 to 2 business days"
-  formEndpoint: "",     // the form service that emails each request to the office. Empty = form is not connected and nothing is sent.
-  formAccessKey: "",    // that service's key for the office inbox. Not a secret: it only names where requests go.
+  formEndpoint: "https://api.web3forms.com/submit",     // the form service that emails each request to the office. Empty = form is not connected and nothing is sent.
+  formAccessKey: "3b889f3a-e0a1-4edf-9236-c2f5164b0312",    // that service's key for the office inbox. Not a secret: it only names where requests go.
 
   // The estimator works only from these numbers. They are sample values: put your own here.
   // Sum: base price x radius x coverage x new authority, less the fleet discount = price per truck per month.
@@ -1898,8 +1898,8 @@ const SETTINGS = {
       ok = res.ok && out.success !== false;
     } catch(e){}
     sending = false; btn.removeAttribute("aria-disabled");
-    if (!ok){
-      st.textContent = "Your request did not send. Check your signal and try again, or copy the summary and send it another way.";
+    if (!ok){               // the other way to send it is named by its button
+      st.textContent = "Your request did not send. Check your signal and try again, or " + (has(SETTINGS.email) ? "choose “Open an email with this summary”." : "copy the summary and send it another way.");
       st.scrollIntoView({ block: "nearest" });
     } else if (state.done){               // still on the last step: say it is sent. The saved draft is no longer needed.
       store.del(DRAFT_KEY);
